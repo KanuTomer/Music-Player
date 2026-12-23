@@ -2,7 +2,7 @@
 import type { WaveCharacter } from "../data/tapes";
 import { BANDS } from "./envelope";
 
-export const LINES = 31;
+export const LINES = 47;
 const MIDDLE = (LINES - 1) / 2;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -11,8 +11,11 @@ export const ease = (value: number) => {
   return t * t * (3 - 2 * t);
 };
 
-/** 1 at the centre line, easing down to .22 at the outermost. */
-export const taper = (line: number) => 1 - 0.78 * ease((Math.abs(line - MIDDLE) / MIDDLE - 0.1) / 0.9);
+/** Brightness of a line: full in the middle, melting away to nothing at the outermost. */
+export function taper(line: number) {
+  const d = Math.abs(line - MIDDLE) / MIDDLE;
+  return Math.exp(-((d / 0.55) ** 2)) * (1 - ease((d - 0.6) / 0.4));
+}
 /** 0 for the middle third, rising to 1 at the edges, like a camera focused on the centre. */
 export const blur = (line: number) => ease((Math.abs(line - MIDDLE) / MIDDLE - 0.3) / 0.7);
 
@@ -35,6 +38,7 @@ export type Deck = {
   reach: number; // distance over which the lines fan out
   length: number; // size of the screen, along
   scale: number;
+  span: number; // size of the screen, across
 };
 
 export type Motion = { drift: number; travel: number; fan: number; stir: number; pulse: ArrayLike<number> };
@@ -45,6 +49,9 @@ export function openness(along: number, deck: Deck) {
   // Flattens out gradually, so no bend shows where the fan ends.
   return 1 - (1 - t * t) ** 3;
 }
+
+/** Fades to nothing towards the sides of the screen, for lines the music pushes that far. */
+export const edgeFade = (across: number, span: number) => ease(Math.min(across, span - across) / (span * 0.24));
 
 /** Height across the screen of one line at one point along it. */
 export function lineAt(line: number, along: number, deck: Deck, wave: WaveCharacter, motion: Motion) {
@@ -68,8 +75,10 @@ export function lineAt(line: number, along: number, deck: Deck, wave: WaveCharac
     motion.stir *
     swing(from * turn * (1 + tangle * 0.12) - motion.travel * 2 + trail + tangle, wave.edge);
 
-  const height = offset * wave.gap * motion.fan + (drift * (0.35 + 0.65 * motion.fan) + swell) * depth;
+  // The whole fan fits on the screen, so its fade to black is never cut off.
+  const gap = Math.min(wave.gap, deck.span / deck.scale / (LINES - 1));
+  const height = offset * gap * motion.fan + (drift * (0.35 + 0.65 * motion.fan) + swell) * depth;
   // Inside the cassette the lines lie almost on top of each other, like tape.
-  const bundle = offset * 0.22;
+  const bundle = offset * 0.15;
   return deck.mouth + (deck.centre - deck.mouth) * open + (bundle + (height - bundle) * open) * deck.scale;
 }

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { TAPES } from "../src/data/tapes";
 import { BANDS, Reactive } from "../src/wave/envelope";
-import { LINES, lineAt, type Deck } from "../src/wave/shape";
+import { LINES, edgeFade, lineAt, taper, type Deck } from "../src/wave/shape";
 import { tempoLevels } from "../src/wave/tempo";
 
-const deck: Deck = { from: 700, to: 1200, mouth: 500, centre: 400, reach: 500, length: 1920, scale: 1 };
+const deck: Deck = { from: 700, to: 1200, mouth: 500, centre: 400, reach: 500, length: 1920, scale: 1, span: 900 };
 
 describe("wave", () => {
   it("keeps tempo levels in range and louder on the beat for punchy tapes", () => {
@@ -24,6 +24,12 @@ describe("wave", () => {
     const reactive = run(60);
     for (let i = 0; i < 600; i += 1) reactive.step(new Array(BANDS).fill(0), 1 / 60, 0.3);
     expect(reactive.energy).toBeLessThan(0.01);
+  });
+  it("fades to black at the outermost lines and the sides of the screen, without steps", () => {
+    expect(taper((LINES - 1) / 2)).toBe(1);
+    expect(taper(0)).toBeCloseTo(0);
+    expect([edgeFade(0, 900), edgeFade(900, 900), edgeFade(-20, 900)]).toEqual([0, 0, 0]);
+    for (let line = 1; line < LINES; line += 1) expect(Math.abs(taper(line) - taper(line - 1))).toBeLessThan(0.1);
   });
   it.each(TAPES.map((tape) => [tape.name, tape] as const))("%s: gathers in the cassette and fans out beyond it", (_, { wave }) => {
     const motion = { drift: 3, travel: 5, fan: 1, stir: 1, pulse: new Float32Array(BANDS).fill(0.4) };

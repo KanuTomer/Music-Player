@@ -3,7 +3,7 @@ import type { Tape } from "../data/tapes";
 import { player } from "../player/player";
 import { BANDS, Reactive } from "./envelope";
 import { Renderer, type Rgb } from "./renderer";
-import { LINES, blur, ease, lineAt, openness, taper, type Deck, type Motion } from "./shape";
+import { LINES, blur, ease, edgeFade, lineAt, openness, taper, type Deck, type Motion } from "./shape";
 import { seedFrom, tempoLevels } from "./tempo";
 
 const STEP = 6;
@@ -39,11 +39,12 @@ export function Wave({ deck, floor: rack }: Props) {
     let height = 0;
     let density = 1;
     let tall = false;
-    let place: Deck = { from: 0, to: 0, mouth: 0, centre: 0, reach: 1, length: 1, scale: 1 };
+    let place: Deck = { from: 0, to: 0, mouth: 0, centre: 0, reach: 1, length: 1, scale: 1, span: 1 };
     let floor = 0;
     let behind: [number, number, number, number] = [0, 0, 1, 1];
     let points = new Float32Array();
     let strength = new Float32Array();
+    let shade = new Float32Array();
     let light: [Rgb, Rgb] = [WHITE, WHITE];
     let seededFor = "";
     let seed = 0;
@@ -61,12 +62,13 @@ export function Wave({ deck, floor: rack }: Props) {
       floor = rack.current!.getBoundingClientRect().top;
       const scale = Math.min(1.25, Math.max(0.55, (tall ? width / 560 : height / 900) || 1));
       place = tall
-        ? { from: box.top - height, to: box.bottom - box.height * 0.06, mouth: box.left + box.width / 2, centre: width / 2, reach: Math.max(120, (floor - box.bottom) * 0.9), length: height, scale }
-        : { from: box.left + box.width * 0.05, to: box.right - box.width * 0.05, mouth: box.top + box.height * 0.5, centre: height * 0.47, reach: Math.max(170, box.left * 1.05), length: width, scale };
+        ? { from: box.top - height, to: box.bottom - box.height * 0.06, mouth: box.left + box.width / 2, centre: width / 2, reach: Math.max(120, (floor - box.bottom) * 0.9), length: height, scale, span: width }
+        : { from: box.left + box.width * 0.05, to: box.right - box.width * 0.05, mouth: box.top + box.height * 0.5, centre: height * 0.47, reach: Math.max(170, box.left * 1.05), length: width, scale, span: height };
       const span = (tall ? height : width) + PADDING * 2;
       const count = Math.ceil(span / STEP) + 1;
       points = new Float32Array(count * 2);
       strength = new Float32Array(count);
+      shade = new Float32Array(count);
       behind = [box.left + box.width / 2, box.top + box.height / 2, box.width * 0.95, box.height * 0.8];
     };
 
@@ -84,15 +86,16 @@ export function Wave({ deck, floor: rack }: Props) {
         for (let k = 0; k < strength.length; k += 1) {
           const along = k * STEP - PADDING;
           const across = lineAt(line, along, place, wave, motion);
+          shade[k] = strength[k]! * edgeFade(across, place.span);
           points[k * 2] = (tall ? across : along) * density;
           points[k * 2 + 1] = (tall ? along : across) * density;
         }
         const weight = taper(line);
         const focus = blur(line);
         const colour = mix(light[0], light[1], line / (LINES - 1));
-        renderer.glow.add(points, strength, 1.2 * density, 5 * density, colour, weight);
+        renderer.glow.add(points, shade, 1.2 * density, 5 * density, colour, weight);
         const soft = density * (1.1 + focus * wave.blur * 2.4);
-        renderer.lines.add(points, strength, 0.6 * density, soft, mix(colour, WHITE, 0.72 - 0.3 * focus), 0.95 * weight * (1 - 0.4 * focus));
+        renderer.lines.add(points, shade, 0.6 * density, soft, mix(colour, WHITE, 0.72 - 0.3 * focus), 0.95 * weight * (1 - 0.4 * focus));
       }
       const lit = 0.05 + 0.1 * flare;
       renderer.flush(behind, [light[0][0] * lit, light[0][1] * lit, light[0][2] * lit], 1.9 + 1.5 * flare, 0.9 + 1.7 * flare);
