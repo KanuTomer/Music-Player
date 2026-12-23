@@ -1,59 +1,8 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
-package-lock.json
 dist
-dist-ssr
-dist-web
-dist-render
-.output
-.vinxi
-.tanstack/**
-.nitro
-*.local
-
-# Environment configuration
-.env
-.env.*
-!.env.example
-
-# Local migration credentials and generated deployment env
-neon production pooler*.txt
-supabase production direct connection string.txt
-vercel-production-neon.env.local
-
-# Deployment and linked-service state
-.vercel/
-supabase/.temp/
-
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+import/*
+!import/README.md
 .vercel
 .env*
-!.env.example
-
-# Local editor/telemetry directories
-.lovable/
-scratch/
-
-# Raw PNG assets (use WebP versions for production builds)
-src/assets/*.png
+*.log
+*.tsbuildinfo

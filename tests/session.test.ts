@@ -1,0 +1,222 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+// Runs the real player against a stand-in for YouTube.
+const calls: string[] = [];
+let events: Record<string, (event: { data: number }) => void> = {};
+let time = 0;
+let youtubeState = 5;
+const store = new Map<string, string>();
+
+class FakeYouTube {
+  constructor(_: unknown, options: { events: typeof events }) {
+    events = options.events;
+    queueMicrotask(() => events.onReady!({ data: 0 }));
+  }
+  loadVideoById = ({ videoId }: { videoId: string }) => void calls.push(`load ${videoId}`);
+  cueVideoById = ({ videoId, startSeconds }: { videoId: string; startSeconds: number }) => void calls.push(`cue ${videoId} ${startSeconds}`);
+  playVideo = () => void calls.push("play");
+  pauseVideo = () => void calls.push("pause");
+  seekTo = (seconds: number) => void calls.push(`seek ${seconds}`);
+  setVolume = () => undefined;
+  unMute = () => undefined;
+  getCurrentTime = () => time;
+  getDuration = () => 200;
+  getPlayerState = () => youtubeState;
+}
+
+const youtube = (state: number) => {
+  youtubeState = state;
+  events.onStateChange!({ data: state });
+};
+
+async function open() {
+  vi.resetModules();
+  calls.length = 0;
+  const { player, SWAP_MS } = await import("../src/player/player");
+  player.start({ replaceChildren: () => undefined } as unknown as HTMLElement);
+  await vi.advanceTimersByTimeAsync(0);
+  return { player, SWAP_MS };
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  store.clear();
+  time = 0;
+  const timers = { setTimeout, setInterval, clearTimeout };
+  vi.stubGlobal("window", { YT: { Player: FakeYouTube }, addEventListener: () => undefined, location: { origin: "http://localhost" }, ...timers });
+  vi.stubGlobal("document", { createElement: () => ({}) });
+  vi.stubGlobal("localStorage", { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value) });
+  vi.stubGlobal("Audio", class { play = () => Promise.resolve(); });
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it("starts silent, then plays, follows the time and moves on when a song ends", async () => {
+  const { player } = await open();
+  expect(player.state).toMatchObject({ playing: false });
+  expect(calls).toEqual([`cue ${player.state.song!.video} 0`]);
+  youtube(5);
+  player.toggle();
+  expect(calls.at(-1)).toBe("play");
+  expect(player.state.loading).toBe(true);
+  youtube(1);
+  time = 42;
+  await vi.advanceTimersByTimeAsync(300);
+  expect(player.state).toMatchObject({ playing: true, loading: false, seconds: 42, duration: 200 });
+  const first = player.state.song;
+  youtube(0);
+  expect(player.state.song).not.toBe(first);
+  expect(calls.at(-1)).toBe(`load ${player.state.song!.video}`);
+});
+
+it("tries the backup, skips what won't play, and stops after five in a row", async () => {
+  const { player } = await open();
+  player.toggle();
+  for (let i = 0; i < 10 && player.state.playing; i += 1) events.onError!({ data: 150 });
+  expect(player.state.playing).toBe(false);
+  expect(player.state.notice).toContain("several songs in a row");
+});
+
+it("changes tape and keeps playing, and the last tape chosen wins", async () => {
+  const { player, SWAP_MS } = await open();
+  player.toggle();
+  youtube(1);
+  player.insert("rock");
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  player.insert("punk");
+  player.insert("study");
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  expect(player.state).toMatchObject({ tape: { id: "rock" }, arriving: { id: "study" }, changing: true });
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  expect(player.state).toMatchObject({ changing: false, playing: true });
+  expect(player.state.tape.id).toBe("study");
+  expect(player.state.tape.songs).toContain(player.state.song);
+  expect(player.state.list).toContain(player.state.song);
+});
+
+it("doesn't start the music when seeking while paused", async () => {
+  const { player } = await open();
+  player.seek(30);
+  expect(calls.at(-1)).toBe(`cue ${player.state.song!.video} 30`);
+  expect(calls.some((call) => call.startsWith("seek"))).toBe(false);
+});
+
+it("follows a media key that pauses and resumes YouTube", async () => {
+  const { player } = await open();
+  player.toggle();
+  youtube(1);
+  youtube(2);
+  await vi.advanceTimersByTimeAsync(500);
+  expect(player.state.playing).toBe(false);
+  youtube(1);
+  expect(player.state.playing).toBe(true);
+});
+
+it("remembers the tape, song, place and volume", async () => {
+  const { player, SWAP_MS } = await open();
+  player.insert("roadtrip");
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  player.seek(61);
+  player.setVolume(35);
+  const { song } = player.state;
+  const again = (await open()).player;
+  expect(again.state).toMatchObject({ seconds: 61, volume: 35, playing: false });
+  expect(again.state.tape.id).toBe("roadtrip");
+  expect(again.state.song!.id).toBe(song!.id);
+});
+
+it("waits for YouTube when Play comes too early, and retries a stalled load", async () => {
+  const { player } = await open();
+  youtube(5);
+  player.next();
+  player.toggle();
+  expect(calls.at(-1)).toMatch(/^cue/);
+  youtube(5);
+  expect(calls.at(-1)).toBe("play");
+  const loads = () => calls.filter((call) => call.startsWith("load")).length;
+  await vi.advanceTimersByTimeAsync(5600);
+  expect(loads()).toBe(1);
+  expect(player.state.notice).toBe("");
+  await vi.advanceTimersByTimeAsync(8600);
+  expect(player.state.notice).toContain("taking a long time");
+  youtube(1);
+  expect(player.state).toMatchObject({ playing: true, loading: false, notice: "" });
+});
+
+it("resumes a paused song where it was, without loading it again", async () => {
+  const { player } = await open();
+  youtube(5);
+  player.toggle();
+  youtube(1);
+  player.toggle();
+  youtube(2);
+  player.toggle();
+  expect(calls.at(-1)).toBe("play");
+});
+
+it("turns the tape over at the first song change after 30 minutes, counting skipped songs in full", async () => {
+  const { player } = await open();
+  const { FLIP_MS, SIDE_SECONDS } = await import("../src/player/player");
+  youtube(5);
+  player.toggle();
+  youtube(1);
+  const { list } = player.state;
+  let gone = 0;
+  while (gone + player.state.song!.seconds < SIDE_SECONDS) {
+    gone += player.state.song!.seconds;
+    player.next();
+    expect(player.state).toMatchObject({ side: "A", used: gone, coming: null });
+    expect(player.state.list).toEqual(list);
+  }
+  // This song crosses the half hour. It plays to its end first.
+  youtube(1);
+  time = player.state.song!.seconds - 1;
+  await vi.advanceTimersByTimeAsync(3000);
+  expect(player.state).toMatchObject({ side: "A", coming: null, playing: true });
+  const last = player.state.song;
+  expect(last).toBe(list.at(-1)); // the card and the turn agree
+  const loads = calls.length;
+  youtube(0);
+  expect(player.state).toMatchObject({ side: "A", changing: true, song: last, coming: { side: "B" } });
+  const next = player.state.coming!.song;
+  expect(next).not.toBe(last);
+  player.next(); // ignored while it turns
+  await vi.advanceTimersByTimeAsync(FLIP_MS - 20);
+  expect(player.state).toMatchObject({ side: "A", song: last });
+  expect(calls.slice(loads).some((call) => call.startsWith("load"))).toBe(false);
+  await vi.advanceTimersByTimeAsync(30);
+  expect(player.state).toMatchObject({ side: "B", used: 0, song: next, coming: null, changing: false, playing: true });
+  expect(calls.at(-1)).toBe(`load ${player.state.song!.video}`);
+});
+
+it("turns back to side A, winds back on Previous, and remembers the side", async () => {
+  store.set("sidetape", JSON.stringify({ tape: "punk", side: "B", used: 1795 }));
+  const { player } = await open();
+  const { FLIP_MS } = await import("../src/player/player");
+  expect(player.state).toMatchObject({ side: "B", used: 1795 });
+  player.next();
+  await vi.advanceTimersByTimeAsync(FLIP_MS);
+  expect(player.state).toMatchObject({ side: "A", used: 0, playing: false });
+  player.next();
+  const { used } = player.state;
+  expect(used).toBeGreaterThan(0);
+  player.next();
+  player.previous();
+  expect(player.state.used).toBe(used);
+  const { list } = player.state;
+  expect((await open()).player.state).toMatchObject({ side: "A", used, list });
+});
+
+it("starts a newly inserted tape on side A, even in the middle of a turn", async () => {
+  store.set("sidetape", JSON.stringify({ tape: "punk", side: "A", used: 1799 }));
+  const { player, SWAP_MS } = await open();
+  player.next();
+  await vi.advanceTimersByTimeAsync(100);
+  player.insert("rock");
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(player.state).toMatchObject({ side: "A", used: 0, coming: null, changing: false });
+  expect(player.state.tape.id).toBe("rock");
+  expect(SWAP_MS).toBeLessThan(5000);
+});

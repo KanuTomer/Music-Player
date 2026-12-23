@@ -1,0 +1,4311 @@
+{
+ "shoegaze": [
+  {
+   "id": "7mneRO01pJtLWlIiSptL9d",
+   "title": "Scenic",
+   "artist": "Ozean",
+   "seconds": 288,
+   "bpm": 90.5,
+   "video": "aG7RAc4IVJk",
+   "levels": true
+  },
+  {
+   "id": "0nxOpJ3zHKAvrWtx8l7XQ8",
+   "title": "Fall",
+   "artist": "Ozean",
+   "seconds": 300,
+   "bpm": 0,
+   "video": "hjNFOMQYFcI",
+   "levels": true
+  },
+  {
+   "id": "7BzsldUSmzrW46iea9UFVn",
+   "title": "Porcelain",
+   "artist": "Ozean",
+   "seconds": 308,
+   "bpm": 0,
+   "video": "hOeYRu2A96c",
+   "levels": true
+  },
+  {
+   "id": "58AWfmYbSeMywgJtXkey7Q",
+   "title": "Vapour Trail",
+   "artist": "Ride",
+   "seconds": 258,
+   "bpm": 107.4,
+   "video": "H_ych_InyAI",
+   "backup": "TukykwouUW0",
+   "levels": true
+  },
+  {
+   "id": "1Pr2b8WV0rFkSAjrnzUeDc",
+   "title": "Sweetness and Light",
+   "artist": "Lush",
+   "seconds": 317,
+   "bpm": 109.9,
+   "video": "qghw6Z3aXZE",
+   "levels": true
+  },
+  {
+   "id": "0kCzcpTLcdi6ClEI2x28hb",
+   "title": "Pearl - Edit",
+   "artist": "Chapterhouse",
+   "seconds": 291,
+   "bpm": 100,
+   "video": "wlqKSAJZsZs",
+   "levels": true
+  },
+  {
+   "id": "0t4JQeO8qLKzQFcXuTitgk",
+   "title": "Leave Them All Behind",
+   "artist": "Ride",
+   "seconds": 497,
+   "bpm": 0,
+   "video": "GeSnpAM3QWc",
+   "backup": "gIsnb1TKYjE",
+   "levels": true
+  },
+  {
+   "id": "5Sg1W0xLdgaLP0OLJIApHJ",
+   "title": "Drive Blind",
+   "artist": "Ride",
+   "seconds": 286,
+   "bpm": 0,
+   "video": "5wbKOtCflj4",
+   "backup": "mIkdTbn0KLU",
+   "levels": true
+  },
+  {
+   "id": "0GPmmIuXTWyLlwdFGlsLfU",
+   "title": "Taste",
+   "artist": "Ride",
+   "seconds": 198,
+   "bpm": 0,
+   "video": "L-fwypGoeDI",
+   "backup": "BZ8_c-aFOVg",
+   "levels": true
+  },
+  {
+   "id": "0wgHxBwNQJM1ZFuszBh4RH",
+   "title": "Sunshine Smile",
+   "artist": "Adorable",
+   "seconds": 305,
+   "bpm": 0,
+   "video": "Ffbg0a2x3Aw",
+   "levels": true
+  },
+  {
+   "id": "7FapX1px1HQt88qhXKt3Qv",
+   "title": "Mesmerise",
+   "artist": "Chapterhouse",
+   "seconds": 255,
+   "bpm": 0,
+   "video": "asfY64ZHNX0",
+   "backup": "Ecm0BVOt62A",
+   "levels": true
+  },
+  {
+   "id": "252uwichmLXhrtDY5GTLNi",
+   "title": "Nothing Natural",
+   "artist": "Lush",
+   "seconds": 355,
+   "bpm": 0,
+   "video": "SSP7feDwMe4",
+   "backup": "y74sMCMdn_U",
+   "levels": true
+  },
+  {
+   "id": "7fectUUMiPjZijOJIJaN3S",
+   "title": "Sight of You",
+   "artist": "Pale Saints",
+   "seconds": 338,
+   "bpm": 0,
+   "video": "5oqxZ-uktbE",
+   "backup": "BkPOl4TrAPo",
+   "levels": true
+  },
+  {
+   "id": "4snkRUtDPTDBi6FIbXdr0d",
+   "title": "Falling Down",
+   "artist": "Chapterhouse",
+   "seconds": 239,
+   "bpm": 0,
+   "video": "iiFTHE0HTn8",
+   "backup": "-geZsYj8fXY",
+   "levels": true
+  },
+  {
+   "id": "1zLP0BzKDOeQ26AtQ6UBjm",
+   "title": "Drive That Fast",
+   "artist": "Kitchens Of Distinction",
+   "seconds": 336,
+   "bpm": 0,
+   "video": "ClJRozzkMvA",
+   "levels": true
+  },
+  {
+   "id": "6KV1hs63ZMepQf1VGhqjG2",
+   "title": "Homeboy",
+   "artist": "Adorable",
+   "seconds": 270,
+   "bpm": 0,
+   "video": "1ytNf6dU2LY",
+   "backup": "l3vWbGr-EUk"
+  },
+  {
+   "id": "1SoPOB7wsqbR9wDPU1KapO",
+   "title": "Horror Head",
+   "artist": "Curve",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "SYVdxVofiOQ",
+   "backup": "tZ7_ufLazwM",
+   "levels": true
+  },
+  {
+   "id": "2s0FJXPiCMV5xOM3u8hN4K",
+   "title": "Does This Hurt?",
+   "artist": "The Boo Radleys",
+   "seconds": 237,
+   "bpm": 0,
+   "video": "8ebfueW1CvA"
+  },
+  {
+   "id": "12tPbLUPhZ8d6PQplefSq7",
+   "title": "Flower To Hide",
+   "artist": "Catherine Wheel",
+   "seconds": 284,
+   "bpm": 0,
+   "video": "0q3JBRu2hcE",
+   "levels": true
+  },
+  {
+   "id": "40ABtf917Ghhi2tkQDNOdn",
+   "title": "Kick The Tragedy",
+   "artist": "Drop Nineteens",
+   "seconds": 536,
+   "bpm": 0,
+   "video": "Vgm1Ao5P46s",
+   "levels": true
+  },
+  {
+   "id": "17djDdG4A6RaonAObaffsH",
+   "title": "Kaleidoscope",
+   "artist": "Ringo Deathstarr",
+   "seconds": 125,
+   "bpm": 136,
+   "video": "ZadttCQennw",
+   "backup": "LxyYPlv4RVs",
+   "levels": true
+  },
+  {
+   "id": "7lZIMb2AD7T09fZlqOQJ0q",
+   "title": "new you",
+   "artist": "my bloody valentine",
+   "seconds": 299,
+   "bpm": 0,
+   "video": "3kgVKRgaN1s",
+   "backup": "VpoOjoiYcWY",
+   "levels": true
+  },
+  {
+   "id": "4TJVYq699BO7PagAjXxYhJ",
+   "title": "soon",
+   "artist": "my bloody valentine",
+   "seconds": 418,
+   "bpm": 109.5,
+   "video": "gmFMnYM_D4w",
+   "levels": true
+  },
+  {
+   "id": "2KylN9C0wNbzLgZNTG9oiU",
+   "title": "when you sleep",
+   "artist": "my bloody valentine",
+   "seconds": 252,
+   "bpm": 128.9,
+   "video": "hcOhXThqh_0",
+   "levels": true
+  },
+  {
+   "id": "4rbKtilX985FyoAnHrzCdH",
+   "title": "Breather",
+   "artist": "Chapterhouse",
+   "seconds": 262,
+   "bpm": 0,
+   "video": "ZGWaBJc1UrY",
+   "backup": "LLUjte-z0ss",
+   "levels": true
+  },
+  {
+   "id": "03vkICPhl5N7CFmasxCERG",
+   "title": "In Your Room",
+   "artist": "Airiel",
+   "seconds": 566,
+   "bpm": 0,
+   "video": "Gie-PtXj7vI",
+   "backup": "f4zM49AcfLg",
+   "levels": true
+  },
+  {
+   "id": "6XjtDlPHhX1kasBwZ2bgjw",
+   "title": "Superblast!",
+   "artist": "Lush",
+   "seconds": 247,
+   "bpm": 0,
+   "video": "LiCH61aWN7g",
+   "backup": "_uU5DU7P83E",
+   "levels": true
+  },
+  {
+   "id": "466AJPxaIUvU13wQ40g2YQ",
+   "title": "Winona",
+   "artist": "Drop Nineteens",
+   "seconds": 212,
+   "bpm": 0,
+   "video": "f9GDzEg1Hcg",
+   "levels": true
+  },
+  {
+   "id": "7nq6qpHhCJ3pNOa3KHi8fe",
+   "title": "Star Roving",
+   "artist": "Slowdive",
+   "seconds": 339,
+   "bpm": 72,
+   "video": "Vnq_dan219c",
+   "backup": "sLzuiGElcaA",
+   "levels": true
+  },
+  {
+   "id": "28aNrjNWT7Fuo7p9ejLjCV",
+   "title": "Imagine Hearts",
+   "artist": "Ringo Deathstarr",
+   "seconds": 159,
+   "bpm": 0,
+   "video": "J3Mzhi6Ffes",
+   "backup": "-y776KDg30s",
+   "levels": true
+  },
+  {
+   "id": "23C1OkjQczcLoSBpa559KR",
+   "title": "Under the Sun",
+   "artist": "DIIV",
+   "seconds": 227,
+   "bpm": 0,
+   "video": "OwIj55eLxFc",
+   "backup": "my2dMsEsuqs",
+   "levels": true
+  },
+  {
+   "id": "2fSr052PTkwoi6S2QUaotw",
+   "title": "Sharron Apple",
+   "artist": "Airiel",
+   "seconds": 378,
+   "bpm": 0,
+   "video": "Sv4OSlUun3c",
+   "levels": true
+  },
+  {
+   "id": "2KqKu9seZepmo9uKo6VyD8",
+   "title": "Flood in Heaven",
+   "artist": "The Daysleepers",
+   "seconds": 301,
+   "bpm": 0,
+   "video": "W53MirBGTAU",
+   "levels": true
+  },
+  {
+   "id": "2aBIeTeX0QL6RS6TzFisrN",
+   "title": "Sennen",
+   "artist": "Ride",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "FCMwmVLWKLA",
+   "backup": "_4FjWtH83Ho",
+   "levels": true
+  },
+  {
+   "id": "6GVxEUCVEbRSjV9YcTCaCq",
+   "title": "Daydreamer",
+   "artist": "Airiel",
+   "seconds": 397,
+   "bpm": 0,
+   "video": "OboG6heGIuY",
+   "backup": "bIH3QYUIuEM",
+   "levels": true
+  },
+  {
+   "id": "4o5CBnaJJlgUEoGWJVTnVI",
+   "title": "Kiss Me Slowly",
+   "artist": "Airiel",
+   "seconds": 365,
+   "bpm": 0,
+   "video": "RE8pOLm9v1E",
+   "levels": true
+  },
+  {
+   "id": "62xgZndm9gNlh8fJEfio6F",
+   "title": "Blue Flower",
+   "artist": "Pale Saints",
+   "seconds": 272,
+   "bpm": 0,
+   "video": "XYpLQk0VDq4",
+   "backup": "hazYYBSdTeI",
+   "levels": true
+  },
+  {
+   "id": "7I5TgzRBPcnUafTJaZFbfy",
+   "title": "Carolyn's Fingers",
+   "artist": "Cocteau Twins",
+   "seconds": 186,
+   "bpm": 0,
+   "video": "9869DezEfzI",
+   "backup": "NhGoZLudKyk",
+   "levels": true
+  },
+  {
+   "id": "6fRLrrBdeLToeH30d2aCfA",
+   "title": "Judy Staring At The Sun",
+   "artist": "Catherine Wheel, Tanya Donelly",
+   "seconds": 237,
+   "bpm": 0,
+   "video": "BOQl3ijKQ10",
+   "levels": true
+  },
+  {
+   "id": "5RBVJV7ZAE6xkpvciuJiKe",
+   "title": "Breather",
+   "artist": "Chapterhouse",
+   "seconds": 272,
+   "bpm": 0,
+   "video": "LLUjte-z0ss",
+   "backup": "ZGWaBJc1UrY",
+   "levels": true
+  },
+  {
+   "id": "5A0FrDpLzG03YI9rmTiug5",
+   "title": "Song for J.J.",
+   "artist": "Drop Nineteens",
+   "seconds": 344,
+   "bpm": 0,
+   "video": "YL9TGd4f97Q"
+  }
+ ],
+ "punk": [
+  {
+   "id": "5NoQvINZLBV1wMYPdNmReL",
+   "title": "I Wanna Be Sedated",
+   "artist": "Ramones",
+   "seconds": 150,
+   "bpm": 0,
+   "video": "V4RQsPECTdM",
+   "backup": "8O9P5Us_eVo"
+  },
+  {
+   "id": "5dAxeuDkIkpa6wZpMOuG9i",
+   "title": "I Fought the Law",
+   "artist": "The Clash",
+   "seconds": 163,
+   "bpm": 75.9,
+   "video": "yg2YLYtQSXU",
+   "backup": "HamwWdFI8Rg",
+   "levels": true
+  },
+  {
+   "id": "4KcH1ZRV2W1q7Flq0QqC76",
+   "title": "Blitzkrieg Bop",
+   "artist": "Ramones",
+   "seconds": 134,
+   "bpm": 88.3,
+   "video": "skdE0KAFCEA",
+   "backup": "8nYXTsbwsxA"
+  },
+  {
+   "id": "61MZN0yyMWSEwrLPUUGfgJ",
+   "title": "Sheena Is a Punk Rocker",
+   "artist": "Ramones",
+   "seconds": 170,
+   "bpm": 0,
+   "video": "y3TQnMtUYwU",
+   "backup": "yCW7Aw8ugOI"
+  },
+  {
+   "id": "6L89mwZXSOwYl76YXfX13s",
+   "title": "Basket Case",
+   "artist": "Green Day",
+   "seconds": 182,
+   "bpm": 87,
+   "video": "gS86jipcKzw",
+   "levels": true
+  },
+  {
+   "id": "5Rizj5FLb2AyNKu9esjYY6",
+   "title": "Rape Me",
+   "artist": "Nirvana",
+   "seconds": 170,
+   "bpm": 0,
+   "video": "JtWaCViY_tc"
+  },
+  {
+   "id": "59WN2psjkt1tyaxjspN8fp",
+   "title": "Killing In The Name",
+   "artist": "Rage Against The Machine",
+   "seconds": 314,
+   "bpm": 128.8,
+   "video": "2o9aoL0NWpw",
+   "backup": "bWXazVhlyxQ"
+  },
+  {
+   "id": "2nLtzopw4rPReszdYBJU6h",
+   "title": "Numb",
+   "artist": "Linkin Park",
+   "seconds": 188,
+   "bpm": 0,
+   "video": "5qZQEq_C3vc",
+   "backup": "u-IcadiJCrE",
+   "levels": true
+  },
+  {
+   "id": "6QewNVIDKdSl8Y3ycuHIei",
+   "title": "Even Flow",
+   "artist": "Pearl Jam",
+   "seconds": 293,
+   "bpm": 0,
+   "video": "u7T2OR-O2Vk",
+   "levels": true
+  },
+  {
+   "id": "5IKqS0Kmme9uVOVjulysEV",
+   "title": "Josie",
+   "artist": "blink-182",
+   "seconds": 200,
+   "bpm": 0,
+   "video": "HmvPh-55ZPA",
+   "backup": "I6kfin-UeAQ"
+  },
+  {
+   "id": "3gVXAW2pduBl7tzjAGUVRb",
+   "title": "Carousel",
+   "artist": "blink-182",
+   "seconds": 195,
+   "bpm": 0,
+   "video": "jRFAXBvBZdQ",
+   "levels": true
+  },
+  {
+   "id": "2m1hi0nfMR9vdGC8UcrnwU",
+   "title": "All The Small Things",
+   "artist": "blink-182",
+   "seconds": 167,
+   "bpm": 0,
+   "video": "5_PBNZXlzp0",
+   "backup": "9Ht5RZpzPqw",
+   "levels": true
+  },
+  {
+   "id": "2j3PFZXmenUxgjjBUIod7F",
+   "title": "Bonzo Goes to Bitburg",
+   "artist": "Ramones",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "IGyO6Anmuxk",
+   "backup": "P-L_5HedJbw"
+  },
+  {
+   "id": "6HvUYS1xDfTCGWoeVrv3XS",
+   "title": "Dammit",
+   "artist": "blink-182",
+   "seconds": 165,
+   "bpm": 0,
+   "video": "xoLE2yEvuPM",
+   "backup": "sT0g16_LQaQ"
+  },
+  {
+   "id": "3z5ggGtcs4t8pizW521gW9",
+   "title": "Pretend We're Dead",
+   "artist": "L7",
+   "seconds": 235,
+   "bpm": 116,
+   "video": "g-UOTOqtU0M"
+  },
+  {
+   "id": "11LmqTE2naFULdEP94AUBa",
+   "title": "Heart-Shaped Box",
+   "artist": "Nirvana",
+   "seconds": 281,
+   "bpm": 0,
+   "video": "8eGY-4OALgM",
+   "levels": true
+  },
+  {
+   "id": "5kr3j5Clb9rjEposoMyLVt",
+   "title": "Welcome to Paradise",
+   "artist": "Green Day",
+   "seconds": 224,
+   "bpm": 0,
+   "video": "P0bHAyGhxE8",
+   "backup": "1o-wiosXJB8"
+  },
+  {
+   "id": "0Tw60ETiprzweU3AYHuTdq",
+   "title": "Lowlife",
+   "artist": "Neck Deep",
+   "seconds": 190,
+   "bpm": 128,
+   "video": "S3li9I2J2AU",
+   "backup": "DQz3So_p62Y"
+  },
+  {
+   "id": "7wCmS9TTVUcIhRalDYFgPy",
+   "title": "Where Is My Mind?",
+   "artist": "Pixies",
+   "seconds": 235,
+   "bpm": 81.2,
+   "video": "49FB9hhoO6c",
+   "levels": true
+  },
+  {
+   "id": "6xpDh0dXrkVp0Po1qrHUd8",
+   "title": "Adam's Song",
+   "artist": "blink-182",
+   "seconds": 250,
+   "bpm": 0,
+   "video": "SB3wAJjJP6c",
+   "backup": "2MRdtXWcgIw"
+  },
+  {
+   "id": "1fJFuvU2ldmeAm5nFIHcPP",
+   "title": "First Date",
+   "artist": "blink-182",
+   "seconds": 172,
+   "bpm": 0,
+   "video": "-3mTma5zL2Y",
+   "backup": "SyHNvP-n2dE",
+   "levels": true
+  },
+  {
+   "id": "1FTSo4v6BOZH9QxKc3MbVM",
+   "title": "Song 2",
+   "artist": "Blur",
+   "seconds": 121,
+   "bpm": 129.9,
+   "video": "SQrKCytWbj8",
+   "backup": "Bz4l9_bzfZM"
+  },
+  {
+   "id": "1MQTmpYOZ6fcMQc56Hdo7T",
+   "title": "Sleep Now In the Fire",
+   "artist": "Rage Against The Machine",
+   "seconds": 206,
+   "bpm": 0,
+   "video": "JbyaPmv5Gc0"
+  },
+  {
+   "id": "2PN0JeaGtkHrlcmwZFWzBM",
+   "title": "Pet Sematary",
+   "artist": "Ramones",
+   "seconds": 210,
+   "bpm": 0,
+   "video": "K758L9H4xSE",
+   "backup": "HJWFsZ_YUc4",
+   "levels": true
+  },
+  {
+   "id": "4wsQGsdf8D0Bj26cGdvreB",
+   "title": "She",
+   "artist": "Green Day",
+   "seconds": 134,
+   "bpm": 0,
+   "video": "kCTx0PUMTkY"
+  },
+  {
+   "id": "0vGCxnTwYZFtOAW3oz28kd",
+   "title": "Judy Is a Punk",
+   "artist": "Ramones",
+   "seconds": 92,
+   "bpm": 0,
+   "video": "ynmHLMIOXIg",
+   "backup": "MXcjg9o9HJ8"
+  },
+  {
+   "id": "0MsrWnxQZxPAcov7c74sSo",
+   "title": "Holiday / Boulevard of Broken Dreams",
+   "artist": "Green Day",
+   "seconds": 493,
+   "bpm": 0,
+   "video": "J0xe5DcnYSA"
+  },
+  {
+   "id": "2ydUT1pFhuLDnouelIv4WH",
+   "title": "The Rock Show",
+   "artist": "blink-182",
+   "seconds": 172,
+   "bpm": 0,
+   "video": "IiuPFwt1Nm8",
+   "backup": "e-RPEr_WXpM"
+  },
+  {
+   "id": "7ERZgMLgpVhrp2D6JYy02t",
+   "title": "Bone Machine",
+   "artist": "Pixies",
+   "seconds": 183,
+   "bpm": 0,
+   "video": "HfLk4o6ybCU",
+   "backup": "Jrxxto5dNQo"
+  },
+  {
+   "id": "2xIlEsioAFODKpsVgVNrrQ",
+   "title": "On A Plain",
+   "artist": "Nirvana",
+   "seconds": 194,
+   "bpm": 0,
+   "video": "g6U3VKOfdj0"
+  },
+  {
+   "id": "5G2g1EbEtFSMkMbAnhl7FV",
+   "title": "Gigantic",
+   "artist": "Pixies",
+   "seconds": 236,
+   "bpm": 0,
+   "video": "BdR-XpNNwDM"
+  },
+  {
+   "id": "1awOrbCnB720JvXYCY2Lmg",
+   "title": "U-Mass",
+   "artist": "Pixies",
+   "seconds": 181,
+   "bpm": 0,
+   "video": "anVauyMv-nE",
+   "backup": "QhiP3F3tIE4"
+  },
+  {
+   "id": "4LJhJ6DQS7NwE7UKtvcM52",
+   "title": "What's My Age Again?",
+   "artist": "blink-182",
+   "seconds": 148,
+   "bpm": 0,
+   "video": "BsnddlzfV3A",
+   "backup": "K7l5ZeVVoCA"
+  },
+  {
+   "id": "5UWwZ5lm5PKu6eKsHAGxOk",
+   "title": "Everlong",
+   "artist": "Foo Fighters",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "AxuTd9rwEHQ",
+   "levels": true
+  },
+  {
+   "id": "4EchqUKQ3qAQuRNKmeIpnf",
+   "title": "The Kids Aren't Alright",
+   "artist": "The Offspring",
+   "seconds": 180,
+   "bpm": 0,
+   "video": "-uQi0vJK9lk",
+   "backup": "7iNbnineUCI",
+   "levels": true
+  },
+  {
+   "id": "4Yf5bqU3NK4kNOypcrLYwU",
+   "title": "Faint",
+   "artist": "Linkin Park",
+   "seconds": 162,
+   "bpm": 0,
+   "video": "2mXNRsyTitA",
+   "backup": "yOW7Eh81Gto",
+   "levels": true
+  },
+  {
+   "id": "3fjmSxt0PskST13CSdBUFx",
+   "title": "Somewhere I Belong",
+   "artist": "Linkin Park",
+   "seconds": 214,
+   "bpm": 0,
+   "video": "-YQ8IbVIwPM",
+   "backup": "MFmhftOjiA8"
+  },
+  {
+   "id": "4IvZLDtwBHmBmwgDIUbuwa",
+   "title": "Here Comes Your Man",
+   "artist": "Pixies",
+   "seconds": 201,
+   "bpm": 0,
+   "video": "XYrOmT72xZk"
+  },
+  {
+   "id": "7x8dCjCr0x6x2lXKujYD34",
+   "title": "The Pretender",
+   "artist": "Foo Fighters",
+   "seconds": 269,
+   "bpm": 0,
+   "video": "BMMGwtklEeE",
+   "backup": "SBjQ9tuuTJQ",
+   "levels": true
+  },
+  {
+   "id": "4dVbhS6OiYvFikshyaQaCN",
+   "title": "My Hero",
+   "artist": "Foo Fighters",
+   "seconds": 260,
+   "bpm": 0,
+   "video": "V_DI4mhrY64"
+  },
+  {
+   "id": "6tsojOQ5wHaIjKqIryLZK6",
+   "title": "All My Life",
+   "artist": "Foo Fighters",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "h4xezsBzR3I"
+  },
+  {
+   "id": "1L94M3KIu7QluZe63g64rv",
+   "title": "Alive",
+   "artist": "Pearl Jam",
+   "seconds": 341,
+   "bpm": 0,
+   "video": "3MutXUvS37k",
+   "levels": true
+  },
+  {
+   "id": "1Dr1fXbc2IxaK1Mu8P8Khz",
+   "title": "When I Come Around",
+   "artist": "Green Day",
+   "seconds": 178,
+   "bpm": 0,
+   "video": "06HcqK2vvlw",
+   "backup": "i8dh9gDzmz8",
+   "levels": true
+  },
+  {
+   "id": "6dNJ3lasVLPd0078T9yqlm",
+   "title": "Joker And The Thief",
+   "artist": "Wolfmother",
+   "seconds": 280,
+   "bpm": 0,
+   "video": "PZUS6M64o50",
+   "backup": "iR5RY7pnMGI"
+  },
+  {
+   "id": "3LRJbFT9rKoKv4aW7PuBJC",
+   "title": "Longview",
+   "artist": "Green Day",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "vlOuYdPVlak",
+   "backup": "42BBdzzgPNM",
+   "levels": true
+  },
+  {
+   "id": "6TfBA04WJ3X1d1wXhaCFVT",
+   "title": "You're Gonna Go Far, Kid",
+   "artist": "The Offspring",
+   "seconds": 178,
+   "bpm": 0,
+   "video": "weqK155M_4o"
+  },
+  {
+   "id": "5YBVDvTSSSiqv7KZDeUlXA",
+   "title": "Renegades Of Funk",
+   "artist": "Rage Against The Machine",
+   "seconds": 274,
+   "bpm": 0,
+   "video": "nof3EZ2IAk0"
+  },
+  {
+   "id": "1Ic9pKxGSJGM0LKeqf6lGe",
+   "title": "All Apologies",
+   "artist": "Nirvana",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "Ba_08WWIWV8",
+   "levels": true
+  },
+  {
+   "id": "6hqIXyo6GxydAnoI8XeIrV",
+   "title": "Rusty Cage",
+   "artist": "Soundgarden",
+   "seconds": 266,
+   "bpm": 0,
+   "video": "5rVNdGnVMb4",
+   "levels": true
+  },
+  {
+   "id": "2EoOZnxNgtmZaD8uUmz2nD",
+   "title": "Black Hole Sun",
+   "artist": "Soundgarden",
+   "seconds": 319,
+   "bpm": 0,
+   "video": "9kIv6vVRKpw",
+   "backup": "3mbBbFH9fAg"
+  },
+  {
+   "id": "5cy5IStIn7OSHDEIgXeDyq",
+   "title": "Debaser",
+   "artist": "Pixies",
+   "seconds": 172,
+   "bpm": 0,
+   "video": "HvldypUz9w8",
+   "levels": true
+  },
+  {
+   "id": "4mBCXW0d8WJ5KOVjbdWVni",
+   "title": "Growing Pains",
+   "artist": "Neck Deep",
+   "seconds": 177,
+   "bpm": 0,
+   "video": "XTrcG0ZvCSE"
+  },
+  {
+   "id": "3wcT7Bndd1w4dVsKhEXcEm",
+   "title": "Gold Steps",
+   "artist": "Neck Deep",
+   "seconds": 193,
+   "bpm": 0,
+   "video": "LS0dWGSWvD4"
+  },
+  {
+   "id": "2V79FEzhEyawL1xshT42B5",
+   "title": "Telling Stories",
+   "artist": "Neck Deep",
+   "seconds": 199,
+   "bpm": 0,
+   "video": "TFA3Ab4zCsQ",
+   "backup": "c5seLqCz4-8"
+  },
+  {
+   "id": "4oVdhvxZrKQTM9ZsUIZa3S",
+   "title": "December",
+   "artist": "Neck Deep",
+   "seconds": 219,
+   "bpm": 0,
+   "video": "A3du2DGwtuI",
+   "backup": "lROGjLQQHAg"
+  },
+  {
+   "id": "6GtX0jaNL8IjVQfrDBx81z",
+   "title": "Bullet With Butterfly Wings",
+   "artist": "The Smashing Pumpkins",
+   "seconds": 258,
+   "bpm": 0,
+   "video": "xCmA1uC0r9A",
+   "backup": "8-r-V0uK4u0"
+  },
+  {
+   "id": "1nLnpLXvl68RZCSjfkyiaa",
+   "title": "Brain Stew",
+   "artist": "Green Day",
+   "seconds": 193,
+   "bpm": 0,
+   "video": "IPeJ7iM55hc",
+   "backup": "5n_I68l4mfA",
+   "levels": true
+  },
+  {
+   "id": "3IHHqmfKJHyI0obINUdg1W",
+   "title": "21 Guns",
+   "artist": "Green Day",
+   "seconds": 322,
+   "bpm": 0,
+   "video": "DZnVGVG4T0Q",
+   "backup": "r00ikilDxW4",
+   "levels": true
+  },
+  {
+   "id": "3BtHClmMmURD8UHF2fiyxt",
+   "title": "Sliver",
+   "artist": "Nirvana",
+   "seconds": 136,
+   "bpm": 0,
+   "video": "21JfDpX8ulg"
+  },
+  {
+   "id": "1HNE2PX70ztbEl6MLxrpNL",
+   "title": "In Too Deep",
+   "artist": "Sum 41",
+   "seconds": 207,
+   "bpm": 0,
+   "video": "ecHf1zkYRVg",
+   "backup": "emGri7i8Y2Y",
+   "levels": true
+  },
+  {
+   "id": "5JJDu0Z5DKe7mR31MGksSg",
+   "title": "Come Out and Play",
+   "artist": "The Offspring",
+   "seconds": 198,
+   "bpm": 0,
+   "video": "GHUql3OC_uU",
+   "backup": "V92CRYaOQCI",
+   "levels": true
+  },
+  {
+   "id": "62nQ8UZVqR2RMvkJHkcO2o",
+   "title": "Jeremy",
+   "artist": "Pearl Jam",
+   "seconds": 318,
+   "bpm": 0,
+   "video": "bQtPzo-7AHs",
+   "levels": true
+  },
+  {
+   "id": "6GG73Jik4jUlQCkKg9JuGO",
+   "title": "The Middle",
+   "artist": "Jimmy Eat World",
+   "seconds": 166,
+   "bpm": 0,
+   "video": "rubpIfLPzvU",
+   "backup": "TZO0oIHbv0c",
+   "levels": true
+  },
+  {
+   "id": "2EzaNI2kE2AoBfJ8mRZLSJ",
+   "title": "Animal",
+   "artist": "Pearl Jam",
+   "seconds": 169,
+   "bpm": 0,
+   "video": "vR7OWzvf5uM",
+   "levels": true
+  },
+  {
+   "id": "2UVpKhv8mXLXgu3YzC2ii7",
+   "title": "Leroy",
+   "artist": "Wheatus",
+   "seconds": 199,
+   "bpm": 0,
+   "video": "paU2_aZYBYw",
+   "backup": "7T4z9PDRaY0",
+   "levels": true
+  },
+  {
+   "id": "7gp0e8WPmC1xw9Juz1SSOc",
+   "title": "Ocean Size",
+   "artist": "Jane's Addiction",
+   "seconds": 260,
+   "bpm": 0,
+   "video": "jDIAJhharwQ",
+   "backup": "s8ul0-_fXdw",
+   "levels": true
+  },
+  {
+   "id": "7CByzrzR4LCBxVI7lM8Ggv",
+   "title": "Up the Beach",
+   "artist": "Jane's Addiction",
+   "seconds": 181,
+   "bpm": 0,
+   "video": "eEORxpfQMTA",
+   "backup": "QY5zKMkYINs"
+  },
+  {
+   "id": "0pwObEOHolQZSldJ2q1wpy",
+   "title": "Stinkfist",
+   "artist": "TOOL",
+   "seconds": 311,
+   "bpm": 0,
+   "video": "NfpwKs1REg0",
+   "backup": "6zpvlMp04D0",
+   "levels": true
+  },
+  {
+   "id": "7F0dwqgKzlaIRrngChBRAc",
+   "title": "Stop!",
+   "artist": "Jane's Addiction",
+   "seconds": 255,
+   "bpm": 0,
+   "video": "cj8St8BscwE",
+   "backup": "wVnRfJzHkYo"
+  },
+  {
+   "id": "37gG4GPeTRPKKdXYx3zTRC",
+   "title": "Song For The Dead",
+   "artist": "Queens of the Stone Age",
+   "seconds": 352,
+   "bpm": 0,
+   "video": "A6afG0s0LSU",
+   "backup": "kMU6ffCb3VI",
+   "levels": true
+  },
+  {
+   "id": "1FkoVC85Ds3mFoK0fVqEqP",
+   "title": "Self Esteem",
+   "artist": "The Offspring",
+   "seconds": 258,
+   "bpm": 0,
+   "video": "7ifeDVAE_Zg",
+   "backup": "EtNZnhxWLHo",
+   "levels": true
+  },
+  {
+   "id": "5BnFZLH99sYav2cxJFGO2n",
+   "title": "Gone Away - 1997",
+   "artist": "The Offspring",
+   "seconds": 269,
+   "bpm": 0,
+   "video": "-I-j-ehNUlo",
+   "levels": true
+  },
+  {
+   "id": "33iv3wnGMrrDugd7GBso1z",
+   "title": "My Own Worst Enemy",
+   "artist": "Lit",
+   "seconds": 169,
+   "bpm": 0,
+   "video": "is8gGf22bWI",
+   "levels": true
+  },
+  {
+   "id": "5IL3VPDy5siXiptYHF2aLS",
+   "title": "Up From the Bottom",
+   "artist": "Linkin Park",
+   "seconds": 183,
+   "bpm": 0,
+   "video": "pl0qSJ9sdLI",
+   "backup": "97Mj6pXYMd8"
+  },
+  {
+   "id": "717oSBYrcR8awQgUsmyE32",
+   "title": "All I Want",
+   "artist": "The Offspring",
+   "seconds": 115,
+   "bpm": 0,
+   "video": "ldGdFnvSCSQ",
+   "levels": true
+  },
+  {
+   "id": "2HYZjBqAGdgdTkb1QZUcQ1",
+   "title": "Comfort Company",
+   "artist": "Bearings",
+   "seconds": 144,
+   "bpm": 0,
+   "video": "w3Irij7-5go",
+   "backup": "90MV8Sen6ds",
+   "levels": true
+  },
+  {
+   "id": "0z25tUQgEI4cIyNZ1TgWig",
+   "title": "Unsung",
+   "artist": "Helmet",
+   "seconds": 236,
+   "bpm": 0,
+   "video": "ZP657058PbQ",
+   "backup": "jBfygUiS50g"
+  },
+  {
+   "id": "3SS7UkDyeCPKJ7ld24QbFP",
+   "title": "Just a Day",
+   "artist": "Feeder",
+   "seconds": 245,
+   "bpm": 0,
+   "video": "_XFFNwyvgcY",
+   "backup": "Q_XDAE58e9o"
+  },
+  {
+   "id": "429IbFR4yp2J81CeTwF5iY",
+   "title": "Sweetness",
+   "artist": "Jimmy Eat World",
+   "seconds": 220,
+   "bpm": 0,
+   "video": "J7y0AG4PHJc"
+  },
+  {
+   "id": "2HY0xuuAqkGAlocHJ2Plu3",
+   "title": "Prisoner of Society",
+   "artist": "The Living End",
+   "seconds": 229,
+   "bpm": 0,
+   "video": "iNgEgi9WUzQ",
+   "backup": "VVtD4qMy5Hc"
+  },
+  {
+   "id": "4pImG3RdbaGfanzQOTFgyr",
+   "title": "My Friends Over You",
+   "artist": "New Found Glory",
+   "seconds": 220,
+   "bpm": 0,
+   "video": "RH-dnsXgaIM",
+   "backup": "QfcLcDBII78"
+  },
+  {
+   "id": "37mcskMYPUoi0ZlqAPBByr",
+   "title": "If I Could",
+   "artist": "Hundred Reasons",
+   "seconds": 211,
+   "bpm": 0,
+   "video": "PvAL_EBxKPc"
+  }
+ ],
+ "alt": [
+  {
+   "id": "0gEyKnHvgkrkBM6fbeHdwK",
+   "title": "Linger",
+   "artist": "The Cranberries",
+   "seconds": 275,
+   "bpm": 0,
+   "video": "PXDlU0YDQ6U",
+   "backup": "G6Kspj3OO0s"
+  },
+  {
+   "id": "4JGKZS7h4Qa16gOU3oNETV",
+   "title": "Dreams",
+   "artist": "The Cranberries",
+   "seconds": 272,
+   "bpm": 0,
+   "video": "SezuFrHm8f0"
+  },
+  {
+   "id": "57iDDD9N9tTWe75x6qhStw",
+   "title": "Bitter Sweet Symphony",
+   "artist": "The Verve",
+   "seconds": 357,
+   "bpm": 0,
+   "video": "JnRw8bXVbPI",
+   "levels": true
+  },
+  {
+   "id": "7kzKAuUzOITUauHAhoMoxA",
+   "title": "Last Nite",
+   "artist": "The Strokes",
+   "seconds": 194,
+   "bpm": 104,
+   "video": "phDGgIvwAmw"
+  },
+  {
+   "id": "1v2zyAJrChw5JnfafSkwkJ",
+   "title": "Shiny Happy People",
+   "artist": "R.E.M.",
+   "seconds": 226,
+   "bpm": 0,
+   "video": "nsI2BdCmoCA",
+   "backup": "YYOKMUTTDdA",
+   "levels": true
+  },
+  {
+   "id": "56NkIxSZZiMpFP5ZNSxtnT",
+   "title": "Someday",
+   "artist": "The Strokes",
+   "seconds": 184,
+   "bpm": 0,
+   "video": "2u4ZlLpY7_Y"
+  },
+  {
+   "id": "6lQE6LF3MU63Z6VyhPxaV3",
+   "title": "Stars",
+   "artist": "Hum",
+   "seconds": 309,
+   "bpm": 88.9,
+   "video": "45nBD1sk7Ro",
+   "backup": "gMEB4HNNZ2I",
+   "levels": true
+  },
+  {
+   "id": "4NQlkPiv7G7JlCIwvlswRB",
+   "title": "Lake Michigan",
+   "artist": "Rogue Wave",
+   "seconds": 228,
+   "bpm": 0,
+   "video": "Nw42TYVYmnI",
+   "backup": "DlOl9LOUQ0g",
+   "levels": true
+  },
+  {
+   "id": "2a1iMaoWQ5MnvLFBDv4qkf",
+   "title": "High and Dry",
+   "artist": "Radiohead",
+   "seconds": 257,
+   "bpm": 0,
+   "video": "7fv84nPfTH0",
+   "backup": "7qFfFVSerQo"
+  },
+  {
+   "id": "5OQsiBsky2k2kDKy2bX2eT",
+   "title": "Learn to Fly",
+   "artist": "Foo Fighters",
+   "seconds": 235,
+   "bpm": 0,
+   "video": "HJMLLKgknvk",
+   "levels": true
+  },
+  {
+   "id": "70LcF31zb1H0PyJoS1Sx1r",
+   "title": "Creep",
+   "artist": "Radiohead",
+   "seconds": 239,
+   "bpm": 0,
+   "video": "9RfVp-GhKfs",
+   "backup": "XFkzRNyygfk"
+  },
+  {
+   "id": "4NnWuGQujzWUEg0uZokO5M",
+   "title": "Just Like Heaven",
+   "artist": "The Cure",
+   "seconds": 212,
+   "bpm": 0,
+   "video": "JlFFdhXYwxo",
+   "backup": "cnxsIQ_XDoU"
+  },
+  {
+   "id": "10nyNJ6zNy2YVYLrcwLccB",
+   "title": "No Surprises",
+   "artist": "Radiohead",
+   "seconds": 229,
+   "bpm": 0,
+   "video": "LBt60dfwEBY",
+   "backup": "7374CZQoS2Y"
+  },
+  {
+   "id": "5eSllZgRWCIJsDTAqFRwQw",
+   "title": "Coffee & TV",
+   "artist": "Blur",
+   "seconds": 359,
+   "bpm": 121.6,
+   "video": "CgLDTlzeVNQ",
+   "levels": true
+  },
+  {
+   "id": "0q6LuUqGLUiCPP1cbdwFs3",
+   "title": "On Melancholy Hill",
+   "artist": "Gorillaz",
+   "seconds": 234,
+   "bpm": 120.4,
+   "video": "p00v9ZFhWJM"
+  },
+  {
+   "id": "7mEGddVRDdESAibWOnbXoA",
+   "title": "A Letter To Elise",
+   "artist": "The Cure",
+   "seconds": 312,
+   "bpm": 0,
+   "video": "_-yuWLN4g-o"
+  },
+  {
+   "id": "61JDaStnXY3vbaEjliB5WA",
+   "title": "Ghost Ship",
+   "artist": "Blur",
+   "seconds": 299,
+   "bpm": 0,
+   "video": "_tsv8tipQUs"
+  },
+  {
+   "id": "5rTIpPWeO0IL4HWlGWrz5G",
+   "title": "Brianstorm",
+   "artist": "Arctic Monkeys",
+   "seconds": 170,
+   "bpm": 82.6,
+   "video": "khyduwR1Uyw",
+   "backup": "30w8DyEJ__0"
+  },
+  {
+   "id": "1Ic9pKxGSJGM0LKeqf6lGe",
+   "title": "All Apologies",
+   "artist": "Nirvana",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "Ba_08WWIWV8",
+   "levels": true
+  },
+  {
+   "id": "63OQupATfueTdZMWTxW03A",
+   "title": "Karma Police",
+   "artist": "Radiohead",
+   "seconds": 264,
+   "bpm": 75.3,
+   "video": "4IJI6soiQhI",
+   "backup": "nbCOAPR33ME",
+   "levels": true
+  },
+  {
+   "id": "5iItYl3Q6wCnKVfpK1uNVf",
+   "title": "The Suburbs",
+   "artist": "Arcade Fire",
+   "seconds": 315,
+   "bpm": 0,
+   "video": "D1r9_zdygpw"
+  },
+  {
+   "id": "04uR2cdkgiaLIzebPcs25m",
+   "title": "Two Weeks",
+   "artist": "Grizzly Bear",
+   "seconds": 246,
+   "bpm": 79.9,
+   "video": "QSNVMVNKS7k"
+  },
+  {
+   "id": "0YJ9FWWHn9EfnN0lHwbzvV",
+   "title": "Jigsaw Falling Into Place",
+   "artist": "Radiohead",
+   "seconds": 249,
+   "bpm": 0,
+   "video": "CvjRlYpXS5U",
+   "levels": true
+  },
+  {
+   "id": "2QeutlLcJf2V1cMUUsDFT1",
+   "title": "Lotus Flower",
+   "artist": "Radiohead",
+   "seconds": 300,
+   "bpm": 0,
+   "video": "HgMAwBZ2M3w",
+   "backup": "cfOa1a8hYP8"
+  },
+  {
+   "id": "3DpuYpzkvUWXbmzCm6pfzR",
+   "title": "Burn the Witch",
+   "artist": "Radiohead",
+   "seconds": 221,
+   "bpm": 0,
+   "video": "qIm0fsMo0Rg",
+   "backup": "yI2oS2hoL0k"
+  },
+  {
+   "id": "6LgJvl0Xdtc73RJ1mmpotq",
+   "title": "Paranoid Android",
+   "artist": "Radiohead",
+   "seconds": 387,
+   "bpm": 0,
+   "video": "DExBeFCx3mQ",
+   "backup": "Lt8AfIeJOxw"
+  },
+  {
+   "id": "2kRFrWaLWiKq48YYVdGcm8",
+   "title": "Everything In Its Right Place",
+   "artist": "Radiohead",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "NUnXxh5U25Y",
+   "levels": true
+  },
+  {
+   "id": "57i3M29DWoo7RDk0Tf0LZG",
+   "title": "Daylight",
+   "artist": "Matt and Kim",
+   "seconds": 171,
+   "bpm": 0,
+   "video": "ubDtnbmkFHc",
+   "backup": "WgBeu3FVi60",
+   "levels": true
+  },
+  {
+   "id": "4wajJ1o7jWIg62YqpkHC7S",
+   "title": "Weird Fishes / Arpeggi",
+   "artist": "Radiohead",
+   "seconds": 318,
+   "bpm": 76.6,
+   "video": "LUjGtyYEi90"
+  },
+  {
+   "id": "73CKjW3vsUXRpy3NnX4H7F",
+   "title": "Fake Plastic Trees",
+   "artist": "Radiohead",
+   "seconds": 291,
+   "bpm": 0,
+   "video": "6gDhsUWCHrg"
+  },
+  {
+   "id": "1QFh8OH1e78dGd3VyJZCAC",
+   "title": "Boys Don't Cry",
+   "artist": "The Cure",
+   "seconds": 156,
+   "bpm": 0,
+   "video": "4KLVnmChtIE",
+   "backup": "latEhwt1uis"
+  },
+  {
+   "id": "5fbQCQt91LsVgXusFS0CCD",
+   "title": "Disorder",
+   "artist": "Joy Division",
+   "seconds": 209,
+   "bpm": 0,
+   "video": "5BIElTtN6Fs",
+   "levels": true
+  },
+  {
+   "id": "72boGlgSwUK01n44O2tOCv",
+   "title": "Lost in the Supermarket",
+   "artist": "The Clash",
+   "seconds": 227,
+   "bpm": 0,
+   "video": "FwNVTYwFXS0",
+   "backup": "KxLM5rKuas4",
+   "levels": true
+  },
+  {
+   "id": "1ULovMYbbglXIn9TQzMsKz",
+   "title": "King of Carrot Flowers Pts. 2 & 3",
+   "artist": "Neutral Milk Hotel",
+   "seconds": 186,
+   "bpm": 0,
+   "video": "0Tx54PFOotY",
+   "levels": true
+  },
+  {
+   "id": "5rfT032kGmLvbxZzfHlu5D",
+   "title": "In the Aeroplane Over the Sea",
+   "artist": "Neutral Milk Hotel",
+   "seconds": 202,
+   "bpm": 0,
+   "video": "r3DqBk9YNXA",
+   "levels": true
+  },
+  {
+   "id": "0eDQj41kzBhMKQIkTt6OJR",
+   "title": "A Certain Romance",
+   "artist": "Arctic Monkeys",
+   "seconds": 331,
+   "bpm": 0,
+   "video": "zMupng6KQeE"
+  },
+  {
+   "id": "75WFyYrXPMAWyN6jOBB7IC",
+   "title": "Good Song",
+   "artist": "Blur",
+   "seconds": 188,
+   "bpm": 0,
+   "video": "Ut2qsNhNc5o",
+   "backup": "VRrJugyk1Yw",
+   "levels": true
+  },
+  {
+   "id": "2O5UcpKolgLT8l8yAvEmID",
+   "title": "Rest My Chemistry",
+   "artist": "Interpol",
+   "seconds": 301,
+   "bpm": 0,
+   "video": "ykYMLQqD2kY",
+   "backup": "2uOyfqVuonQ"
+  },
+  {
+   "id": "0WZZJ0mDKIkLfL0710ssZt",
+   "title": "Neighborhood #1 (Tunnels)",
+   "artist": "Arcade Fire",
+   "seconds": 288,
+   "bpm": 0,
+   "video": "qg7XMMAuCJo",
+   "backup": "TwisvB3PVpU",
+   "levels": true
+  },
+  {
+   "id": "4absiGHMelB8eH976ytjBj",
+   "title": "Evil",
+   "artist": "Interpol",
+   "seconds": 216,
+   "bpm": 0,
+   "video": "uUOMQzQdU34",
+   "backup": "f2tuieXb718",
+   "levels": true
+  },
+  {
+   "id": "6ITuEsxEy2qPhqMowdDAeI",
+   "title": "Train in Vain (Stand by Me)",
+   "artist": "The Clash",
+   "seconds": 192,
+   "bpm": 0,
+   "video": "b3akwA6CJ8U",
+   "backup": "zqZSONJYNGI",
+   "levels": true
+  },
+  {
+   "id": "2DFRFqWNahKtFD112H2iEZ",
+   "title": "Do You Realize??",
+   "artist": "The Flaming Lips",
+   "seconds": 213,
+   "bpm": 0,
+   "video": "BhjKuOfzLB8",
+   "levels": true
+  },
+  {
+   "id": "1Bq65xKgu0kjSUMUlfWyPl",
+   "title": "Transmission",
+   "artist": "Joy Division",
+   "seconds": 218,
+   "bpm": 0,
+   "video": "Kx3EqNYQklg",
+   "backup": "4ajG9HZ5Yfs",
+   "levels": true
+  },
+  {
+   "id": "34iOH7LY3vme5rQxsVILZ4",
+   "title": "Love Will Tear Us Apart",
+   "artist": "Joy Division",
+   "seconds": 208,
+   "bpm": 0,
+   "video": "aYCshYyFzls",
+   "backup": "0r_ECI_JjIE",
+   "levels": true
+  },
+  {
+   "id": "2oSpQ7QtIKTNFfA08Cy0ku",
+   "title": "It's The End Of The World As We Know It (And I Feel Fine)",
+   "artist": "R.E.M.",
+   "seconds": 247,
+   "bpm": 0,
+   "video": "8OyBtMPqpNY",
+   "levels": true
+  },
+  {
+   "id": "59v1okflZrEkeb9JrxfJvX",
+   "title": "I Won't Hurt You",
+   "artist": "The West Coast Pop Art Experimental Band",
+   "seconds": 144,
+   "bpm": 0,
+   "video": "KRW97QbuZ6A",
+   "levels": true
+  },
+  {
+   "id": "5UWwZ5lm5PKu6eKsHAGxOk",
+   "title": "Everlong",
+   "artist": "Foo Fighters",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "AxuTd9rwEHQ",
+   "levels": true
+  },
+  {
+   "id": "1W5XugQJGhnSATMI5n002M",
+   "title": "Idioteque",
+   "artist": "Radiohead",
+   "seconds": 309,
+   "bpm": 0,
+   "video": "svwJTnZOaco",
+   "levels": true
+  },
+  {
+   "id": "1ZBqJilDGBVYktvlCEo9jC",
+   "title": "Obstacle 1",
+   "artist": "Interpol",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "NwYKAsbx8SU",
+   "levels": true
+  },
+  {
+   "id": "4dyx5SzxPPaD8xQIid5Wjj",
+   "title": "Young Folks",
+   "artist": "Peter Bjorn and John",
+   "seconds": 277,
+   "bpm": 0,
+   "video": "tUsH87zLvAg",
+   "backup": "iArXv64tCJA",
+   "levels": true
+  },
+  {
+   "id": "63G27PTar9LZQgKU2BKjx9",
+   "title": "The Universal",
+   "artist": "Blur",
+   "seconds": 239,
+   "bpm": 0,
+   "video": "ZirJSfvc-Mk",
+   "backup": "IxAqJ7c0zm0"
+  },
+  {
+   "id": "6cnw3JOLMgBYA2PLydO8mU",
+   "title": "All the Rage Back Home",
+   "artist": "Interpol",
+   "seconds": 262,
+   "bpm": 0,
+   "video": "OK2Mi5U5dcE",
+   "backup": "-u6DvRyyKGU"
+  },
+  {
+   "id": "1VcIbyyDX8j0GNxSlsRFeJ",
+   "title": "Slow Hands",
+   "artist": "Interpol",
+   "seconds": 184,
+   "bpm": 0,
+   "video": "NF_JMkZpuLg",
+   "backup": "4TwC5PKL1Ow"
+  },
+  {
+   "id": "1dyTcli07c77mtQK3ahUZR",
+   "title": "Just",
+   "artist": "Radiohead",
+   "seconds": 235,
+   "bpm": 0,
+   "video": "Qnk4jiWamm4"
+  },
+  {
+   "id": "758wEKVqfYopJIHYWdLVd4",
+   "title": "I Wanna Be Adored",
+   "artist": "The Stone Roses",
+   "seconds": 293,
+   "bpm": 0,
+   "video": "aa10yl8mirk",
+   "backup": "4D2qcbu26gs",
+   "levels": true
+  },
+  {
+   "id": "5QLHGv0DfpeXLNFo7SFEy1",
+   "title": "1979",
+   "artist": "The Smashing Pumpkins",
+   "seconds": 266,
+   "bpm": 0,
+   "video": "A6M0yLxLCNA",
+   "levels": true
+  },
+  {
+   "id": "5OS6hw3tFeWUiT3NPQyUM8",
+   "title": "Girls & Boys",
+   "artist": "Blur",
+   "seconds": 291,
+   "bpm": 0,
+   "video": "LCp77Yf54_k"
+  },
+  {
+   "id": "6Hmj7SrLRbreLVfVS7mV1S",
+   "title": "Wake Up",
+   "artist": "Arcade Fire",
+   "seconds": 335,
+   "bpm": 0,
+   "video": "gKNIMRGUQBA",
+   "backup": "sJRPPUr1yic",
+   "levels": true
+  },
+  {
+   "id": "3QPFfjj3tKy9r4VBvaJOiD",
+   "title": "Don´t Let It Pass",
+   "artist": "Junip",
+   "seconds": 237,
+   "bpm": 0,
+   "video": "yykTMtZfeRY",
+   "levels": true
+  },
+  {
+   "id": "11607FzqoipskTsXrwEHnJ",
+   "title": "Sunday Morning",
+   "artist": "The Velvet Underground, Nico",
+   "seconds": 176,
+   "bpm": 0,
+   "video": "kSC_IoD-Bxw",
+   "backup": "zZmCDDeD-ks"
+  },
+  {
+   "id": "6pb5BBnIM5IM7R1cqag6rE",
+   "title": "Big Me",
+   "artist": "Foo Fighters",
+   "seconds": 133,
+   "bpm": 0,
+   "video": "jMZg_J77ZSE",
+   "levels": true
+  },
+  {
+   "id": "4CWgqHRJjDLd2PCedMz8eY",
+   "title": "Waterfall",
+   "artist": "The Stone Roses",
+   "seconds": 279,
+   "bpm": 0,
+   "video": "Sk5bekdJ78o",
+   "backup": "59KrQ84j_yo",
+   "levels": true
+  },
+  {
+   "id": "4QlzkaRHtU8gAdwqjWmO8n",
+   "title": "Friday I'm In Love",
+   "artist": "The Cure",
+   "seconds": 215,
+   "bpm": 0,
+   "video": "_1RYVmLFaK8",
+   "backup": "mGgMZpGYiy8"
+  },
+  {
+   "id": "0hDQV9X1Da5JrwhK8gu86p",
+   "title": "Maps",
+   "artist": "Yeah Yeah Yeahs",
+   "seconds": 220,
+   "bpm": 0,
+   "video": "UKRo86ccTtY"
+  },
+  {
+   "id": "3KANrKOFYyAxfjQJHkgBdb",
+   "title": "Smile Like You Mean It",
+   "artist": "The Killers",
+   "seconds": 234,
+   "bpm": 0,
+   "video": "dy3O9N479i8",
+   "backup": "Dp4m2v4q_bg"
+  },
+  {
+   "id": "2fXKyAyPrEa24c6PJyqznF",
+   "title": "Common People - Full Length Version",
+   "artist": "Pulp",
+   "seconds": 352,
+   "bpm": 0,
+   "video": "TZOdKdxP8Wk",
+   "backup": "t7HNUVCv_X0"
+  },
+  {
+   "id": "1kAZE1Wtwg8sd7lCyLUweb",
+   "title": "Neighborhood #3 (Power Out)",
+   "artist": "Arcade Fire",
+   "seconds": 313,
+   "bpm": 0,
+   "video": "306cL4zf5GA"
+  },
+  {
+   "id": "003vvx7Niy0yvhvHt4a68B",
+   "title": "Mr. Brightside",
+   "artist": "The Killers",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "m2zUrruKjDQ",
+   "levels": true
+  },
+  {
+   "id": "6dBUzqjtbnIa1TwYbyw5CM",
+   "title": "Lovers Rock",
+   "artist": "TV Girl",
+   "seconds": 214,
+   "bpm": 0,
+   "video": "j_sG_Juncn8",
+   "levels": true
+  },
+  {
+   "id": "2exVVVKvdymCwOFdvmA2bq",
+   "title": "The Void",
+   "artist": "Spiritbox",
+   "seconds": 221,
+   "bpm": 0,
+   "video": "6ReRA1jsW_o",
+   "levels": true
+  },
+  {
+   "id": "6Cgq9eiClmR71VdI7f6NCp",
+   "title": "Various Disgraces",
+   "artist": "The Blam",
+   "seconds": 173,
+   "bpm": 0,
+   "video": "gra28YTFSas"
+  },
+  {
+   "id": "49Zt8N0m0RLLFzCELwV7yG",
+   "title": "Isolation - 2020 Digital Master",
+   "artist": "Joy Division",
+   "seconds": 173,
+   "bpm": 0,
+   "video": "y2dOn5L1jPU"
+  },
+  {
+   "id": "7k42ztYdHyKWrKrENxwjkV",
+   "title": "Atmosphere",
+   "artist": "Joy Division",
+   "seconds": 252,
+   "bpm": 0,
+   "video": "G7c3ESLr5oE",
+   "levels": true
+  },
+  {
+   "id": "5l9HdcOD0EXRL1StQ5Z45N",
+   "title": "Emberglow",
+   "artist": "Invent Animate",
+   "seconds": 262,
+   "bpm": 0,
+   "video": "ycjwPQd0Z34",
+   "backup": "ZVGe4L5NmyA",
+   "levels": true
+  },
+  {
+   "id": "7aOor99o8NNLZYElOXlBG1",
+   "title": "Highway Tune",
+   "artist": "Greta Van Fleet",
+   "seconds": 181,
+   "bpm": 0,
+   "video": "l3kg5lTswA0",
+   "backup": "aJg4OJxp-co"
+  },
+  {
+   "id": "7zPxIh1c3kJaNwmjdZ3GQX",
+   "title": "Hello Operator",
+   "artist": "The White Stripes",
+   "seconds": 156,
+   "bpm": 0,
+   "video": "PZWneKz92g4",
+   "levels": true
+  },
+  {
+   "id": "6Qyc6fS4DsZjB2mRW9DsQs",
+   "title": "Iris",
+   "artist": "The Goo Goo Dolls",
+   "seconds": 290,
+   "bpm": 0,
+   "video": "CNmVV_BuHBI",
+   "levels": true
+  },
+  {
+   "id": "2ynCjjrmED5CfiVn2ZLkUk",
+   "title": "Obstacles",
+   "artist": "Syd Matters",
+   "seconds": 209,
+   "bpm": 0,
+   "video": "ktxc0JmzqRk",
+   "backup": "jb1SkDjaXk8"
+  },
+  {
+   "id": "1SKPmfSYaPsETbRHaiA18G",
+   "title": "Somewhere Only We Know",
+   "artist": "Keane",
+   "seconds": 237,
+   "bpm": 0,
+   "video": "0LuignGmX_0",
+   "backup": "Oextk-If8HQ"
+  },
+  {
+   "id": "5ikdUUm6JbnEVnp35c7dvy",
+   "title": "I Am the Resurrection",
+   "artist": "The Stone Roses",
+   "seconds": 493,
+   "bpm": 0,
+   "video": "vWP54WPwYlI",
+   "backup": "vY9g-PgSiGA",
+   "levels": true
+  },
+  {
+   "id": "2mv6GY70UsHiTCGQZ4JfgC",
+   "title": "Fools Gold",
+   "artist": "The Stone Roses",
+   "seconds": 594,
+   "bpm": 0,
+   "video": "A7DLD1tYOnw",
+   "levels": true
+  },
+  {
+   "id": "6PwjJ58I4t7Mae9xfZ9l9v",
+   "title": "Somebody Told Me",
+   "artist": "The Killers",
+   "seconds": 197,
+   "bpm": 0,
+   "video": "liRMxUT8A2c",
+   "backup": "zgIfcF3WPA4"
+  },
+  {
+   "id": "6JvEXmRh3l2acBzvqavgT9",
+   "title": "Love Spreads",
+   "artist": "The Stone Roses",
+   "seconds": 347,
+   "bpm": 0,
+   "video": "0tb_c_EsPnA",
+   "levels": true
+  },
+  {
+   "id": "0wokCRaKD0zPNhMRXAgVsr",
+   "title": "Ordinary World",
+   "artist": "Duran Duran",
+   "seconds": 340,
+   "bpm": 0,
+   "video": "vm5iK_tNWAg",
+   "levels": true
+  },
+  {
+   "id": "57inMtXj5ZwnevKzP49bTT",
+   "title": "Elephant Stone",
+   "artist": "The Stone Roses",
+   "seconds": 291,
+   "bpm": 0,
+   "video": "fdiDRiR-fEY",
+   "levels": true
+  },
+  {
+   "id": "0se4Vq1NigeLfnnd8xI91p",
+   "title": "Ten Storey Love Song",
+   "artist": "The Stone Roses",
+   "seconds": 270,
+   "bpm": 0,
+   "video": "iM0xb95QiDc",
+   "backup": "0uNLw3pXlVM",
+   "levels": true
+  },
+  {
+   "id": "3ow0TQVttXQF8rLckmXgRx",
+   "title": "Cherub Rock",
+   "artist": "The Smashing Pumpkins",
+   "seconds": 298,
+   "bpm": 0,
+   "video": "6ywIjjj3YuA",
+   "levels": true
+  },
+  {
+   "id": "7mneRO01pJtLWlIiSptL9d",
+   "title": "Scenic",
+   "artist": "Ozean",
+   "seconds": 288,
+   "bpm": 90.5,
+   "video": "aG7RAc4IVJk",
+   "levels": true
+  },
+  {
+   "id": "37pKTyMwalomKCZjxTc2QZ",
+   "title": "Cherry-coloured Funk",
+   "artist": "Cocteau Twins",
+   "seconds": 192,
+   "bpm": 0,
+   "video": "PbbUeLkZt74",
+   "levels": true
+  },
+  {
+   "id": "08QGvTyesyJiodOHSH2QsW",
+   "title": "You And Whose Army?",
+   "artist": "Radiohead",
+   "seconds": 191,
+   "bpm": 0,
+   "video": "QQnc-hM80UQ",
+   "levels": true
+  },
+  {
+   "id": "6B8qmIsuiiq2scZgUgmXfE",
+   "title": "Packt Like Sardines In a Crushd Tin Box",
+   "artist": "Radiohead",
+   "seconds": 240,
+   "bpm": 0,
+   "video": "LwE4LNP8zsI",
+   "levels": true
+  },
+  {
+   "id": "797AyTQcqoQgqWQ1Qz184Y",
+   "title": "Kid A",
+   "artist": "Radiohead",
+   "seconds": 285,
+   "bpm": 0,
+   "video": "MXNbfU0Ww_E",
+   "levels": true
+  },
+  {
+   "id": "2k6hpKTyubRVOmQR11ViY3",
+   "title": "Demon Days",
+   "artist": "Gorillaz",
+   "seconds": 268,
+   "bpm": 0,
+   "video": "OO4haiXI8B8",
+   "levels": true
+  },
+  {
+   "id": "5Rx2i5nJLxMZAd9F2Wuel6",
+   "title": "The Wolf",
+   "artist": "Witch Post",
+   "seconds": 210,
+   "bpm": 0,
+   "video": "nQCH5msMoeY",
+   "backup": "1ocDSbjWdBY"
+  },
+  {
+   "id": "3kfU69RZCaELbZfSd0mwCY",
+   "title": "Tempter",
+   "artist": "Stereolab",
+   "seconds": 354,
+   "bpm": 0,
+   "video": "wUewmrKKYYk"
+  },
+  {
+   "id": "7uv632EkfwYhXoqf8rhYrg",
+   "title": "Angel",
+   "artist": "Massive Attack, Horace Andy",
+   "seconds": 380,
+   "bpm": 0,
+   "video": "66A_3uwuZ_I",
+   "backup": "HLrqNhgdiC0"
+  },
+  {
+   "id": "2EEinN4Zk8MUv4OQuLsTBj",
+   "title": "Age of Consent",
+   "artist": "New Order",
+   "seconds": 315,
+   "bpm": 0,
+   "video": "gG9fEaITgCk",
+   "backup": "zs6ZafVG5qM",
+   "levels": true
+  },
+  {
+   "id": "7I5TgzRBPcnUafTJaZFbfy",
+   "title": "Carolyn's Fingers",
+   "artist": "Cocteau Twins",
+   "seconds": 186,
+   "bpm": 0,
+   "video": "9869DezEfzI",
+   "backup": "NhGoZLudKyk",
+   "levels": true
+  }
+ ],
+ "rock": [
+  {
+   "id": "4bHsxqR3GMrXTxEPLuK5ue",
+   "title": "Don't Stop Believin'",
+   "artist": "Journey",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "mM3Vmn4pdog",
+   "backup": "PIFUWHvSixw"
+  },
+  {
+   "id": "3QZ7uX97s82HFYSmQUAN1D",
+   "title": "Tom Sawyer",
+   "artist": "Rush",
+   "seconds": 277,
+   "bpm": 0,
+   "video": "QJ4-9tAf9UQ",
+   "backup": "qqZJRpiAbUg",
+   "levels": true
+  },
+  {
+   "id": "7HKez549fwJQDzx3zLjHKC",
+   "title": "Start Me Up",
+   "artist": "The Rolling Stones",
+   "seconds": 213,
+   "bpm": 0,
+   "video": "VRwn2DeXhLs",
+   "backup": "SGyOaCXr8Lw"
+  },
+  {
+   "id": "7DD7eSuYSC5xk2ArU62esN",
+   "title": "Help!",
+   "artist": "The Beatles",
+   "seconds": 140,
+   "bpm": 0,
+   "video": "MKUex3fci5c",
+   "backup": "N4KvafPbauw",
+   "levels": true
+  },
+  {
+   "id": "7N3PAbqfTjSEU1edb2tY8j",
+   "title": "Jump",
+   "artist": "Van Halen",
+   "seconds": 242,
+   "bpm": 129.9,
+   "video": "bX9RMdcFQAw",
+   "backup": "ggJI9dKBk48",
+   "levels": true
+  },
+  {
+   "id": "40riOy7x9W7GXjyGp4pjAv",
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "seconds": 391,
+   "bpm": 73.6,
+   "video": "BciS5krYL80"
+  },
+  {
+   "id": "1hlveB9M6ijHZRbzZ2teyh",
+   "title": "We're Not Gonna Take It",
+   "artist": "Twisted Sister",
+   "seconds": 220,
+   "bpm": 0,
+   "video": "orsonBB3Lf4"
+  },
+  {
+   "id": "2PzU4IB8Dr6mxV3lHuaG34",
+   "title": "(I Can't Get No) Satisfaction",
+   "artist": "The Rolling Stones",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "eUpb-ALfUzc",
+   "backup": "ySppDOLmiSQ"
+  },
+  {
+   "id": "0GONea6G2XdnHWjNZd6zt3",
+   "title": "Summer Of '69",
+   "artist": "Bryan Adams",
+   "seconds": 216,
+   "bpm": 0,
+   "video": "9f06QZCVUHg"
+  },
+  {
+   "id": "1QEEqeFIZktqIpPI4jSVSF",
+   "title": "More Than a Feeling",
+   "artist": "Boston",
+   "seconds": 285,
+   "bpm": 108.7,
+   "video": "ufQUxoidxkM"
+  },
+  {
+   "id": "63T7DJ1AFDD6Bn8VzG6JE8",
+   "title": "Paint It, Black",
+   "artist": "The Rolling Stones",
+   "seconds": 202,
+   "bpm": 0,
+   "video": "170sceOWWXc",
+   "backup": "2zWUlVbtHHc"
+  },
+  {
+   "id": "2LawezPeJhN4AWuSB0GtAU",
+   "title": "Have You Ever Seen The Rain",
+   "artist": "Creedence Clearwater Revival",
+   "seconds": 160,
+   "bpm": 0,
+   "video": "Xwy-3aI435o"
+  },
+  {
+   "id": "3qiyyUfYe7CRYLucrPmulD",
+   "title": "Baba O'Riley",
+   "artist": "The Who",
+   "seconds": 300,
+   "bpm": 0,
+   "video": "rIbMbXjbW98",
+   "levels": true
+  },
+  {
+   "id": "5CQ30WqJwcep0pYcV4AMNc",
+   "title": "Stairway to Heaven",
+   "artist": "Led Zeppelin",
+   "seconds": 483,
+   "bpm": 0,
+   "video": "iXQUu5Dti4g",
+   "backup": "X791IzOwt3Q"
+  },
+  {
+   "id": "1Ud6moTC0KyXMq1Oxfien0",
+   "title": "Sympathy For The Devil",
+   "artist": "The Rolling Stones",
+   "seconds": 378,
+   "bpm": 0,
+   "video": "HOYLkf3lZQo",
+   "backup": "uWepTCBBnLo",
+   "levels": true
+  },
+  {
+   "id": "6LbbHFEajG9e4m0G3L47c4",
+   "title": "Pinball Wizard",
+   "artist": "The Who",
+   "seconds": 181,
+   "bpm": 0,
+   "video": "3xZzGtDW2p4",
+   "backup": "hHc7bR6y06M"
+  },
+  {
+   "id": "23IJ5wLRhEZ9DOuia5mPiZ",
+   "title": "Who Are You",
+   "artist": "The Who",
+   "seconds": 382,
+   "bpm": 0,
+   "video": "LYb_nqU_43w"
+  },
+  {
+   "id": "5EWPGh7jbTNO2wakv8LjUI",
+   "title": "Free Bird",
+   "artist": "Lynyrd Skynyrd",
+   "seconds": 547,
+   "bpm": 0,
+   "video": "MQNRKX8GwPo",
+   "backup": "IGLVMBTIAPE"
+  },
+  {
+   "id": "05RgAMGypEvqhNs5hPCbMS",
+   "title": "Panama",
+   "artist": "Van Halen",
+   "seconds": 210,
+   "bpm": 0,
+   "video": "YRFKU6QvBJY",
+   "backup": "2wHU5ocfFsA"
+  },
+  {
+   "id": "6ToM0uwxtPKo9CMpbPGYvM",
+   "title": "Break on Through (To the Other Side)",
+   "artist": "The Doors",
+   "seconds": 146,
+   "bpm": 90.7,
+   "video": "NFeUko-lQHg",
+   "levels": true
+  },
+  {
+   "id": "24NwBd5vZ2CK8VOQVnqdxr",
+   "title": "Sweet Emotion",
+   "artist": "Aerosmith",
+   "seconds": 274,
+   "bpm": 99.3,
+   "video": "15aa3WIHk5M",
+   "backup": "82cJgPXU-ik"
+  },
+  {
+   "id": "6Vjk8MNXpQpi0F4BefdTyq",
+   "title": "Kashmir",
+   "artist": "Led Zeppelin",
+   "seconds": 517,
+   "bpm": 81.4,
+   "video": "tzVJPgCn-Z8",
+   "backup": "SsaFBNvhceA",
+   "levels": true
+  },
+  {
+   "id": "3qT4bUD1MaWpGrTwcvguhb",
+   "title": "Black Dog",
+   "artist": "Led Zeppelin",
+   "seconds": 295,
+   "bpm": 0,
+   "video": "yBuub4Xe1mw",
+   "backup": "XIiu0JI3I5g",
+   "levels": true
+  },
+  {
+   "id": "6HhVHZTzhjvS5erfCm4roh",
+   "title": "Eminence Front",
+   "artist": "The Who",
+   "seconds": 340,
+   "bpm": 0,
+   "video": "xODK_OwxpHM",
+   "backup": "MRI4UmRyXU4"
+  },
+  {
+   "id": "0vJYFKg9z1IvZiQUyX19cD",
+   "title": "Iron Man",
+   "artist": "Black Sabbath",
+   "seconds": 354,
+   "bpm": 0,
+   "video": "b3-QqGVt-tM",
+   "levels": true
+  },
+  {
+   "id": "2z71jdeVcC782NgsYZ6N8q",
+   "title": "Paranoid",
+   "artist": "Black Sabbath",
+   "seconds": 167,
+   "bpm": 81.6,
+   "video": "m7nwbJLO9qo",
+   "backup": "WfmXJuurKH8",
+   "levels": true
+  },
+  {
+   "id": "2MuWTIM3b0YEAskbeeFE1i",
+   "title": "Master Of Puppets",
+   "artist": "Metallica",
+   "seconds": 515,
+   "bpm": 0,
+   "video": "E0ozmU9cJDg",
+   "levels": true
+  },
+  {
+   "id": "5IX4TbIR5mMHGE4wiWwKW0",
+   "title": "One",
+   "artist": "Metallica",
+   "seconds": 447,
+   "bpm": 0,
+   "video": "tlO3lZhDukU"
+  },
+  {
+   "id": "3tcaltthSz9s6awB6koVRo",
+   "title": "Good Times Bad Times",
+   "artist": "Led Zeppelin",
+   "seconds": 168,
+   "bpm": 0,
+   "video": "lsZG7n7ries",
+   "backup": "2u-n__lHhWU"
+  },
+  {
+   "id": "63OFKbMaZSDZ4wtesuuq6f",
+   "title": "Born To Be Wild",
+   "artist": "Steppenwolf",
+   "seconds": 210,
+   "bpm": 0,
+   "video": "93fAJe8WVjA",
+   "backup": "igvP806798U",
+   "levels": true
+  },
+  {
+   "id": "2kkvB3RNRzwjFdGhaUA0tz",
+   "title": "Layla",
+   "artist": "Derek & The Dominos",
+   "seconds": 424,
+   "bpm": 0,
+   "video": "TngViNw2pOo",
+   "levels": true
+  },
+  {
+   "id": "14uQWXYRflpBP8J6olZ8mH",
+   "title": "Gimme Shelter",
+   "artist": "The Rolling Stones",
+   "seconds": 270,
+   "bpm": 0,
+   "video": "QeglgSWKSIY",
+   "backup": "BINqh-LMQX0",
+   "levels": true
+  },
+  {
+   "id": "72Z17vmmeQKAg8bptWvpVG",
+   "title": "Space Oddity",
+   "artist": "David Bowie",
+   "seconds": 318,
+   "bpm": 0,
+   "video": "5PgdZDXg0z0",
+   "backup": "tRNpjt29n6Y"
+  },
+  {
+   "id": "0UvCh63URrLFcPkKt99hHd",
+   "title": "Don't Look Back in Anger",
+   "artist": "Oasis",
+   "seconds": 290,
+   "bpm": 0,
+   "video": "aW_8kbyOKeQ",
+   "backup": "oplra1FJxWI",
+   "levels": true
+  },
+  {
+   "id": "5qqabIl2vWzo9ApSC317sa",
+   "title": "Wonderwall",
+   "artist": "Oasis",
+   "seconds": 259,
+   "bpm": 0,
+   "video": "hpSrLjc5SMs",
+   "backup": "FVdjZYfDuLE",
+   "levels": true
+  },
+  {
+   "id": "0cJPLFrlV7TTCyPLupHzcH",
+   "title": "Won't Get Fooled Again - Original Album Version",
+   "artist": "The Who",
+   "seconds": 511,
+   "bpm": 0,
+   "video": "_NzLs-xSss0",
+   "levels": true
+  },
+  {
+   "id": "1hTUFqJuQAMjXVGwUPWDqi",
+   "title": "We Can Work It Out",
+   "artist": "The Beatles",
+   "seconds": 136,
+   "bpm": 0,
+   "video": "IgRrWPdzkao",
+   "backup": "xedn8vp6W20",
+   "levels": true
+  },
+  {
+   "id": "5HNCy40Ni5BZJFw1TKzRsC",
+   "title": "Comfortably Numb",
+   "artist": "Pink Floyd",
+   "seconds": 382,
+   "bpm": 0,
+   "video": "4FLjT5V5Hog",
+   "levels": true
+  },
+  {
+   "id": "0hKRSZhUGEhKU6aNSPBACZ",
+   "title": "A Day In The Life",
+   "artist": "The Beatles",
+   "seconds": 337,
+   "bpm": 0,
+   "video": "UYeV7jLBXvA",
+   "backup": "YSGHER4BWME",
+   "levels": true
+  },
+  {
+   "id": "3pSJtP2BOA9zxU7r6bPPkH",
+   "title": "In A Hand Or A Face",
+   "artist": "The Who",
+   "seconds": 205,
+   "bpm": 0,
+   "video": "Qtu22x9NHEs",
+   "backup": "JWQEmqPNfac"
+  },
+  {
+   "id": "0pNeVovbiZHkulpGeOx1Gj",
+   "title": "Something",
+   "artist": "The Beatles",
+   "seconds": 182,
+   "bpm": 0,
+   "video": "VWO3nEuWo4k",
+   "backup": "uXRvmkQLyTc",
+   "levels": true
+  },
+  {
+   "id": "130JVVM4uOI3Qglf45JSbx",
+   "title": "Naked Eye - The Young Vic Theatre Live Version",
+   "artist": "The Who, Andy Macpherson, Jon Astley",
+   "seconds": 331,
+   "bpm": 0,
+   "video": "GNydFemF4Gw",
+   "levels": true
+  },
+  {
+   "id": "0JBvtprXP2Z0LP3jmzA7Xp",
+   "title": "Baby, You're A Rich Man",
+   "artist": "The Beatles",
+   "seconds": 181,
+   "bpm": 0,
+   "video": "i5m-sgtwFck",
+   "backup": "ugZwAJIKXAQ",
+   "levels": true
+  },
+  {
+   "id": "68BTFws92cRztMS1oQ7Ewj",
+   "title": "All You Need Is Love",
+   "artist": "The Beatles",
+   "seconds": 230,
+   "bpm": 0,
+   "video": "_7xMfIp-irg",
+   "backup": "4EGczv7iiEk",
+   "levels": true
+  },
+  {
+   "id": "5qlckstqDQ2RskL0SJsDYx",
+   "title": "Fat Old Sun",
+   "artist": "Pink Floyd",
+   "seconds": 324,
+   "bpm": 0,
+   "video": "A6-_w-hj7S4",
+   "backup": "x7ZZZxjhL3k"
+  },
+  {
+   "id": "2aoo2jlRnM3A0NyLQqMN2f",
+   "title": "All Along the Watchtower",
+   "artist": "Jimi Hendrix",
+   "seconds": 241,
+   "bpm": 0,
+   "video": "wVLqFQ5QT7Y"
+  },
+  {
+   "id": "29b2b96jozyD9GPCkOrVLs",
+   "title": "Day Tripper",
+   "artist": "The Beatles",
+   "seconds": 169,
+   "bpm": 0,
+   "video": "2IbPn5j2YKk",
+   "backup": "WzjLln_aI2U",
+   "levels": true
+  },
+  {
+   "id": "0cKk8BKEi7zXbdrYdyqBP5",
+   "title": "Behind Blue Eyes",
+   "artist": "The Who",
+   "seconds": 221,
+   "bpm": 0,
+   "video": "vm7eDQLoZfA",
+   "backup": "KmbCOMM8peo",
+   "levels": true
+  },
+  {
+   "id": "0wJoRiX5K5BxlqZTolB2LD",
+   "title": "Purple Haze",
+   "artist": "Jimi Hendrix",
+   "seconds": 171,
+   "bpm": 0,
+   "video": "cbG7HEEPE1o"
+  },
+  {
+   "id": "389QX9Q1eUOEZ19vtzzI9O",
+   "title": "While My Guitar Gently Weeps",
+   "artist": "The Beatles",
+   "seconds": 285,
+   "bpm": 0,
+   "video": "bI8P6ZSHSvE",
+   "backup": "YFDg-pgE0Hk"
+  },
+  {
+   "id": "4MLBqAEzNN89o2M9h92Z26",
+   "title": "Get Back",
+   "artist": "The Beatles",
+   "seconds": 189,
+   "bpm": 0,
+   "video": "IKJqecxswCA",
+   "backup": "YEESfv-11ng",
+   "levels": true
+  },
+  {
+   "id": "4e9hUiLsN4mx61ARosFi7p",
+   "title": "The Spirit Of Radio",
+   "artist": "Rush",
+   "seconds": 296,
+   "bpm": 0,
+   "video": "wPBinohXHLc",
+   "backup": "ws2hOsgrLVA"
+  },
+  {
+   "id": "5xYC2ZJJ9TMJL8BOl85O2R",
+   "title": "Hey Bulldog",
+   "artist": "The Beatles",
+   "seconds": 191,
+   "bpm": 0,
+   "video": "g6DVE305g0s",
+   "backup": "KNsee-gRLAY",
+   "levels": true
+  },
+  {
+   "id": "1qRA5BS78u3gME0loMl9AA",
+   "title": "For What It's Worth",
+   "artist": "Buffalo Springfield",
+   "seconds": 154,
+   "bpm": 0,
+   "video": "1eD-8NTwP9I"
+  },
+  {
+   "id": "0aym2LBJBk9DAYuHHutrIl",
+   "title": "Hey Jude",
+   "artist": "The Beatles",
+   "seconds": 426,
+   "bpm": 0,
+   "video": "mQER0A0ej0M",
+   "levels": true
+  },
+  {
+   "id": "0xHxeH4QTqlfNrQvczkoTA",
+   "title": "I Can't Explain",
+   "artist": "The Who",
+   "seconds": 126,
+   "bpm": 0,
+   "video": "3UZ4ZTIG4ig",
+   "backup": "voMja9C-coI",
+   "levels": true
+  },
+  {
+   "id": "6mFkJmJqdDVQ1REhVfGgd1",
+   "title": "Wish You Were Here",
+   "artist": "Pink Floyd",
+   "seconds": 338,
+   "bpm": 0,
+   "video": "4K6cvc27_CE",
+   "levels": true
+  },
+  {
+   "id": "3ieDOGcOqVxScs2VZBzidt",
+   "title": "Learning to Fly",
+   "artist": "Pink Floyd",
+   "seconds": 292,
+   "bpm": 0,
+   "video": "Orrvnf7aPrA",
+   "levels": true
+  },
+  {
+   "id": "0EaLRxrtnq7Mqhdf8q9txr",
+   "title": "Run Like Hell",
+   "artist": "Pink Floyd",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "y_Ol8avCkXg",
+   "levels": true
+  },
+  {
+   "id": "1gJy93yw33uBxRHZn8KFEz",
+   "title": "Lovely Rita",
+   "artist": "The Beatles",
+   "seconds": 166,
+   "bpm": 0,
+   "video": "ysDwR5SIR1Q",
+   "backup": "eqe_yLT8wd4",
+   "levels": true
+  },
+  {
+   "id": "3UDmHZcBTQp8Iu8droNtUl",
+   "title": "Revolution",
+   "artist": "The Beatles",
+   "seconds": 205,
+   "bpm": 0,
+   "video": "6MbqzDm1uCo",
+   "backup": "AFckPkukF7g"
+  },
+  {
+   "id": "4u2dUchYraxM1SFBHuE32o",
+   "title": "Boris The Spider",
+   "artist": "The Who",
+   "seconds": 147,
+   "bpm": 0,
+   "video": "EXT4aM7Py1I",
+   "backup": "Lr8uz46Hk2Q"
+  },
+  {
+   "id": "4u9f8hqstB7iITDJNzKhQx",
+   "title": "My Generation",
+   "artist": "The Who",
+   "seconds": 199,
+   "bpm": 0,
+   "video": "MgJ9K7cPRKk",
+   "backup": "fRipFYoji2A"
+  },
+  {
+   "id": "5cHnoalJPx909Umw8EoroV",
+   "title": "The Trees",
+   "artist": "Rush",
+   "seconds": 283,
+   "bpm": 0,
+   "video": "0jRafVKRg18",
+   "backup": "i2Owouevngg"
+  },
+  {
+   "id": "1fDsrQ23eTAVFElUMaf38X",
+   "title": "American Pie",
+   "artist": "Don McLean",
+   "seconds": 517,
+   "bpm": 0,
+   "video": "iX_TFkut1PM",
+   "backup": "PRpiBpDy7MQ"
+  },
+  {
+   "id": "4vpeKl0vMGdAXpZiQB2Dtd",
+   "title": "White Rabbit",
+   "artist": "Jefferson Airplane",
+   "seconds": 151,
+   "bpm": 0,
+   "video": "5aeWicwy7fA",
+   "backup": "pnJM_jC7j_4",
+   "levels": true
+  },
+  {
+   "id": "7AL6qzIDHIX7pEUWrzNiIs",
+   "title": "Hurdy Gurdy Man",
+   "artist": "Donovan",
+   "seconds": 193,
+   "bpm": 0,
+   "video": "Cpcye9GhCRc",
+   "backup": "CHxfOZH8cew"
+  },
+  {
+   "id": "0vI64OhYqTo6KYswDlx0yT",
+   "title": "Keep Talking",
+   "artist": "Pink Floyd",
+   "seconds": 371,
+   "bpm": 0,
+   "video": "IQMvqGqsZHg",
+   "backup": "wbOTkDn49qI"
+  },
+  {
+   "id": "1aV8FeJiQpZXFY35rLNNu0",
+   "title": "The Scarecrow",
+   "artist": "Pink Floyd",
+   "seconds": 131,
+   "bpm": 0,
+   "video": "dfFrKks87OA",
+   "backup": "3ZajTkMu9kc"
+  },
+  {
+   "id": "6IAVxNFi1W88UhDeyvOsdo",
+   "title": "Fat Bottomed Girls",
+   "artist": "Queen",
+   "seconds": 256,
+   "bpm": 0,
+   "video": "w3ay-dSVjZU"
+  },
+  {
+   "id": "4mn2kNTqiGLwaUR8JdhJ1l",
+   "title": "House of the Rising Sun",
+   "artist": "The Animals",
+   "seconds": 270,
+   "bpm": 0,
+   "video": "RxDZFgBCHk4",
+   "backup": "PqW4GCmQSt4"
+  },
+  {
+   "id": "0hqjsgWRfMBf2s8xsvRq1M",
+   "title": "Hello, Goodbye",
+   "artist": "The Beatles",
+   "seconds": 208,
+   "bpm": 0,
+   "video": "ywZqBGHDTlA",
+   "backup": "P2C3f0Atcoo",
+   "levels": true
+  },
+  {
+   "id": "7iN1s7xHE4ifF5povM6A48",
+   "title": "Let It Be",
+   "artist": "The Beatles",
+   "seconds": 243,
+   "bpm": 0,
+   "video": "QDYfEBY9NM4",
+   "backup": "HzvDofigTKQ",
+   "levels": true
+  },
+  {
+   "id": "4P3VPAvME1i9qVk0MIubTa",
+   "title": "And Your Bird Can Sing - 2022 Mix",
+   "artist": "The Beatles",
+   "seconds": 121,
+   "bpm": 0,
+   "video": "sOUlbredoUM",
+   "levels": true
+  },
+  {
+   "id": "4ZmjfLdJXbqjAENqk7eWSE",
+   "title": "Piggies",
+   "artist": "The Beatles",
+   "seconds": 124,
+   "bpm": 0,
+   "video": "RhY1x8CpWeI",
+   "backup": "t0nzZ8-kIf0"
+  },
+  {
+   "id": "1PEgOBCi6NmX7soehc3IOk",
+   "title": "It's Not Enough",
+   "artist": "The Who",
+   "seconds": 243,
+   "bpm": 0,
+   "video": "NXFT2Kbxhpo",
+   "backup": "ttVp6A4ecaA",
+   "levels": true
+  },
+  {
+   "id": "1uBsu3PbD2909UBIfEMLvK",
+   "title": "Jumpin' Jack Flash",
+   "artist": "The Rolling Stones",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "KXUJMaYzh6U",
+   "backup": "5ONeLM0siMk",
+   "levels": true
+  },
+  {
+   "id": "2Z0Rnba2lznzW2SeEvayPE",
+   "title": "Pet Sounds",
+   "artist": "The Beach Boys",
+   "seconds": 158,
+   "bpm": 0,
+   "video": "EeN_NytxKEc",
+   "backup": "hc8nPKj6V4c",
+   "levels": true
+  },
+  {
+   "id": "5UgT7w6zVZjP3oyawMzbiK",
+   "title": "The End",
+   "artist": "The Doors",
+   "seconds": 703,
+   "bpm": 0,
+   "video": "BXqPNlng6uI",
+   "backup": "KFfch6-D_60"
+  },
+  {
+   "id": "1gnP3cx9uzFAVll8OfBcqz",
+   "title": "This Time Tomorrow",
+   "artist": "The Kinks",
+   "seconds": 204,
+   "bpm": 126.7,
+   "video": "jW1FYmr92h8",
+   "backup": "zN--PCFmenA",
+   "levels": true
+  },
+  {
+   "id": "3AhXZa8sUQht0UEdBJgpGc",
+   "title": "Like a Rolling Stone",
+   "artist": "Bob Dylan",
+   "seconds": 372,
+   "bpm": 0,
+   "video": "syNLBJ_Lq9E",
+   "backup": "ZAigkYd0ipE"
+  },
+  {
+   "id": "7vDL10t1MWPh5TTqaa8cY3",
+   "title": "Slip Kid",
+   "artist": "The Who",
+   "seconds": 272,
+   "bpm": 0,
+   "video": "P2tCd1uGRLE",
+   "backup": "guheEmG1j9E"
+  },
+  {
+   "id": "2ClyE7EHo64kkl0HKwdL3i",
+   "title": "Yellow Submarine - 2022 Mix",
+   "artist": "The Beatles",
+   "seconds": 159,
+   "bpm": 0,
+   "video": "KuqMJ9qdflw",
+   "levels": true
+  },
+  {
+   "id": "5sFSXKwsf1KvKpZngwVtlI",
+   "title": "I Me Mine - 2021 Mix",
+   "artist": "The Beatles",
+   "seconds": 145,
+   "bpm": 0,
+   "video": "lEWuXKOjcVE",
+   "levels": true
+  },
+  {
+   "id": "3GvqSAsapwHOtkCvAEMz7m",
+   "title": "I Don't Even Know Myself",
+   "artist": "The Who",
+   "seconds": 295,
+   "bpm": 0,
+   "video": "SKavqfUmdE8",
+   "backup": "0GhFFoxQS_0",
+   "levels": true
+  },
+  {
+   "id": "7vidktgNZFQylTgH1GEnMs",
+   "title": "Cold as Ice",
+   "artist": "Foreigner",
+   "seconds": 203,
+   "bpm": 0,
+   "video": "a0T4nyB9k88",
+   "backup": "ySb1f9zWJkQ"
+  },
+  {
+   "id": "3RkQ3UwOyPqpIiIvGVewuU",
+   "title": "Mr. Tambourine Man",
+   "artist": "Bob Dylan",
+   "seconds": 327,
+   "bpm": 0,
+   "video": "m8tN2HgPH6I",
+   "backup": "oecX_1pqxk0"
+  },
+  {
+   "id": "3hXfw2gP25VxNwESNVJjqV",
+   "title": "Magic Bus",
+   "artist": "The Who",
+   "seconds": 199,
+   "bpm": 0,
+   "video": "B3oCB9RdiB4",
+   "backup": "T9Re0X-8p5o"
+  },
+  {
+   "id": "5xUz3xvyPPrNfnBrh9IOZa",
+   "title": "Let There Be More Light",
+   "artist": "Pink Floyd",
+   "seconds": 337,
+   "bpm": 0,
+   "video": "Bq8Xa09zyu4",
+   "backup": "lE-cts4_3iU"
+  },
+  {
+   "id": "2Cdvbe2G4hZsnhNMKyGrie",
+   "title": "I Love Rock 'N Roll",
+   "artist": "Joan Jett & the Blackhearts",
+   "seconds": 175,
+   "bpm": 0,
+   "video": "8-hM3bTmV48"
+  },
+  {
+   "id": "2K2M0TcglCRLLpFOzKeFZA",
+   "title": "Sunshine Of Your Love",
+   "artist": "Cream",
+   "seconds": 250,
+   "bpm": 0,
+   "video": "f3y8jf01UY8"
+  },
+  {
+   "id": "5MMnwYs0hIxkENRsbkWJ2G",
+   "title": "Smoke On The Water",
+   "artist": "Deep Purple",
+   "seconds": 341,
+   "bpm": 0,
+   "video": "1L3XxUxEb6U",
+   "backup": "qK7j_EERgT4"
+  },
+  {
+   "id": "0LoQuiekvzqx7n8flgEKzF",
+   "title": "Get It On",
+   "artist": "T. Rex",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "cp1m4B3HRhg"
+  },
+  {
+   "id": "2udGjDmpK1dH9VGyw7nrei",
+   "title": "Cocaine",
+   "artist": "Eric Clapton",
+   "seconds": 222,
+   "bpm": 0,
+   "video": "O6yeLNNVa4A",
+   "backup": "bsrQa_bagZs"
+  },
+  {
+   "id": "0qdQUeKVyevrbKhAo0ibxS",
+   "title": "My Sweet Lord",
+   "artist": "George Harrison",
+   "seconds": 281,
+   "bpm": 0,
+   "video": "6wHBsMoHFWs",
+   "backup": "XWTvkcHlOPQ",
+   "levels": true
+  },
+  {
+   "id": "0pQskrTITgmCMyr85tb9qq",
+   "title": "Starman",
+   "artist": "David Bowie",
+   "seconds": 254,
+   "bpm": 100.7,
+   "video": "aBKEt3MhNMM",
+   "backup": "t365MuktYQs"
+  },
+  {
+   "id": "6C4LXC9UFH1IKiHYOp0BiJ",
+   "title": "Sunday Bloody Sunday",
+   "artist": "U2",
+   "seconds": 279,
+   "bpm": 0,
+   "video": "d8FYJ9qvegI",
+   "backup": "zhMD7nt1LIg"
+  },
+  {
+   "id": "07b5vArZtW08PuEqCw61Ei",
+   "title": "Pet Sematary",
+   "artist": "Ramones",
+   "seconds": 209,
+   "bpm": 74,
+   "video": "K758L9H4xSE",
+   "backup": "HJWFsZ_YUc4",
+   "levels": true
+  },
+  {
+   "id": "3y4Uza6K58JXQ7RYya8ZI5",
+   "title": "Shelter from the Storm",
+   "artist": "Bob Dylan",
+   "seconds": 301,
+   "bpm": 108,
+   "video": "IzaXlq1Pdmk",
+   "backup": "-gsDBuHwqbM"
+  },
+  {
+   "id": "4vO9dmzNRqDhFY3jD1a3P7",
+   "title": "Mississippi Queen",
+   "artist": "Mountain",
+   "seconds": 151,
+   "bpm": 139.6,
+   "video": "VbP4qf8PjfI",
+   "backup": "khjaSIz5tQo"
+  },
+  {
+   "id": "6q3URBXG6Tr9pMU0bOlvrc",
+   "title": "Take Up Thy Stethoscope and Walk",
+   "artist": "Pink Floyd",
+   "seconds": 186,
+   "bpm": 73.8,
+   "video": "ZkBA6nQUMcA",
+   "backup": "Jk_OJhx3d2U"
+  },
+  {
+   "id": "2EC9IJj7g0mN1Q5VrZkiYY",
+   "title": "Rebel Rebel",
+   "artist": "David Bowie",
+   "seconds": 275,
+   "bpm": 126.1,
+   "video": "8jxhpOYNcDY",
+   "backup": "DJxCsVcZL2I"
+  },
+  {
+   "id": "4DMKwE2E2iYDKY01C335Uw",
+   "title": "Carry on Wayward Son",
+   "artist": "Kansas",
+   "seconds": 323,
+   "bpm": 126.9,
+   "video": "tz6u9suVNlY",
+   "backup": "P5ZJui3aPoQ"
+  },
+  {
+   "id": "2Dsy7Ls7OuvG1fpjrKI5AE",
+   "title": "Arnold Layne",
+   "artist": "Pink Floyd",
+   "seconds": 176,
+   "bpm": 133.4,
+   "video": "KRB5Pg_oPp0",
+   "backup": "uZQxMvcZPwY"
+  },
+  {
+   "id": "7Jh1bpe76CNTCgdgAdBw4Z",
+   "title": "\"Heroes\"",
+   "artist": "David Bowie",
+   "seconds": 371,
+   "bpm": 112.3,
+   "video": "YLp2cW7ICCU"
+  },
+  {
+   "id": "7pu8AhGUxHZSCWTkQ2eb5M",
+   "title": "Bad Reputation",
+   "artist": "Joan Jett & the Blackhearts",
+   "seconds": 169,
+   "bpm": 102.3,
+   "video": "LfCm57XdpO0"
+  },
+  {
+   "id": "1zSzJAosfqJugLx7mZl5xt",
+   "title": "Keep Me in Your Heart",
+   "artist": "Warren Zevon",
+   "seconds": 208,
+   "bpm": 88.8,
+   "video": "QQqCV7W3kBw",
+   "backup": "ODRGLFQ-QcY"
+  },
+  {
+   "id": "2loweLvzkHJTe7sbbw1nO8",
+   "title": "Stay",
+   "artist": "Pink Floyd",
+   "seconds": 248,
+   "bpm": 114.4,
+   "video": "97Xfdx77NRI"
+  },
+  {
+   "id": "52vA3CYKZqZVdQnzRrdZt6",
+   "title": "The Times They Are A-Changin'",
+   "artist": "Bob Dylan",
+   "seconds": 197,
+   "bpm": 86.2,
+   "video": "90WD_ats6eE"
+  },
+  {
+   "id": "3UrDYCWfY6fTsiA63NNL27",
+   "title": "Running on Empty",
+   "artist": "Jackson Browne",
+   "seconds": 298,
+   "bpm": 136.2,
+   "video": "INzgqhhAcCA",
+   "backup": "IKnnh8VDULs"
+  },
+  {
+   "id": "6HSXNV0b4M4cLJ7ljgVVeh",
+   "title": "Knockin' On Heaven's Door",
+   "artist": "Bob Dylan",
+   "seconds": 150,
+   "bpm": 139.4,
+   "video": "z4R5crZylQ0"
+  },
+  {
+   "id": "2ccUQnjjNWT0rsNnsBpsCA",
+   "title": "Surrender",
+   "artist": "Cheap Trick",
+   "seconds": 256,
+   "bpm": 134.1,
+   "video": "4gH9-YxLvyk"
+  },
+  {
+   "id": "51YZAJhOwIC5Gg3jMbAmhZ",
+   "title": "For Whom The Bell Tolls",
+   "artist": "Metallica",
+   "seconds": 310,
+   "bpm": 113.8,
+   "video": "B_HSa1dEL9s"
+  },
+  {
+   "id": "69QHm3pustz01CJRwdo20z",
+   "title": "Hells Bells",
+   "artist": "AC/DC",
+   "seconds": 313,
+   "bpm": 104.6,
+   "video": "GL56LY6fE0E"
+  },
+  {
+   "id": "0kcEK7YuNNfE7jiTnXS1cm",
+   "title": "Atlantis",
+   "artist": "Donovan",
+   "seconds": 303,
+   "bpm": 71.6,
+   "video": "GjbWxRM9H2U",
+   "backup": "SAMYGzwUTK4"
+  },
+  {
+   "id": "6MOEQCtAWNSCmvg3SFKF5y",
+   "title": "Season of the Witch",
+   "artist": "Donovan",
+   "seconds": 294,
+   "bpm": 100.2,
+   "video": "x-YI50fGMMg",
+   "backup": "GU35oCHGhJ0"
+  },
+  {
+   "id": "3G0EALIIp5DAeIERxXBHmo",
+   "title": "Waterloo Sunset",
+   "artist": "The Kinks",
+   "seconds": 195,
+   "bpm": 107.7,
+   "video": "Vk-cUfMslww",
+   "backup": "N_MqfF0WBsU"
+  },
+  {
+   "id": "5ihS6UUlyQAfmp48eSkxuQ",
+   "title": "Landslide",
+   "artist": "Fleetwood Mac",
+   "seconds": 199,
+   "bpm": 139.5,
+   "video": "k4M53xndqiU",
+   "backup": "RAkOm7XLoQQ"
+  }
+ ],
+ "study": [
+  {
+   "id": "1aayZc3JciIs2GhZcSlCrw",
+   "title": "We're Finally Landing",
+   "artist": "Home",
+   "seconds": 272,
+   "bpm": 0,
+   "video": "aqBFBQm7dcQ"
+  },
+  {
+   "id": "2xbIB8namqQMtWw6FZ26VB",
+   "title": "Before the Night",
+   "artist": "Home",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "_UToYshQtqM"
+  },
+  {
+   "id": "2vIk75cdCouH41VerW8Pj6",
+   "title": "If I'm Wrong",
+   "artist": "Home",
+   "seconds": 175,
+   "bpm": 0,
+   "video": "bKLTrC5v6Hs"
+  },
+  {
+   "id": "2MMUGOqJXwSWEY9yGYl8D2",
+   "title": "Slow Drip",
+   "artist": "De Lorra",
+   "seconds": 269,
+   "bpm": 0,
+   "video": "OlLUtndzw7A",
+   "backup": "3lWE1nt6Cbc"
+  },
+  {
+   "id": "3tjwjBfPO1pyjhnrI0J5Nq",
+   "title": "Head First",
+   "artist": "Home",
+   "seconds": 213,
+   "bpm": 0,
+   "video": "hFye8QW9piM",
+   "backup": "j4Jyev7iTlE"
+  },
+  {
+   "id": "0YBS6C6lgMzcQKB8IT3WXB",
+   "title": "Tick Of The Clock",
+   "artist": "Chromatics",
+   "seconds": 288,
+   "bpm": 100.8,
+   "video": "WTWMyhRzPpA",
+   "backup": "K5jqz2X56A0"
+  },
+  {
+   "id": "7fNG4dLjvfNFrRLXDtt3EO",
+   "title": "Good Habits",
+   "artist": "Dylan Sitts",
+   "seconds": 128,
+   "bpm": 0,
+   "video": "95i2SLJ0irY"
+  },
+  {
+   "id": "1mAKnHmu4XuStwSXho1p9B",
+   "title": "Come Back Down",
+   "artist": "Home",
+   "seconds": 293,
+   "bpm": 0,
+   "video": "31CBwcTYm-w",
+   "backup": "HkLNYieXIUc"
+  },
+  {
+   "id": "5hSEdbmADd7DvnLvxyFbVk",
+   "title": "Decay",
+   "artist": "Home",
+   "seconds": 251,
+   "bpm": 70.7,
+   "video": "ld8dTz7u5QQ",
+   "backup": "Ko2IEpr0AXI"
+  },
+  {
+   "id": "6cDy9WJaTKCiOfjkFOlHcS",
+   "title": "Oort Cloud",
+   "artist": "Home",
+   "seconds": 206,
+   "bpm": 0,
+   "video": "wdPa2SCko8M",
+   "backup": "bIsJdTcAbxY"
+  },
+  {
+   "id": "0yeqw8MY5CGN92HKLQU0Be",
+   "title": "Nosebleed",
+   "artist": "Home",
+   "seconds": 234,
+   "bpm": 0,
+   "video": "OP-TDzJEdQE"
+  },
+  {
+   "id": "0jFu49JoTilj0ffjsOvLnX",
+   "title": "Odyssey",
+   "artist": "Home",
+   "seconds": 370,
+   "bpm": 0,
+   "video": "2gQA29Uou9Y",
+   "backup": "kUN3RHQaEy4"
+  },
+  {
+   "id": "5hVucwpSuVoM1dwO3t4llE",
+   "title": "Pyxis",
+   "artist": "Home",
+   "seconds": 217,
+   "bpm": 0,
+   "video": "RI2y_nk6F3Q",
+   "backup": "3Ax6jTZlu_g"
+  },
+  {
+   "id": "65r94rVdiMwqXyQFEr3tqT",
+   "title": "Resonance",
+   "artist": "Home",
+   "seconds": 213,
+   "bpm": 85,
+   "video": "_8Gyye3NQRs"
+  },
+  {
+   "id": "6XeZna9NRNjUZDVHg3zB7v",
+   "title": "Sun",
+   "artist": "憂鬱",
+   "seconds": 323,
+   "bpm": 95,
+   "video": "RakcYpzOI8A",
+   "backup": "oxoqm05c7yA"
+  },
+  {
+   "id": "1uIJBynsT9MjiNNOQZO4tT",
+   "title": "Flood",
+   "artist": "Home",
+   "seconds": 213,
+   "bpm": 0,
+   "video": "4ok58SJ1S9Q"
+  },
+  {
+   "id": "3AGID0j8i6txgFuAAGLUvx",
+   "title": "Synchronize",
+   "artist": "Home",
+   "seconds": 240,
+   "bpm": 0,
+   "video": "OSx9Jouf0eA"
+  },
+  {
+   "id": "6xw5MhprxsbnXINmOjEzuT",
+   "title": "Hold",
+   "artist": "Home",
+   "seconds": 207,
+   "bpm": 0,
+   "video": "Nr7kXi9ipuA"
+  },
+  {
+   "id": "56sRjLQIRWnYAx5EO8QU9l",
+   "title": "Chippy",
+   "artist": "Cullah",
+   "seconds": 224,
+   "bpm": 0,
+   "video": "3Y6APQ20BA0",
+   "backup": "c1ddF1XKqro"
+  },
+  {
+   "id": "0CpaNwilKJGqn9WF6K6aRV",
+   "title": "Debutante",
+   "artist": "65daysofstatic",
+   "seconds": 441,
+   "bpm": 0,
+   "video": "I-1S8PjY8wE"
+  },
+  {
+   "id": "2XV5CUyw7gPVi18d718D4f",
+   "title": "Plantasia",
+   "artist": "Mort Garson",
+   "seconds": 201,
+   "bpm": 88.5,
+   "video": "LkesIsPGlSU"
+  },
+  {
+   "id": "420ElyiJd7bA3Q1rHWOHVY",
+   "title": "Nuclear Mission Jam",
+   "artist": "Valve",
+   "seconds": 120,
+   "bpm": 0,
+   "video": "dfZ-InbGuFQ"
+  },
+  {
+   "id": "68gzf3AleOyt4NlKwpV0MY",
+   "title": "Kids",
+   "artist": "Kyle Dixon & Michael Stein",
+   "seconds": 158,
+   "bpm": 120.4,
+   "video": "Ha2OcL_0gtM"
+  },
+  {
+   "id": "5xbuJuQsTVheVZvX2AJVIv",
+   "title": "Spring 1 - 2012",
+   "artist": "Max Richter, Daniel Hope, Konzerthaus Kammerorchester Berlin, Andre de Ridder",
+   "seconds": 152,
+   "bpm": 0,
+   "video": "XOx528b0FII"
+  },
+  {
+   "id": "5Hf2h59YLInKlic7ooWZVd",
+   "title": "Roygbiv",
+   "artist": "Boards of Canada",
+   "seconds": 149,
+   "bpm": 84,
+   "video": "SM4tQcUt_mQ",
+   "levels": true
+  },
+  {
+   "id": "4OV0sRTFrZLXaZZ1sS9hLn",
+   "title": "Sirius",
+   "artist": "The Alan Parsons Project",
+   "seconds": 115,
+   "bpm": 0,
+   "video": "UywKZcH_Wk0"
+  },
+  {
+   "id": "3WJOYgES7c9xWRsG4J7PU7",
+   "title": "Marooned - Excerpt",
+   "artist": "Pink Floyd",
+   "seconds": 123,
+   "bpm": 0,
+   "video": "MXD0TRYCY1s",
+   "levels": true
+  },
+  {
+   "id": "3eQijz4pPT7rb020LqdhdX",
+   "title": "Another Medium",
+   "artist": "Toby Fox",
+   "seconds": 142,
+   "bpm": 130,
+   "video": "fduyBqxhXKs"
+  },
+  {
+   "id": "34Fk9qZrHGHYvpD1bX71TK",
+   "title": "Re-Introduction",
+   "artist": "Chris Doerksen",
+   "seconds": 114,
+   "bpm": 0,
+   "video": "hmaCtB8nmZc"
+  },
+  {
+   "id": "0eocDXBgONXTDkY5omtaK9",
+   "title": "Electro Love At First Sight",
+   "artist": "Josselin Bordat, Le Fat Club",
+   "seconds": 91,
+   "bpm": 0,
+   "video": "xpEXgrr0eIc"
+  },
+  {
+   "id": "6ZPcH0qapLpoVaiV3qgsmv",
+   "title": "Friday Theme",
+   "artist": "Uglyburger0",
+   "seconds": 82,
+   "bpm": 0,
+   "video": "1PkRWWuIG2E"
+  },
+  {
+   "id": "0wNXALcAB0idBJD6IVmytQ",
+   "title": "Industrious Ferret",
+   "artist": "Kevin MacLeod",
+   "seconds": 217,
+   "bpm": 0,
+   "video": "fhX6MyNEErY"
+  },
+  {
+   "id": "1hSIqbC8ziL0CmqyIQU7c9",
+   "title": "YOKAI",
+   "artist": "LizNaithy",
+   "seconds": 123,
+   "bpm": 0,
+   "video": "yfxyiF2zWLM",
+   "backup": "i8EOAAzAspk"
+  },
+  {
+   "id": "4canjtEMpiOJ9Fccb5FnI4",
+   "title": "The Skylab Plan",
+   "artist": "Daniel Pemberton",
+   "seconds": 301,
+   "bpm": 0,
+   "video": "Eo7Dw0wbHgA"
+  },
+  {
+   "id": "0Ba3YgCizrNLrz0tZouATe",
+   "title": "In Orbit",
+   "artist": "Logan Gabriel",
+   "seconds": 281,
+   "bpm": 0,
+   "video": "B-qkXeceMi4",
+   "levels": true
+  },
+  {
+   "id": "0ckLQp1GfFRFGYOgkRSoWm",
+   "title": "The Descent",
+   "artist": "Logan Gabriel",
+   "seconds": 346,
+   "bpm": 0,
+   "video": "y32m9UFEcU4",
+   "levels": true
+  },
+  {
+   "id": "42yOElSiDdOcqmZJbjZvRM",
+   "title": "Whirling-In-Rags, 8 AM",
+   "artist": "Sea Power",
+   "seconds": 274,
+   "bpm": 0,
+   "video": "LeILSPhyExw",
+   "backup": "_sTwNN8uAGc"
+  },
+  {
+   "id": "75Ml44CCprAbusMbPZuHEr",
+   "title": "Mookid",
+   "artist": "Aphex Twin",
+   "seconds": 231,
+   "bpm": 0,
+   "video": "nsLVeV7nu14"
+  },
+  {
+   "id": "0Rr5Lw09CzqcchhsH0Pmhs",
+   "title": "Last Train Home",
+   "artist": "Pat Metheny Group",
+   "seconds": 338,
+   "bpm": 0,
+   "video": "Tb6h7rjRAYs"
+  },
+  {
+   "id": "10ZgUdYwSX4MNhgDPTIIyN",
+   "title": "A Walk In the Woods",
+   "artist": "Halo, Martin O'Donnell, Michael Salvatori",
+   "seconds": 113,
+   "bpm": 0,
+   "video": "vDVDwgCQ6Qo"
+  },
+  {
+   "id": "0qTZh9jkGmFTiFTsADxbWr",
+   "title": "Epiphany Fields",
+   "artist": "scntfc",
+   "seconds": 234,
+   "bpm": 0,
+   "video": "Xat7IDu6UPI",
+   "backup": "Alm8_P8OmRM"
+  },
+  {
+   "id": "5FNRvk1Sdnsu9DtjogRfJv",
+   "title": "Herzog",
+   "artist": "Clark",
+   "seconds": 266,
+   "bpm": 0,
+   "video": "QZWSV7Oj2RI",
+   "backup": "4nHUywHrtUI"
+  },
+  {
+   "id": "6QFBegIoqh97oYMc82VsRb",
+   "title": "God Moving Over the Face of the Waters",
+   "artist": "Moby",
+   "seconds": 345,
+   "bpm": 0,
+   "video": "ITU6fVtbhLg"
+  },
+  {
+   "id": "3grYCR6mxXdCrhWv6WmFis",
+   "title": "Healing",
+   "artist": "Todd Baker, Lucie Treacher",
+   "seconds": 189,
+   "bpm": 0,
+   "video": "eGIPSn7M9-0"
+  },
+  {
+   "id": "5PregIYpmA8igV81pFgoEO",
+   "title": "Diamond Dairy",
+   "artist": "Tangerine Dream",
+   "seconds": 648,
+   "bpm": 0,
+   "video": "WAVu-YSXaOg",
+   "backup": "CBNWQtaRlmo"
+  },
+  {
+   "id": "6gbmylJ7sB7NFfMfTQHosf",
+   "title": "Alberto Balsalm",
+   "artist": "Aphex Twin",
+   "seconds": 311,
+   "bpm": 0,
+   "video": "ulj5UJ5GHvE"
+  },
+  {
+   "id": "797AyTQcqoQgqWQ1Qz184Y",
+   "title": "Kid A",
+   "artist": "Radiohead",
+   "seconds": 285,
+   "bpm": 0,
+   "video": "MXNbfU0Ww_E",
+   "levels": true
+  },
+  {
+   "id": "6B8qmIsuiiq2scZgUgmXfE",
+   "title": "Packt Like Sardines In a Crushd Tin Box",
+   "artist": "Radiohead",
+   "seconds": 240,
+   "bpm": 0,
+   "video": "LwE4LNP8zsI",
+   "levels": true
+  },
+  {
+   "id": "02HJBam0HBLBZe3PYDNOhi",
+   "title": "Let’s End This Conversation Now - Instrumental Version",
+   "artist": "CTRL S, Qerenne",
+   "seconds": 228,
+   "bpm": 0,
+   "video": "6mNryTchYPg",
+   "backup": "vQwXaONkafg"
+  }
+ ],
+ "roadtrip": [
+  {
+   "id": "06ypiqmILMdVeaiErMFA91",
+   "title": "Drive My Car",
+   "artist": "The Beatles",
+   "seconds": 149,
+   "bpm": 0,
+   "video": "kfSQkZuIx84",
+   "levels": true
+  },
+  {
+   "id": "0RFgvrhkf9FiDRLA0BhzpZ",
+   "title": "Drift Away",
+   "artist": "Uncle Kracker",
+   "seconds": 256,
+   "bpm": 76,
+   "video": "A69BertdSt4"
+  },
+  {
+   "id": "7DD7eSuYSC5xk2ArU62esN",
+   "title": "Help!",
+   "artist": "The Beatles",
+   "seconds": 140,
+   "bpm": 0,
+   "video": "MKUex3fci5c",
+   "backup": "N4KvafPbauw",
+   "levels": true
+  },
+  {
+   "id": "63OFKbMaZSDZ4wtesuuq6f",
+   "title": "Born To Be Wild",
+   "artist": "Steppenwolf",
+   "seconds": 210,
+   "bpm": 0,
+   "video": "93fAJe8WVjA",
+   "backup": "igvP806798U",
+   "levels": true
+  },
+  {
+   "id": "29b2b96jozyD9GPCkOrVLs",
+   "title": "Day Tripper",
+   "artist": "The Beatles",
+   "seconds": 169,
+   "bpm": 0,
+   "video": "2IbPn5j2YKk",
+   "backup": "WzjLln_aI2U",
+   "levels": true
+  },
+  {
+   "id": "1hTUFqJuQAMjXVGwUPWDqi",
+   "title": "We Can Work It Out",
+   "artist": "The Beatles",
+   "seconds": 136,
+   "bpm": 0,
+   "video": "IgRrWPdzkao",
+   "backup": "xedn8vp6W20",
+   "levels": true
+  },
+  {
+   "id": "0aym2LBJBk9DAYuHHutrIl",
+   "title": "Hey Jude",
+   "artist": "The Beatles",
+   "seconds": 426,
+   "bpm": 0,
+   "video": "mQER0A0ej0M",
+   "levels": true
+  },
+  {
+   "id": "1fDsrQ23eTAVFElUMaf38X",
+   "title": "American Pie",
+   "artist": "Don McLean",
+   "seconds": 517,
+   "bpm": 0,
+   "video": "iX_TFkut1PM",
+   "backup": "PRpiBpDy7MQ"
+  },
+  {
+   "id": "4P3VPAvME1i9qVk0MIubTa",
+   "title": "And Your Bird Can Sing - 2022 Mix",
+   "artist": "The Beatles",
+   "seconds": 121,
+   "bpm": 0,
+   "video": "sOUlbredoUM",
+   "levels": true
+  },
+  {
+   "id": "1gnP3cx9uzFAVll8OfBcqz",
+   "title": "This Time Tomorrow",
+   "artist": "The Kinks",
+   "seconds": 204,
+   "bpm": 126.7,
+   "video": "jW1FYmr92h8",
+   "backup": "zN--PCFmenA",
+   "levels": true
+  },
+  {
+   "id": "2Cdvbe2G4hZsnhNMKyGrie",
+   "title": "I Love Rock 'N Roll",
+   "artist": "Joan Jett & the Blackhearts",
+   "seconds": 175,
+   "bpm": 0,
+   "video": "8-hM3bTmV48"
+  },
+  {
+   "id": "7CZiDzGVjUssMSOXrDNYHL",
+   "title": "Ticket To Ride",
+   "artist": "The Beatles",
+   "seconds": 190,
+   "bpm": 0,
+   "video": "acxfOgPWUls",
+   "backup": "UHsN9d4FTVI",
+   "levels": true
+  },
+  {
+   "id": "3UrDYCWfY6fTsiA63NNL27",
+   "title": "Running on Empty",
+   "artist": "Jackson Browne",
+   "seconds": 298,
+   "bpm": 0,
+   "video": "INzgqhhAcCA",
+   "backup": "IKnnh8VDULs"
+  },
+  {
+   "id": "6HSXNV0b4M4cLJ7ljgVVeh",
+   "title": "Knockin' On Heaven's Door",
+   "artist": "Bob Dylan",
+   "seconds": 150,
+   "bpm": 0,
+   "video": "z4R5crZylQ0"
+  },
+  {
+   "id": "6kotXaSQaGYxE62hVpdHWu",
+   "title": "Werewolves of London",
+   "artist": "Warren Zevon",
+   "seconds": 209,
+   "bpm": 0,
+   "video": "lh0w01S7Jnk",
+   "backup": "qae25976UgA",
+   "levels": true
+  },
+  {
+   "id": "3Cx4yrFaX8CeHwBMReOWXI",
+   "title": "We Didn't Start the Fire",
+   "artist": "Billy Joel",
+   "seconds": 291,
+   "bpm": 0,
+   "video": "55q6jrfBDdk",
+   "backup": "gefvvfRgYcM",
+   "levels": true
+  },
+  {
+   "id": "4YwbSZaYeYja8Umyt222Qf",
+   "title": "You Can't Hurry Love",
+   "artist": "Phil Collins",
+   "seconds": 176,
+   "bpm": 0,
+   "video": "cJQwYntOotY",
+   "levels": true
+  },
+  {
+   "id": "5T8EDUDqKcs6OSOwEsfqG7",
+   "title": "Don't Stop Me Now",
+   "artist": "Queen",
+   "seconds": 209,
+   "bpm": 0,
+   "video": "1UjLFMg18cY",
+   "backup": "mGEISrJFJ54"
+  },
+  {
+   "id": "7HX9f8AMBl0vQxAoAzLqhS",
+   "title": "You Make My Dreams (Come True)",
+   "artist": "Daryl Hall & John Oates",
+   "seconds": 188,
+   "bpm": 83.4,
+   "video": "E4CZuj7solw",
+   "backup": "kY27wmTZwyg"
+  },
+  {
+   "id": "4rDbp1vnvEhieiccprPMdI",
+   "title": "Somebody To Love",
+   "artist": "Queen",
+   "seconds": 296,
+   "bpm": 0,
+   "video": "poobWJNbucs",
+   "levels": true
+  },
+  {
+   "id": "2AkmdLbVKS1steeZdy8H1l",
+   "title": "I Want To Break Free - Single Remix",
+   "artist": "Queen",
+   "seconds": 258,
+   "bpm": 0,
+   "video": "5CLpG1uspBQ"
+  },
+  {
+   "id": "3N25RDKNufh7Sz8v7fwtUP",
+   "title": "Keep Yourself Alive - 2011 Mix",
+   "artist": "Queen",
+   "seconds": 227,
+   "bpm": 0,
+   "video": "1kn11cnqqFw",
+   "backup": "LpXWyp6JF-k"
+  },
+  {
+   "id": "18AXbzPzBS8Y3AkgSxzJPb",
+   "title": "In the Air Tonight",
+   "artist": "Phil Collins",
+   "seconds": 336,
+   "bpm": 94.9,
+   "video": "NX39p_UMJ_0",
+   "levels": true
+  },
+  {
+   "id": "2TVxnKdb3tqe1nhQWwwZCO",
+   "title": "Tiny Dancer",
+   "artist": "Elton John",
+   "seconds": 377,
+   "bpm": 0,
+   "video": "aqlGlaNlcWE",
+   "levels": true
+  },
+  {
+   "id": "2374M0fQpWi3dLnB54qaLX",
+   "title": "Africa",
+   "artist": "TOTO",
+   "seconds": 295,
+   "bpm": 92.8,
+   "video": "QAo_Ycocl1E",
+   "backup": "1yLNtddTIN8"
+  },
+  {
+   "id": "4S1VYqwfkLit9mKVY3MXoo",
+   "title": "Forever Young",
+   "artist": "Alphaville",
+   "seconds": 227,
+   "bpm": 136.9,
+   "video": "9OUurVdRGsc",
+   "backup": "oNjQXmoxiQ8",
+   "levels": true
+  },
+  {
+   "id": "72ahyckBJfTigJCFCviVN7",
+   "title": "Don't Bring Me Down",
+   "artist": "Electric Light Orchestra",
+   "seconds": 243,
+   "bpm": 115.7,
+   "video": "kW0HZy8J0v0",
+   "backup": "XIg8VQVvjtw",
+   "levels": true
+  },
+  {
+   "id": "0jWgAnTrNZmOGmqgvHhZEm",
+   "title": "What's Up?",
+   "artist": "4 Non Blondes",
+   "seconds": 296,
+   "bpm": 0,
+   "video": "B6GdsRIbTSk",
+   "backup": "6NXnxTNIWkc",
+   "levels": true
+  },
+  {
+   "id": "6HA97v4wEGQ5TUClRM0XLc",
+   "title": "99 Luftballons",
+   "artist": "Nena",
+   "seconds": 233,
+   "bpm": 0,
+   "video": "AT_0zXw2rRo",
+   "backup": "TMSlTQmDLx4"
+  },
+  {
+   "id": "0ikz6tENMONtK6qGkOrU3c",
+   "title": "Wake Me Up Before You Go-Go",
+   "artist": "Wham!",
+   "seconds": 231,
+   "bpm": 0,
+   "video": "R14lGgHgVJM",
+   "backup": "pIgZ7gMze7A",
+   "levels": true
+  },
+  {
+   "id": "0HEmnAUT8PHznIAAmVXqFJ",
+   "title": "Faith",
+   "artist": "George Michael",
+   "seconds": 193,
+   "bpm": 0,
+   "video": "LTbl2WReE1A",
+   "backup": "N61LHFFfiik"
+  },
+  {
+   "id": "1GeNWyZtCHbcp3ZWp8GTOO",
+   "title": "The Lady In Red",
+   "artist": "Chris de Burgh",
+   "seconds": 256,
+   "bpm": 0,
+   "video": "9HMDUtirtJM"
+  },
+  {
+   "id": "5zA8vzDGqPl2AzZkEYQGKh",
+   "title": "Uptown Girl",
+   "artist": "Billy Joel",
+   "seconds": 198,
+   "bpm": 0,
+   "video": "H6M0EulApMM",
+   "backup": "hCuMWrfXG4E"
+  },
+  {
+   "id": "1JSTJqkT5qHq8MDJnJbRE1",
+   "title": "Every Breath You Take",
+   "artist": "The Police",
+   "seconds": 254,
+   "bpm": 0,
+   "video": "-SaUrDhp034"
+  },
+  {
+   "id": "3plZG4ZdlqxIIZUSfieVO7",
+   "title": "Walk Like an Egyptian",
+   "artist": "The Bangles",
+   "seconds": 205,
+   "bpm": 0,
+   "video": "2dRN1MH2rlU",
+   "backup": "UJEAwZRTUXU",
+   "levels": true
+  },
+  {
+   "id": "7zLGHdfJ3JRPxvc96mEPEi",
+   "title": "Out of Touch",
+   "artist": "Daryl Hall & John Oates",
+   "seconds": 250,
+   "bpm": 0,
+   "video": "DCkJ5lGPqFs",
+   "backup": "UPzxsMTV7lc"
+  },
+  {
+   "id": "0dMd4rilfd6gPbXaLpNYhu",
+   "title": "Higher Ground",
+   "artist": "Stevie Wonder",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "1esf0efHbjM"
+  },
+  {
+   "id": "0lzNXoZINVBLHWNIxKxWOo",
+   "title": "Takin' Care Of Business",
+   "artist": "Bachman-Turner Overdrive",
+   "seconds": 290,
+   "bpm": 0,
+   "video": "Mbm8HYWMbik",
+   "levels": true
+  },
+  {
+   "id": "2M9ro2krNb7nr7HSprkEgo",
+   "title": "Fast Car",
+   "artist": "Tracy Chapman",
+   "seconds": 297,
+   "bpm": 0,
+   "video": "IJ8i49EqgYI",
+   "backup": "JpscHOoGIqQ"
+  },
+  {
+   "id": "56NkIxSZZiMpFP5ZNSxtnT",
+   "title": "Someday",
+   "artist": "The Strokes",
+   "seconds": 184,
+   "bpm": 0,
+   "video": "2u4ZlLpY7_Y"
+  },
+  {
+   "id": "1FvDJ9KGxcqwv1utyPL3JZ",
+   "title": "This Charming Man",
+   "artist": "The Smiths",
+   "seconds": 163,
+   "bpm": 0,
+   "video": "OYYZFx7_DS8",
+   "levels": true
+  },
+  {
+   "id": "5UWwZ5lm5PKu6eKsHAGxOk",
+   "title": "Everlong",
+   "artist": "Foo Fighters",
+   "seconds": 251,
+   "bpm": 0,
+   "video": "AxuTd9rwEHQ",
+   "levels": true
+  },
+  {
+   "id": "6Hmj7SrLRbreLVfVS7mV1S",
+   "title": "Wake Up",
+   "artist": "Arcade Fire",
+   "seconds": 335,
+   "bpm": 0,
+   "video": "gKNIMRGUQBA",
+   "backup": "sJRPPUr1yic",
+   "levels": true
+  },
+  {
+   "id": "0iOZM63lendWRTTeKhZBSC",
+   "title": "Mrs. Robinson - From \"The Graduate\" Soundtrack",
+   "artist": "Simon & Garfunkel",
+   "seconds": 247,
+   "bpm": 0,
+   "video": "_C2vqI9FVwg",
+   "levels": true
+  },
+  {
+   "id": "5t9KYe0Fhd5cW6UYT4qP8f",
+   "title": "Good Vibrations",
+   "artist": "The Beach Boys",
+   "seconds": 219,
+   "bpm": 0,
+   "video": "DsY4Es5p6UM",
+   "backup": "apBWI6xrbLY"
+  },
+  {
+   "id": "7FwBtcecmlpc1sLySPXeGE",
+   "title": "Dancing In the Dark",
+   "artist": "Bruce Springsteen",
+   "seconds": 245,
+   "bpm": 0,
+   "video": "nCFTL4IO6t4",
+   "backup": "129kuDCQtHs"
+  },
+  {
+   "id": "5ZBeML7Lf3FMEVviTyvi8l",
+   "title": "Twist And Shout",
+   "artist": "The Beatles",
+   "seconds": 155,
+   "bpm": 0,
+   "video": "2RicaUqd9Hg",
+   "backup": "EDtBq6FnlCY"
+  },
+  {
+   "id": "0GONea6G2XdnHWjNZd6zt3",
+   "title": "Summer Of '69",
+   "artist": "Bryan Adams",
+   "seconds": 216,
+   "bpm": 0,
+   "video": "9f06QZCVUHg"
+  },
+  {
+   "id": "1Eb90nmqTrxylKFhcUzW8P",
+   "title": "(Everything I Do) I Do It For You",
+   "artist": "Bryan Adams",
+   "seconds": 394,
+   "bpm": 0,
+   "video": "Y0pdQU87dc8",
+   "backup": "qTT1wlXOIiA",
+   "levels": true
+  },
+  {
+   "id": "0dOg1ySSI7NkpAe89Zo0b9",
+   "title": "Born in the U.S.A.",
+   "artist": "Bruce Springsteen",
+   "seconds": 280,
+   "bpm": 0,
+   "video": "tRx212PUa4g",
+   "levels": true
+  },
+  {
+   "id": "6dGnYIeXmHdcikdzNNDMm2",
+   "title": "Here Comes The Sun",
+   "artist": "The Beatles",
+   "seconds": 186,
+   "bpm": 0,
+   "video": "xUNqsfFUwhY",
+   "levels": true
+  },
+  {
+   "id": "20OFwXhEXf12DzwXmaV7fj",
+   "title": "Bad Moon Rising",
+   "artist": "Creedence Clearwater Revival",
+   "seconds": 142,
+   "bpm": 0,
+   "video": "SuRCxakQt-c",
+   "backup": "tKJwvQfraY8"
+  },
+  {
+   "id": "62AuGbAkt8Ox2IrFFb8GKV",
+   "title": "Sweet Caroline",
+   "artist": "Neil Diamond",
+   "seconds": 204,
+   "bpm": 0,
+   "video": "GmK5_lnQUbE",
+   "backup": "5JfU4PKgmJc"
+  },
+  {
+   "id": "1gFNm7cXfG1vSMcxPpSxec",
+   "title": "Ob-La-Di, Ob-La-Da",
+   "artist": "The Beatles",
+   "seconds": 189,
+   "bpm": 0,
+   "video": "9x5WY_jmsko",
+   "backup": "vYEY5Jmz3pU"
+  },
+  {
+   "id": "2LawezPeJhN4AWuSB0GtAU",
+   "title": "Have You Ever Seen The Rain",
+   "artist": "Creedence Clearwater Revival",
+   "seconds": 160,
+   "bpm": 0,
+   "video": "Xwy-3aI435o"
+  },
+  {
+   "id": "4MLBqAEzNN89o2M9h92Z26",
+   "title": "Get Back",
+   "artist": "The Beatles",
+   "seconds": 189,
+   "bpm": 0,
+   "video": "IKJqecxswCA",
+   "backup": "YEESfv-11ng",
+   "levels": true
+  },
+  {
+   "id": "6QhXQOpyYvbpdbyjgAqKdY",
+   "title": "Cecilia",
+   "artist": "Simon & Garfunkel",
+   "seconds": 175,
+   "bpm": 0,
+   "video": "voGvFWXPYx8",
+   "backup": "e5uei2AFEaQ",
+   "levels": true
+  },
+  {
+   "id": "44aTAUBF0g6sMkMNE8I5kd",
+   "title": "Every Little Thing She Does Is Magic",
+   "artist": "The Police",
+   "seconds": 261,
+   "bpm": 0,
+   "video": "5WEjz2YoH80",
+   "backup": "aENX1Sf3fgQ",
+   "levels": true
+  },
+  {
+   "id": "2fuCquhmrzHpu5xcA1ci9x",
+   "title": "Under Pressure",
+   "artist": "Queen, David Bowie",
+   "seconds": 248,
+   "bpm": 0,
+   "video": "BaxnrepwXck",
+   "backup": "nbwn21TU4ec",
+   "levels": true
+  },
+  {
+   "id": "1H5IfYyIIAlgDX8zguUzns",
+   "title": "Suspicious Minds",
+   "artist": "Elvis Presley",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "4Zt8yLQTNqM",
+   "backup": "xt8XQLvKBUs",
+   "levels": true
+  },
+  {
+   "id": "5BckPAYcKEJuYs1eV1BHHe",
+   "title": "Take A Chance On Me",
+   "artist": "ABBA",
+   "seconds": 244,
+   "bpm": 0,
+   "video": "DkkQ8dCPiwA",
+   "backup": "p0vKZH57X-8",
+   "levels": true
+  },
+  {
+   "id": "39shmbIHICJ2Wxnk1fPSdz",
+   "title": "Should I Stay or Should I Go",
+   "artist": "The Clash",
+   "seconds": 189,
+   "bpm": 0,
+   "video": "wjZMcWaniA4",
+   "backup": "xMaE6toi4mk",
+   "levels": true
+  },
+  {
+   "id": "64UioB4Nmwgn2f4cbIpAkl",
+   "title": "It's Still Rock and Roll to Me",
+   "artist": "Billy Joel",
+   "seconds": 178,
+   "bpm": 0,
+   "video": "lvlPoBduEe4",
+   "backup": "5eAQa4MOGkE"
+  },
+  {
+   "id": "5DH7nDryMhpixm4G4B7RP9",
+   "title": "The Longest Time",
+   "artist": "Billy Joel",
+   "seconds": 223,
+   "bpm": 0,
+   "video": "xvdQNuIojeI"
+  },
+  {
+   "id": "4N0TP4Rmj6QQezWV88ARNJ",
+   "title": "Superstition",
+   "artist": "Stevie Wonder",
+   "seconds": 266,
+   "bpm": 0,
+   "video": "ftdZ363R9kQ",
+   "backup": "aNAPi_KwDPE"
+  },
+  {
+   "id": "5PntSbMHC1ud6Vvl8x56qd",
+   "title": "Loser",
+   "artist": "Beck",
+   "seconds": 235,
+   "bpm": 0,
+   "video": "e904xBnyEGw",
+   "backup": "YgSPaXgAdzE",
+   "levels": true
+  },
+  {
+   "id": "2epbL7s3RFV81K5UhTgZje",
+   "title": "Lemon Tree",
+   "artist": "Fools Garden",
+   "seconds": 191,
+   "bpm": 0,
+   "video": "4ig41FsiuZI",
+   "backup": "wCQfkEkePx8"
+  },
+  {
+   "id": "30qVCFYKBtAENjTIBA8FPZ",
+   "title": "The River of Dreams",
+   "artist": "Billy Joel",
+   "seconds": 246,
+   "bpm": 0,
+   "video": "U7KSibTZ3is",
+   "backup": "hSq4B_zHqPM"
+  },
+  {
+   "id": "5S9Os6xwdncvFEhj0RJRHv",
+   "title": "Ants Marching",
+   "artist": "Dave Matthews Band",
+   "seconds": 271,
+   "bpm": 0,
+   "video": "weBEzyWvb_4",
+   "backup": "MNgJBIx-hK8"
+  },
+  {
+   "id": "4vziJcnB2Qyi9o4nIRUeN7",
+   "title": "Now And Then",
+   "artist": "The Beatles",
+   "seconds": 248,
+   "bpm": 0,
+   "video": "B9ZW_dDJZBI"
+  },
+  {
+   "id": "7iN1s7xHE4ifF5povM6A48",
+   "title": "Let It Be",
+   "artist": "The Beatles",
+   "seconds": 243,
+   "bpm": 0,
+   "video": "QDYfEBY9NM4",
+   "backup": "HzvDofigTKQ",
+   "levels": true
+  },
+  {
+   "id": "39cFQHfY6tsdMRmSbFse3X",
+   "title": "The Downeaster 'Alexa'",
+   "artist": "Billy Joel",
+   "seconds": 225,
+   "bpm": 0,
+   "video": "Y8WbQqRS7W0",
+   "backup": "LVlDSzbrH5M"
+  },
+  {
+   "id": "4hupcimlg3UBbW1kAQ6vrT",
+   "title": "Ruby Tuesday",
+   "artist": "The Rolling Stones",
+   "seconds": 196,
+   "bpm": 0,
+   "video": "mAyj9q2quYc",
+   "backup": "SaTJVTr0bOQ",
+   "levels": true
+  },
+  {
+   "id": "6hHc7Pks7wtBIW8Z6A0iFq",
+   "title": "Blue Monday",
+   "artist": "New Order",
+   "seconds": 449,
+   "bpm": 0,
+   "video": "iOEJHNZpeck",
+   "backup": "R1MBI2tSHe0"
+  },
+  {
+   "id": "3Dy4REq8O09IlgiwuHQ3sk",
+   "title": "Waterloo",
+   "artist": "ABBA",
+   "seconds": 169,
+   "bpm": 0,
+   "video": "9y-8ZiAJiQo"
+  },
+  {
+   "id": "35wVRTJlUu2kDkqXFegOKt",
+   "title": "You Might Think",
+   "artist": "The Cars",
+   "seconds": 185,
+   "bpm": 0,
+   "video": "SCObya1t8p8"
+  },
+  {
+   "id": "3mZqm07Ut1A5hMBupyH5W5",
+   "title": "Rocket Man (I Think It's Going To Be A Long Long Time)",
+   "artist": "Elton John",
+   "seconds": 281,
+   "bpm": 0,
+   "video": "BdEe5SpdIuo"
+  },
+  {
+   "id": "6JNJERZGJwDVgkmbohBw7u",
+   "title": "Self Control",
+   "artist": "Laura Branigan",
+   "seconds": 246,
+   "bpm": 0,
+   "video": "Ucmo6hDZRSY"
+  },
+  {
+   "id": "2olVm1lHicpveMAo4AUDRB",
+   "title": "The Power Of Love",
+   "artist": "Huey Lewis & The News",
+   "seconds": 234,
+   "bpm": 0,
+   "video": "wIiVp3poe2c",
+   "backup": "VBWGqXgZytw"
+  },
+  {
+   "id": "2vDcRA0BNOHHrvDQU3uH0A",
+   "title": "Witchi Tai To",
+   "artist": "Harpers Bizarre",
+   "seconds": 163,
+   "bpm": 0,
+   "video": "1w42wNAOlh0",
+   "backup": "0N_zvQUfPOs",
+   "levels": true
+  },
+  {
+   "id": "1LwP9g1Hjbs64jXM2Qsxry",
+   "title": "Just Like Honey",
+   "artist": "The Jesus and Mary Chain",
+   "seconds": 182,
+   "bpm": 0,
+   "video": "JKZvs7NNiHs",
+   "backup": "7EgB__YratE",
+   "levels": true
+  },
+  {
+   "id": "6ybEnnIJuPZqBfZShVNX4T",
+   "title": "That's Good",
+   "artist": "DEVO",
+   "seconds": 205,
+   "bpm": 0,
+   "video": "lMxx6d_dL6U",
+   "levels": true
+  },
+  {
+   "id": "2EsaH0lYAkDeC5JgfzcEYD",
+   "title": "Yesterday's Hero",
+   "artist": "John Paul Young",
+   "seconds": 228,
+   "bpm": 0,
+   "video": "IxIPCgUVQqo",
+   "levels": true
+  },
+  {
+   "id": "2hjqQncb2z90lOoDp6pOTm",
+   "title": "Love",
+   "artist": "The Smashing Pumpkins",
+   "seconds": 263,
+   "bpm": 0,
+   "video": "EAD3dP3Qm6Q",
+   "levels": true
+  },
+  {
+   "id": "6sFpmdsk4UDMcDWdy4T1Kc",
+   "title": "Candy",
+   "artist": "Iggy Pop",
+   "seconds": 253,
+   "bpm": 0,
+   "video": "BN2UPO5q4TI",
+   "backup": "6bLOjmY--TA",
+   "levels": true
+  },
+  {
+   "id": "5Ng6UbryNd3eds2zQk9MUf",
+   "title": "Spellbound",
+   "artist": "Siouxsie and the Banshees",
+   "seconds": 197,
+   "bpm": 0,
+   "video": "n_bXdEA6nSM",
+   "levels": true
+  },
+  {
+   "id": "57bgtoPSgt236HzfBOd8kj",
+   "title": "Thunderstruck",
+   "artist": "AC/DC",
+   "seconds": 292,
+   "bpm": 0,
+   "video": "lhg9bYNLvOg",
+   "backup": "v2AC41dglnM"
+  }
+ ]
+}
