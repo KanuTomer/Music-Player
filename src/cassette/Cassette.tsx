@@ -1,8 +1,8 @@
 // A compact cassette at its real proportions: 100.4 x 63.8 mm, drawn in tenths of a millimetre.
-// Hubs, rollers, screws and holes were measured from a photo of a TDK D46.
+// Hubs, screws and holes were measured from a photo of a TDK D46.
 import { useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { Tape } from "../data/tapes";
-import { fitText, reelAngles, tapeRadii } from "./reels";
+import { ReelMotion, fitText, tapeRadii } from "./reels";
 
 const HUB_Y = 290;
 const LEFT = 288;
@@ -83,49 +83,47 @@ type Props = {
   title: string;
   artist: string;
   duration: number;
+  moving: boolean;
   /** The song's position in seconds, read on every frame. */
   position: () => number;
 };
 
-export function Cassette({ tape, title, artist, duration, position }: Props) {
+export function Cassette({ tape, title, artist, duration, moving, position }: Props) {
   const leftHub = useRef<SVGGElement>(null);
   const rightHub = useRef<SVGGElement>(null);
-  const shown = useRef<number>(undefined);
+  const reels = useRef<ReelMotion>(undefined);
+  const now = useRef({ duration, moving });
+  now.current = { duration, moving };
   const [progress, setProgress] = useState(() => (duration ? position() / duration : 0));
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let last = performance.now();
-    const step = (now: number) => {
+    const step = (time: number) => {
+      const { duration, moving } = now.current;
       const target = position();
-      const from = shown.current ?? target;
-      const gap = target - from;
-      // Playing follows exactly. A jump winds the tape there in about half a second.
-      const next = Math.abs(gap) < 0.3 || still.matches ? target : from + gap * (1 - Math.exp(-(now - last) / 130));
-      last = now;
-      shown.current = next;
-      const share = duration ? next / duration : 0;
-      const angles = reelAngles(share, duration);
+      if (!reels.current || still.matches) reels.current = new ReelMotion(target, duration);
+      const motion = reels.current;
+      motion.step(target, duration, moving, (time - last) / 1000);
+      last = time;
       if (!still.matches) {
-        leftHub.current?.setAttribute("transform", `rotate(${angles.left % 360} ${LEFT} ${HUB_Y})`);
-        rightHub.current?.setAttribute("transform", `rotate(${angles.right % 360} ${RIGHT} ${HUB_Y})`);
+        leftHub.current?.setAttribute("transform", `rotate(${motion.left % 360} ${LEFT} ${HUB_Y})`);
+        rightHub.current?.setAttribute("transform", `rotate(${motion.right % 360} ${RIGHT} ${HUB_Y})`);
       }
       // The tape packs change slowly, so they are redrawn only when the difference shows.
-      setProgress((before) => (Math.abs(before - share) > 0.002 ? share : before));
+      setProgress((before) => (Math.abs(before - motion.progress) > 0.002 ? motion.progress : before));
       frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [duration, position]);
+  }, [position]);
 
-  const { clear, plastic, print, stripe } = tape.shell;
+  const { plastic, print, stripe } = tape.shell;
   const { left, right } = tapeRadii(progress);
   const heading = fitText(title || "No songs yet", 690, 62, 36, 0.42);
   const performer = fitText(artist, 690, 38, 28, 0.42);
-  // From the full reel, round both corner rollers and past the head, to the reel that is filling.
-  const route = `M ${LEFT - left * 0.97} ${HUB_Y + left * 0.24} L 60 566 Q 62 618 102 618 H 902 Q 942 618 944 566 L ${RIGHT + right * 0.97} ${HUB_Y + right * 0.24}`;
-  const reels = (
+  const packs = (
     <>
       <Pack x={LEFT} radius={left} />
       <Pack x={RIGHT} radius={right} />
@@ -156,53 +154,22 @@ export function Cassette({ tape, title, artist, duration, position }: Props) {
           <stop offset="0.75" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity="0.28" />
         </linearGradient>
-        <pattern id="ribs" width="13" height="13" patternUnits="userSpaceOnUse">
-          <path d="M 0 0 H 13 M 0 0 V 13" stroke="#fff" strokeOpacity="0.2" strokeWidth="1.6" />
-        </pattern>
         <pattern id="grip" width="8" height="8" patternUnits="userSpaceOnUse">
           <path d="M 0 0 H 8" stroke="#000" strokeOpacity="0.3" strokeWidth="2.6" />
         </pattern>
-        <clipPath id="body">
-          <path d={BODY} />
-        </clipPath>
         <clipPath id="window">
           <rect x="112" y="196" width="780" height="188" rx="10" />
         </clipPath>
       </defs>
 
-      {clear ? (
-        <g clipPath="url(#body)">
-          <path d={BODY} fill="#131316" />
-          <path d={BODY} fill={plastic} fillOpacity="0.24" />
-          <path d={route} fill="none" stroke="#4a3226" strokeWidth="4" />
-          {[102, 902].map((x) => (
-            <g key={x}>
-              <circle cx={x} cy="576" r="42" fill={tape.shell.hub} />
-              <circle cx={x} cy="576" r="24" fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="3" />
-              <circle cx={x} cy="576" r="8" fill="#26272a" />
-            </g>
-          ))}
-          {reels}
-          {hubs}
-          {/* Clear plastic over the reels, ribbed around its edge. */}
-          <path d={`${BODY} M 58 56 V 470 H 946 V 56 Z`} fill="url(#ribs)" fillRule="evenodd" />
-          <path d={BODY} fill={plastic} fillOpacity="0.13" />
-          <rect x="58" y="56" width="888" height="414" rx="6" fill="none" stroke="#fff" strokeOpacity="0.24" strokeWidth="2.5" />
-          <path d="M 58 186 H 946 M 58 394 H 946" stroke="#fff" strokeOpacity="0.2" strokeWidth="2" />
-          <path d="M 640 0 H 790 L 560 638 H 410 Z" fill="#fff" fillOpacity="0.045" />
-        </g>
-      ) : (
-        <g>
-          <path d={BODY} fill={plastic} />
-          <rect x="106" y="190" width="792" height="200" rx="14" fill="#000" fillOpacity="0.45" />
-          <rect x="112" y="196" width="780" height="188" rx="10" fill="#131316" />
-          <g clipPath="url(#window)">
-            {reels}
-            {hubs}
-            <path d="M 112 196 H 470 L 402 384 H 112 Z" fill="#fff" fillOpacity="0.05" />
-          </g>
-        </g>
-      )}
+      <path d={BODY} fill={plastic} />
+      <rect x="106" y="190" width="792" height="200" rx="14" fill="#000" fillOpacity="0.45" />
+      <rect x="112" y="196" width="780" height="188" rx="10" fill="#131316" />
+      <g clipPath="url(#window)">
+        {packs}
+        {hubs}
+        <path d="M 112 196 H 470 L 402 384 H 112 Z" fill="#fff" fillOpacity="0.05" />
+      </g>
 
       {/* The paper label, written on by hand. */}
       <g>
@@ -234,11 +201,10 @@ export function Cassette({ tape, title, artist, duration, position }: Props) {
       </g>
 
       {/* The thicker part where the player's head reaches in. */}
-      <path d={HEAD} fill={clear ? "#1a1a1e" : plastic} fillOpacity={clear ? 0.5 : 1} />
-      <path d={HEAD} fill="url(#grip)" fillOpacity={clear ? 0.5 : 0.7} />
-      <path d={HEAD} fill="none" stroke={clear ? "#fff" : "#000"} strokeOpacity={clear ? 0.3 : 0.35} strokeWidth="3" />
+      <path d={HEAD} fill={plastic} />
+      <path d={HEAD} fill="url(#grip)" fillOpacity="0.7" />
+      <path d={HEAD} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="3" />
       <path d="M 190 487 H 814" stroke="#fff" strokeOpacity="0.35" strokeWidth="2.5" />
-      <rect x="450" y="606" width="104" height="32" fill="#8a6a4d" fillOpacity={clear ? 0.8 : 0} />
       {[262, 742].map((x) => (
         <circle key={x} cx={x} cy="603" r="22" fill="#050506" stroke="#fff" strokeOpacity="0.16" strokeWidth="2" />
       ))}
@@ -247,7 +213,7 @@ export function Cassette({ tape, title, artist, duration, position }: Props) {
       ))}
 
       <path d={BODY} fill="url(#gloss)" />
-      <path d={BODY} fill="none" stroke="#fff" strokeOpacity={clear ? 0.4 : 0.22} strokeWidth="3" />
+      <path d={BODY} fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="3" />
       <Screw x={31} y={27} turn={20} />
       <Screw x={973} y={27} turn={64} />
       <Screw x={33} y={610} turn={48} />

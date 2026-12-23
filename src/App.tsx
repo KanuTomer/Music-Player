@@ -49,6 +49,7 @@ export function App() {
                   title={song?.title ?? ""}
                   artist={song?.artist ?? ""}
                   duration={song?.seconds ?? 0}
+                  moving={playing && !loading && !changing}
                   position={player.position}
                 />
               </div>
@@ -99,7 +100,7 @@ export function App() {
               type="button"
               className="case"
               aria-pressed={each.id === tape.id}
-              style={{ "--plastic": each.shell.plastic, "--print": each.shell.clear ? "#141417" : each.shell.print, "--stripe": each.shell.stripe } as CSSProperties}
+              style={{ "--plastic": each.shell.plastic, "--print": each.shell.print, "--stripe": each.shell.stripe } as CSSProperties}
               onClick={() => player.insert(each.id)}
             >
               {each.name}

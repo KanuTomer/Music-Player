@@ -122,7 +122,7 @@ class Player {
   /** Media keys and headsets pause YouTube directly, so the page has to follow. */
   private pausedElsewhere() {
     const { playing, loading, changing } = this.state;
-    if (playing && !loading && !changing && this.youtube?.getPlayerState() === 2) this.set({ playing: false });
+    if (playing && !loading && !changing && this.youtube?.getPlayerState() === 2) this.set({ seconds: this.position(), playing: false });
   }
 
   /** Playback position right now, for anything that draws every frame. */
@@ -179,7 +179,7 @@ class Player {
     if (!this.state.song) return;
     if (this.state.playing) {
       this.pausedAt = Date.now();
-      this.set({ playing: false, loading: false });
+      this.set({ seconds: this.position(), playing: false, loading: false });
       this.youtube?.pauseVideo();
       this.save();
     } else {

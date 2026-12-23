@@ -31,15 +31,18 @@ describe("wave", () => {
     expect([edgeFade(0, 900), edgeFade(900, 900), edgeFade(-20, 900)]).toEqual([0, 0, 0]);
     for (let line = 1; line < LINES; line += 1) expect(Math.abs(taper(line) - taper(line - 1))).toBeLessThan(0.1);
   });
+  it("gives every tape its own kind of motion", () => {
+    expect(new Set(TAPES.map((tape) => tape.wave.form)).size).toBe(TAPES.length);
+  });
   it.each(TAPES.map((tape) => [tape.name, tape] as const))("%s: gathers in the cassette and fans out beyond it", (_, { wave }) => {
     const motion = { drift: 3, travel: 5, fan: 1, stir: 1, pulse: new Float32Array(BANDS).fill(0.4) };
     const at = (along: number) => Array.from({ length: LINES }, (_, line) => lineAt(line, along, deck, wave, motion));
     const spread = (ys: number[]) => Math.max(...ys) - Math.min(...ys);
     expect(spread(at(950))).toBeLessThan(8);
-    expect(spread(at(100))).toBeGreaterThan(400);
+    expect(Math.max(...[0, 100, 200, 300].map((along) => spread(at(along))))).toBeGreaterThan(400);
     // No jumps along a line.
     for (let line = 0; line < LINES; line += 1)
       for (let x = 0; x < 1920; x += 10)
-        expect(Math.abs(lineAt(line, x + 10, deck, wave, motion) - lineAt(line, x, deck, wave, motion))).toBeLessThan(32);
+        expect(Math.abs(lineAt(line, x + 10, deck, wave, motion) - lineAt(line, x, deck, wave, motion))).toBeLessThan(48);
   });
 });

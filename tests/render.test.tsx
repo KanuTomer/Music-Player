@@ -11,7 +11,7 @@ describe("page", () => {
   });
   it.each(TAPES.map((tape) => [tape.name, tape] as const))("%s prints its songs on the label", (_, tape) => {
     expect(tape.songs.length).toBeGreaterThan(0);
-    const html = renderToString(<Cassette tape={tape} title="Sun" artist="憂鬱" duration={200} position={() => 80} />);
+    const html = renderToString(<Cassette tape={tape} title="Sun" artist="憂鬱" duration={200} moving={false} position={() => 80} />);
     expect(html).toContain("Sun");
     expect(html).toContain("憂鬱");
     expect(html).not.toMatch(/NaN|undefined/);

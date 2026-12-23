@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY, FULL, fitText, reelAngles, tapeRadii } from "../src/cassette/reels";
+import { EMPTY, FULL, ReelMotion, fitText, reelAngles, tapeRadii } from "../src/cassette/reels";
 import { Clock } from "../src/player/clock";
 import { advance, afterFailure, goBack, makeQueue } from "../src/player/queue";
 
@@ -52,6 +52,40 @@ describe("cassette", () => {
     expect(speed("right", 0)).toBeCloseTo(-360 / 3.2, 0);
     expect(speed("left", 0)).toBeGreaterThan(speed("right", 0));
     expect(at(20).right).toBeGreaterThan(at(90).right);
+  });
+  it("coasts to a stop and eases back up, with no jolt and no turning back", () => {
+    const reels = new ReelMotion(60, 200);
+    let target = 60;
+    let speed = 0;
+    const run = (seconds: number, moving: boolean) => {
+      for (let i = 0; i < seconds * 120; i += 1) {
+        if (moving) target += 1 / 120;
+        const before = reels.right;
+        reels.step(target, 200, moving, 1 / 120);
+        const next = (before - reels.right) * 120;
+        expect(next).toBeGreaterThan(-0.5);
+        expect(Math.abs(next - speed)).toBeLessThan(8);
+        speed = next;
+      }
+      return speed;
+    };
+    expect(run(2, true)).toBeGreaterThan(70);
+    expect(run(0.1, false)).toBeGreaterThan(40);
+    expect(run(1.5, false)).toBeLessThan(0.5);
+    expect(run(2, true)).toBeGreaterThan(70);
+    expect(Math.abs(reels.seconds - target)).toBeLessThan(0.1);
+  });
+  it("winds to a new place without overshooting, and carries on smoothly into another song", () => {
+    const reels = new ReelMotion(150, 200);
+    for (let i = 0; i < 240; i += 1) {
+      reels.step(0, 200, false, 1 / 120);
+      expect(reels.seconds).toBeGreaterThanOrEqual(0);
+    }
+    expect(reels.seconds).toBeLessThan(0.5);
+    const other = new ReelMotion(100, 200);
+    const before = other.right;
+    other.step(0, 300, false, 0.008);
+    expect(Math.abs(other.right - before)).toBeLessThan(10);
   });
   it("fits long titles", () => {
     const long = fitText("x".repeat(90), 770, 56, 27, 0.6);
