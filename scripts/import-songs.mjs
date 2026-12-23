@@ -38,7 +38,11 @@ const youtube = await Innertube.create({ location: "IN" });
 const cache = json(cacheFile, {});
 const overrides = json(overridesFile, {});
 // Not every source has tempos, so a run never loses the ones already known.
-const tempos = new Map(Object.values(json("src/data/songs.json", {})).flat().map((song) => [song.id, song.bpm]));
+const earlier = Object.values(json("src/data/songs.json", {})).flat();
+const tempos = new Map(earlier.map((song) => [song.id, song.bpm]));
+const known = (key) => new Set(earlier.filter((song) => song[key]).map((song) => song.video));
+const withBeats = known("beats");
+const withLevels = known("levels");
 
 // YouTube answers 401 or 403 here for videos that can't be played on other sites.
 async function embeddable(id) {
@@ -120,6 +124,8 @@ for (const tape of TAPES) {
       bpm: foldBpm(song.bpm) || tempos.get(song.id) || 0,
       video,
       ...(backup && backup.id !== video ? { backup: backup.id } : {}),
+      ...(withLevels.has(video) ? { levels: true } : {}),
+      ...(withBeats.has(video) ? { beats: true } : {}),
     });
   }
   console.log(`${tape}: ${output[tape].length} of ${lists[tape].length}`);

@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "fetch-playlists": "node scripts/fetch-playlists.mjs",
+    "import-levels": "node scripts/import-levels.mjs",
+    "import-beats": "node scripts/import-beats.mjs",
     "import-songs": "node scripts/import-songs.mjs"
   },
   "dependencies": {
@@ -21,6 +23,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "mpg123-decoder": "^1.0.3",
+    "music-metadata": "^13.6.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",

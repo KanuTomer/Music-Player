@@ -5,12 +5,17 @@ import { advance, afterFailure, goBack, makeQueue, type Queue } from "./queue";
 import { playSound } from "./sounds";
 import { createYouTube, type YouTubePlayer } from "./youtube";
 
+export type Side = "A" | "B";
+
 export type PlayerState = {
   tape: Tape;
   song: Song | undefined;
   playing: boolean; // what the listener asked for
   loading: boolean; // asked for, but no sound yet
-  changing: boolean; // the tape is out of the deck
+  changing: boolean; // the tape is out of the deck, or being turned over
+  coming: { side: Side; song: Song | undefined } | null; // what is on the other side, while it turns
+  side: Side;
+  used: number; // seconds of songs that have gone by on this side, played or skipped
   seconds: number;
   duration: number;
   volume: number;
@@ -22,10 +27,17 @@ type Saved = Partial<{
   song: string;
   seconds: number;
   volume: number;
+  side: Side;
+  used: number;
 }>;
 
 const KEY = "sidetape";
 export const EJECT_MS = 520;
+export const FLIP_MS = 1700;
+/** When the turned cassette lands, as a share of the turn. Matches the animation in styles.css. */
+const LANDING = 0.84;
+/** One side of the tape holds half an hour. */
+export const SIDE_SECONDS = 30 * 60;
 
 function readSaved(): Saved {
   try {
@@ -44,6 +56,10 @@ class Player {
   private clock = new Clock();
   private savedAt = 0;
   private pausedAt = 0;
+  private cued = false; // YouTube has the paused song ready
+  private heard = false; // the current song has already played
+  private waitingSince = 0;
+  private reloaded = false;
   private timer = 0;
   private started = false;
   private pendingTape: Tape | undefined;
@@ -62,6 +78,9 @@ class Player {
       playing: false,
       loading: false,
       changing: false,
+      coming: null,
+      side: saved.side === "B" ? "B" : "A",
+      used: Math.max(0, Number(saved.used) || 0),
       seconds: known >= 0 ? Number(saved.seconds) || 0 : 0,
       duration: song?.seconds ?? 0,
       volume: Number.isFinite(volume) ? Math.min(100, Math.max(0, volume)) : 80,
@@ -81,10 +100,10 @@ class Player {
   }
 
   private save() {
-    const { tape, song, seconds, volume } = this.state;
+    const { tape, song, seconds, volume, side, used } = this.state;
     this.savedAt = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, volume }));
+      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, volume, side, used }));
     } catch {
       // Private windows can refuse storage. Playing still works.
     }
@@ -98,9 +117,13 @@ class Player {
     createYouTube(host, {
       onReady: () => undefined,
       onState: (state) => {
-        if (state === "ended") this.next();
+        if (state === "cued") {
+          this.cued = true;
+          if (this.state.playing && !this.state.changing) this.youtube?.playVideo();
+        } else if (state === "ended") this.next();
         else if (state === "playing") {
           this.failures = 0;
+          this.heard = true;
           if (this.state.playing) this.set({ loading: false, notice: "" });
           else if (this.state.changing || Date.now() - this.pausedAt < 1500) this.youtube?.pauseVideo();
           else this.set({ playing: true, loading: false, notice: "" }); // resumed with a media key
@@ -133,7 +156,11 @@ class Player {
     return this.clock.read(this.youtube.getCurrentTime() || 0, now);
   };
 
+  /** Where the tape itself is: what has gone by on this side, and this song so far. */
+  tapePosition = () => this.state.used + this.position();
+
   private tick() {
+    this.checkStalled();
     if (!this.youtube || !this.state.playing || this.state.loading || this.state.changing) return;
     const seconds = this.youtube.getCurrentTime() || 0;
     const duration = this.youtube.getDuration() || this.state.duration;
@@ -141,18 +168,39 @@ class Player {
     if (Date.now() - this.savedAt > 5000) this.save();
   }
 
+  /** A load that YouTube has dropped is asked for once more, and after that the listener is told. */
+  private checkStalled() {
+    const { playing, loading, changing, seconds } = this.state;
+    if (!this.youtube || !playing || !loading || changing) {
+      this.waitingSince = 0;
+      this.reloaded = false;
+      return;
+    }
+    this.waitingSince ||= Date.now();
+    if (Date.now() - this.waitingSince < (this.reloaded ? 8000 : 5000)) return;
+    this.waitingSince = Date.now();
+    if (this.reloaded) this.set({ notice: "YouTube is taking a long time. Try Next, or check your connection." });
+    this.reloaded = true;
+    this.load(seconds);
+  }
+
   private load(seconds = 0) {
     const { song, playing } = this.state;
     if (!song || !this.youtube) return;
     const options = { videoId: (this.onBackup && song.backup) || song.video, startSeconds: seconds };
+    this.cued = this.heard = false;
     if (playing) this.youtube.loadVideoById(options);
     else this.youtube.cueVideoById(options);
+  }
+
+  private songAt(queue: Queue) {
+    return this.state.tape.songs[queue.order[queue.at]!];
   }
 
   private show(queue: Queue) {
     this.queue = queue;
     this.onBackup = false;
-    const song = this.state.tape.songs[queue.order[queue.at]!];
+    const song = this.songAt(queue);
     this.set({ song, seconds: 0, duration: song?.seconds ?? 0, loading: this.state.playing });
     this.save();
     this.load();
@@ -186,20 +234,48 @@ class Player {
       this.set({ playing: true, loading: true, notice: "" });
       if (this.state.changing) return;
       this.youtube?.unMute();
-      this.youtube?.playVideo();
+      // YouTube ignores this while it is still preparing the song, so then it waits for "cued".
+      if (this.cued || this.heard) this.youtube?.playVideo();
     }
   };
 
+  /** The song that is leaving counts in full, whether it was heard or skipped. */
   next = () => {
-    if (!this.state.changing) this.show(advance(this.queue));
+    if (this.state.changing) return;
+    const queue = advance(this.queue);
+    const used = this.state.used + (this.state.song?.seconds ?? 0);
+    if (used >= SIDE_SECONDS) return this.turnOver(queue);
+    this.set({ used });
+    this.show(queue);
   };
+
+  /** Takes the tape out, turns it over and starts the next song on the other side. */
+  private turnOver(queue: Queue) {
+    const side = this.state.side === "A" ? "B" : "A";
+    this.youtube?.pauseVideo();
+    playSound("tape", this.state.volume);
+    this.set({ changing: true, coming: { side, song: this.songAt(queue) }, notice: "" });
+    window.clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => {
+      playSound("tape", this.state.volume);
+      this.timer = window.setTimeout(() => {
+        this.set({ side, used: 0, changing: false, coming: null });
+        this.show(queue);
+      }, FLIP_MS * (1 - LANDING));
+    }, FLIP_MS * LANDING);
+  }
 
   /** Back to the start of the song, or to the one before if it has only just begun. */
   previous = () => {
     if (this.state.changing) return;
     playSound("rewind", this.state.volume);
     if (this.state.seconds > 3 || this.queue.at === 0) this.seek(0);
-    else this.show(goBack(this.queue));
+    else {
+      const queue = goBack(this.queue);
+      const back = this.songAt(queue)?.seconds ?? 0;
+      this.set({ used: Math.max(0, this.state.used - back) });
+      this.show(queue);
+    }
   };
 
   seek = (seconds: number) => {
@@ -216,15 +292,17 @@ class Player {
     this.pendingTape = tape;
     this.youtube?.pauseVideo();
     playSound("tape", this.state.volume);
-    this.set({ changing: true, notice: "" });
+    this.set({ changing: true, coming: null, notice: "" });
     window.clearTimeout(this.timer);
     this.timer = window.setTimeout(() => {
       this.pendingTape = undefined;
       this.failures = 0;
-      this.set({ tape, changing: false });
+      this.set({ tape, changing: false, side: "A", used: 0 });
       this.show(makeQueue(tape.songs.length));
     }, EJECT_MS);
   };
+
+  notify = (notice: string) => this.set({ notice });
 
   setVolume = (volume: number) => {
     this.set({ volume });

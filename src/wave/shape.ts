@@ -86,7 +86,7 @@ const FORMS: Record<WaveForm, (point: Point) => number> = {
     const burst = 0.16 + 0.84 * (0.5 + 0.5 * Math.cos((out / wave.length) * Math.PI * 2 - time)) ** 3;
     const spikes = 0.62 * jag((out / 88) * Math.PI * 2 + line * 0.22) + 0.38 * jag((out / 141) * Math.PI * 2 - line * 0.35);
     const sway = wave.drift * Math.sin(x + drift + d);
-    return rest + sway * calm + wave.swell * burst * spikes * (0.35 + 1.4 * stir) * (1 - 0.35 * Math.abs(d));
+    return rest + sway * calm + calm * wave.swell * burst * spikes * (0.35 + 1.4 * stir) * (1 - 0.35 * Math.abs(d));
   },
 
   // Leaning crests: slow to rise and quick to fall, with the lines packed together on the steep side.
@@ -119,7 +119,10 @@ export function lineAt(line: number, along: number, deck: Deck, wave: WaveCharac
   const position = Math.min(BANDS - 1.001, Math.max(0, (along / deck.length) * BANDS - 0.5));
   const band = Math.floor(position);
   const low = motion.pulse[band] ?? 0;
-  const stir = (low + ((motion.pulse[band + 1] ?? low) - low) * ease(position - band)) * motion.stir;
+  const local = low + ((motion.pulse[band + 1] ?? low) - low) * ease(position - band);
+  // Bass moves the whole wave. The other sounds move their own part of it, from left to right.
+  const beat = ((motion.pulse[0] ?? 0) + (motion.pulse[1] ?? 0)) / 2;
+  const stir = (0.45 * beat + 0.7 * local) * motion.stir;
 
   // The whole fan fits on the screen, so its fade to black is never cut off.
   const offset = line - MIDDLE;

@@ -1,14 +1,20 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Ticker } from "./Ticker";
 import { Cassette } from "./cassette/Cassette";
 import { NextSymbol, PauseSymbol, PlaySymbol, PreviousSymbol } from "./icons";
-import { TAPES, player, usePlayer } from "./player/player";
+import { SIDE_SECONDS, TAPES, player, usePlayer } from "./player/player";
+import { canListen, listen, type Live } from "./wave/live";
 import { Wave } from "./wave/Wave";
+
+const atStart = () => 0;
 
 export function App() {
   const state = usePlayer();
-  const { tape, song, playing, loading, changing, volume } = state;
+  const { tape, song, coming, playing, loading, changing, volume } = state;
   const youtube = useRef<HTMLDivElement>(null);
   const deck = useRef<HTMLDivElement>(null);
+  const live = useRef<Live | null>(null);
+  const [listening, setListening] = useState(false);
   const rack = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -30,10 +36,27 @@ export function App() {
     document.title = song && playing ? `${song.title} by ${song.artist}` : "Sidetape";
   }, [song, playing]);
 
+  const toggleLive = async () => {
+    if (live.current) return live.current.stop();
+    try {
+      const started = await listen(() => {
+        live.current = null;
+        setListening(false);
+      });
+      if (!started) return player.notify('No sound was shared. Try again with "Also share tab audio" on.');
+      live.current = started;
+      setListening(true);
+      player.notify("");
+    } catch (error) {
+      // Closing the prompt is a choice, not a fault.
+      if ((error as DOMException).name !== "NotAllowedError") player.notify("This browser couldn't share the tab's sound.");
+    }
+  };
+
   return (
     <div style={{ "--light": tape.light[0] } as CSSProperties}>
       <div ref={youtube} className="youtube" aria-hidden="true" inert />
-      <Wave deck={deck} floor={rack} />
+      <Wave deck={deck} floor={rack} live={live} />
       <main className="stage">
         <section ref={deck} className="machine" aria-label="Cassette player">
           <header className="plate">
@@ -42,16 +65,39 @@ export function App() {
           </header>
 
           <div className="door">
-            <div className="well">
-              <div className={changing ? "tape tape-out" : "tape"} key={tape.id}>
-                <Cassette
-                  tape={tape}
-                  title={song?.title ?? ""}
-                  artist={song?.artist ?? ""}
-                  duration={song?.seconds ?? 0}
-                  moving={playing && !loading && !changing}
-                  position={player.position}
-                />
+            <div className={coming ? "well well-open" : "well"}>
+              <div className={changing && !coming ? "tape tape-out" : "tape"} key={tape.id}>
+                <div className="lift">
+                  <div className="turn" style={{ "--plastic": tape.shell.plastic } as CSSProperties}>
+                    <div className="face">
+                      <Cassette
+                        key={state.side}
+                        tape={tape}
+                        side={state.side}
+                        title={song?.title ?? ""}
+                        artist={song?.artist ?? ""}
+                        // The song that crosses the half hour still fits on the side.
+                        duration={Math.max(SIDE_SECONDS, state.used + (song?.seconds ?? 0))}
+                        moving={playing && !loading && !changing}
+                        position={player.tapePosition}
+                      />
+                    </div>
+                    {coming && (
+                      <>
+                        {[1, 2, 3, 4, 5].map((layer) => (
+                          <i key={layer} className="slab" style={{ "--layer": layer } as CSSProperties} />
+                        ))}
+                        <i className="edge edge-top" />
+                        <i className="edge edge-bottom" />
+                        <i className="edge edge-left" />
+                        <i className="edge edge-right" />
+                        <div className="face face-back">
+                          <Cassette tape={tape} side={coming.side} title={coming.song?.title ?? ""} artist={coming.song?.artist ?? ""} duration={SIDE_SECONDS} moving={false} position={atStart} />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -59,9 +105,11 @@ export function App() {
           <div className="panel">
             <div className="display">
               <div className="song">
-                <p className="song-title">{song?.title ?? "This tape is empty"}</p>
+                <p className="song-title">
+                  <Ticker text={song?.title ?? "This tape is empty"} />
+                </p>
                 <p className="song-artist" role="status">
-                  {state.notice || song?.artist}
+                  <Ticker text={state.notice || (song?.artist ?? "")} />
                 </p>
               </div>
               <p className="loading" role="status">
@@ -89,6 +137,12 @@ export function App() {
                 <span>Volume</span>
                 <input type="range" className="slide" min={0} max={100} value={volume} onChange={(event) => player.setVolume(Number(event.target.value))} />
               </label>
+              {canListen() && (
+                <button type="button" className="switch" role="switch" aria-checked={listening} title="Share this tab's sound so the wave follows the real music" onClick={toggleLive}>
+                  Listen live
+                  <span className="switch-slot" />
+                </button>
+              )}
             </div>
           </div>
         </section>

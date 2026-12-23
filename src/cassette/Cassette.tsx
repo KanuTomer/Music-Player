@@ -80,15 +80,17 @@ function Screw({ x, y, turn }: { x: number; y: number; turn: number }) {
 
 type Props = {
   tape: Tape;
+  side: "A" | "B";
   title: string;
   artist: string;
+  /** Length of this side of the tape, in seconds. */
   duration: number;
   moving: boolean;
-  /** The song's position in seconds, read on every frame. */
+  /** How far along the side the tape is, in seconds, read on every frame. */
   position: () => number;
 };
 
-export function Cassette({ tape, title, artist, duration, moving, position }: Props) {
+export function Cassette({ tape, side, title, artist, duration, moving, position }: Props) {
   const leftHub = useRef<SVGGElement>(null);
   const rightHub = useRef<SVGGElement>(null);
   const reels = useRef<ReelMotion>(undefined);
@@ -137,7 +139,7 @@ export function Cassette({ tape, title, artist, duration, moving, position }: Pr
   );
 
   return (
-    <svg className="cassette" viewBox="0 0 1004 638" role="img" aria-label={`${tape.name} cassette`} style={{ "--print": print } as CSSProperties}>
+    <svg className="cassette" viewBox="0 0 1004 638" role="img" aria-label={`${tape.name} cassette, side ${side}`} style={{ "--print": print } as CSSProperties}>
       <defs>
         <radialGradient id="pack">
           <stop offset="0.4" stopColor="#2a1b14" />
@@ -177,7 +179,7 @@ export function Cassette({ tape, title, artist, duration, moving, position }: Pr
         <rect x="78" y="44" width="848" height="13" fill={stripe} />
         <path d="M 176 114 H 908 M 176 162 H 908" stroke="#7f8fa3" strokeOpacity="0.55" strokeWidth="1.6" />
         <text x="122" y="140" className="print" fontSize="74" fontWeight="800" textAnchor="middle" fill="#1b1b1e">
-          A
+          {side}
         </text>
         <text x="186" y="109" fontFamily={HAND} fontSize={heading.size} fill="#1c2c66">
           {heading.shown}

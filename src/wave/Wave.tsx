@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Tape } from "../data/tapes";
 import { player } from "../player/player";
+import { Aligner, BeatTrack, loadTrack, saveShift } from "./beats";
 import { BANDS, Reactive } from "./envelope";
+import { LevelTrack } from "./levels";
+import type { Live } from "./live";
 import { Renderer, type Rgb } from "./renderer";
 import { LINES, blur, ease, edgeFade, lineAt, openness, taper, type Deck, type Motion } from "./shape";
 import { seedFrom, tempoLevels } from "./tempo";
@@ -16,9 +19,9 @@ const rgb = (hex: string): Rgb => {
 };
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
-type Props = { deck: RefObject<HTMLElement | null>; floor: RefObject<HTMLElement | null> };
+type Props = { deck: RefObject<HTMLElement | null>; floor: RefObject<HTMLElement | null>; live: RefObject<Live | null> };
 
-export function Wave({ deck, floor: rack }: Props) {
+export function Wave({ deck, floor: rack, live }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -46,8 +49,11 @@ export function Wave({ deck, floor: rack }: Props) {
     let strength = new Float32Array();
     let shade = new Float32Array();
     let light: [Rgb, Rgb] = [WHITE, WHITE];
+    let lit = 0; // 1: neon while music plays, 0: plain white lines while paused
     let seededFor = "";
     let seed = 0;
+    let track: BeatTrack | LevelTrack | null = null;
+    let aligner: Aligner | null = null;
     let frame = 0;
     let last = 0;
 
@@ -95,10 +101,10 @@ export function Wave({ deck, floor: rack }: Props) {
         const colour = mix(light[0], light[1], line / (LINES - 1));
         renderer.glow.add(points, shade, 1.2 * density, 5 * density, colour, weight);
         const soft = density * (1.1 + focus * wave.blur * 2.4);
-        renderer.lines.add(points, shade, 0.6 * density, soft, mix(colour, WHITE, 0.72 - 0.3 * focus), 0.95 * weight * (1 - 0.4 * focus));
+        renderer.lines.add(points, shade, 0.6 * density, soft, mix(WHITE, mix(colour, WHITE, 0.72 - 0.3 * focus), lit), (0.7 + 0.25 * lit) * weight * (1 - 0.4 * focus));
       }
-      const lit = 0.05 + 0.1 * flare;
-      renderer.flush(behind, [light[0][0] * lit, light[0][1] * lit, light[0][2] * lit], 1.9 + 1.5 * flare, 0.9 + 1.7 * flare);
+      const behindDeck = (0.05 + 0.1 * flare) * lit;
+      renderer.flush(behind, [light[0][0] * behindDeck, light[0][1] * behindDeck, light[0][2] * behindDeck], (1.9 + 1.5 * flare) * lit, (0.9 + 1.7 * flare) * lit);
     };
 
     const step = (now: number) => {
@@ -109,21 +115,44 @@ export function Wave({ deck, floor: rack }: Props) {
       const sounding = playing && !loading && !changing;
       const bpm = song?.bpm || tape.bpm;
 
-      if (!sounding) levels.fill(0);
-      else {
-        if (song && song.id !== seededFor) {
-          seededFor = song.id;
-          seed = seedFrom(song.id);
-        }
-        tempoLevels(levels, player.position(), bpm, seed, wave.punch);
+      if (song && song.id !== seededFor) {
+        seededFor = song.id;
+        seed = seedFrom(song.id);
+        track = aligner = null;
+        void loadTrack(song).then((found) => {
+          if (seededFor !== song.id) return;
+          track = found;
+          aligner = found && new Aligner(found);
+        });
       }
-      reactive.step(levels, seconds, wave.punch);
+
+      // Listening gives way to the beat when there is nothing to hear, such as at zero volume.
+      const heard = sounding && live.current?.read(levels, seconds, player.state.volume / 100);
+      if (!sounding) levels.fill(0);
+      else if (!heard) {
+        const at = player.position();
+        // The wave takes a moment to rise, so measured songs are read slightly ahead.
+        if (track instanceof LevelTrack) track.read(levels, at + 0.04);
+        else tempoLevels(levels, track ? track.at(at) : (at * bpm) / 60, seed, Math.max(0.5, wave.punch), track?.bands);
+      } else if (track && aligner && song) {
+        const shift = aligner.hear(player.position(), (levels[0]! + levels[1]!) / 2, seconds);
+        if (shift !== null) {
+          track.shift = shift;
+          saveShift(song.video, shift);
+        }
+      }
+      reactive.step(levels, seconds, Math.max(0.6, wave.punch));
 
       const fan = changing ? 0 : playing ? 1 : 0.7;
       motion.fan += (fan - motion.fan) * (1 - Math.exp(-seconds * (changing ? 9 : 2.6)));
       motion.stir += ((sounding ? 1 : 0) - motion.stir) * (1 - Math.exp(-seconds * 3));
       motion.drift += seconds;
-      motion.travel += seconds * wave.speed * (bpm / 100) * (0.12 + 0.88 * motion.stir);
+      // Strong passages push the wave along. Without listening, faster songs do too.
+      const pace = (0.45 + 2 * reactive.energy) * (heard || track instanceof LevelTrack ? 1 : bpm / 105);
+      motion.travel += seconds * wave.speed * pace * (0.12 + 0.88 * motion.stir);
+
+      // Lights up with the sound and goes out on pause. Between songs it stays as it is.
+      if (!playing || sounding) lit += ((playing ? 1 : 0) - lit) * (1 - Math.exp(-seconds * (playing ? 5 : 3.5)));
 
       const rate = 1 - Math.exp(-seconds * 4);
       light = [mix(light[0], rgb(tape.light[0]), rate), mix(light[1], rgb(tape.light[1]), rate)];
@@ -139,6 +168,7 @@ export function Wave({ deck, floor: rack }: Props) {
       reactive.pulse.fill(playing ? 0.3 : 0);
       reactive.energy = playing ? 0.3 : 0;
       light = [rgb(tape.light[0]), rgb(tape.light[1])];
+      lit = playing ? 1 : 0;
       draw(tape);
     };
     let held = "";
@@ -181,7 +211,7 @@ export function Wave({ deck, floor: rack }: Props) {
       still.removeEventListener("change", run);
       element.removeEventListener("webglcontextlost", lost);
     };
-  }, [deck, rack]);
+  }, [deck, rack, live]);
 
   return (
     <>

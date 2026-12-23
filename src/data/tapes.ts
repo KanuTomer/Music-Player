@@ -10,6 +10,8 @@ export type Song = {
   bpm: number;
   video: string;
   backup?: string;
+  levels?: boolean; // its real movement is in public/levels
+  beats?: boolean; // its real beats are in public/beats
 };
 
 /**

@@ -33,7 +33,7 @@ declare global {
 
 export type YouTubeEvents = {
   onReady(): void;
-  onState(state: "playing" | "paused" | "ended" | "buffering"): void;
+  onState(state: "playing" | "paused" | "ended" | "buffering" | "cued"): void;
   onError(): void;
   onBlocked(): void;
 };
@@ -43,6 +43,7 @@ const STATES: Record<number, Parameters<YouTubeEvents["onState"]>[0]> = {
   1: "playing",
   2: "paused",
   3: "buffering",
+  5: "cued",
 };
 
 function loadApi(): Promise<YouTubeApi> {

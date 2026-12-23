@@ -90,6 +90,7 @@ button {
   width: calc(52 * var(--em));
   padding: calc(1.4 * var(--em)) calc(2 * var(--em)) calc(1.8 * var(--em));
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long title is cut short instead of stretching the player */
   gap: calc(1.2 * var(--em));
   border-radius: calc(1.1 * var(--em));
   background:
@@ -156,8 +157,7 @@ button {
 
 .tape {
   width: calc(42 * var(--em));
-  border-radius: calc(1.1 * var(--em));
-  box-shadow: 0 calc(0.6 * var(--em)) calc(1.2 * var(--em)) rgb(0 0 0 / 0.8);
+  perspective: calc(110 * var(--em));
   animation: insert 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
@@ -176,6 +176,192 @@ button {
   font-stretch: 112%;
 }
 
+/* The cassette as a solid: 100 x 64 x 12 mm. It turns about its own middle, so either side ends
+   up exactly where the other was. */
+.lift,
+.turn {
+  --deep: calc(5 * var(--em));
+  position: relative;
+}
+
+.turn {
+  border-radius: calc(1.1 * var(--em));
+  box-shadow: 0 calc(0.6 * var(--em)) calc(1.2 * var(--em)) rgb(0 0 0 / 0.8);
+}
+
+/* While it is out, nothing in front of the cassette: the door is open. */
+.well-open {
+  overflow: visible;
+  z-index: 5;
+}
+
+.well-open::after {
+  opacity: 0;
+}
+
+.well-open .lift,
+.well-open .turn {
+  transform-style: preserve-3d;
+}
+
+.well-open .lift {
+  animation: lift 1.7s both;
+}
+
+.well-open .turn {
+  box-shadow: none;
+  transform-origin: 50% 50% calc(-0.5 * var(--deep));
+  animation: tumble 1.7s both;
+}
+
+/* Its shadow stays in the well, and softens as the cassette rises. */
+.well-open::before {
+  content: "";
+  position: absolute;
+  width: calc(42 * var(--em));
+  height: calc(26.7 * var(--em));
+  border-radius: calc(1.1 * var(--em));
+  background: #000;
+  animation: ground 1.7s both;
+}
+
+.face-back {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(-1 * var(--deep))) rotateY(180deg);
+}
+
+/* Rounded layers fill the body, so the corners are solid from any angle. */
+.slab {
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(1.1 * var(--em));
+  background: color-mix(in srgb, var(--plastic) 62%, #000);
+  transform: translateZ(calc(var(--deep) * var(--layer) / -6));
+}
+
+.edge {
+  position: absolute;
+  background:
+    linear-gradient(transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
+    color-mix(in srgb, var(--plastic) 82%, #000);
+}
+
+.edge-top,
+.edge-bottom {
+  left: calc(1 * var(--em));
+  right: calc(1 * var(--em));
+  height: var(--deep);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+
+/* Two small tabs that stop a recording from being wiped. */
+.edge-top {
+  top: 0;
+  background:
+    linear-gradient(90deg, transparent 5%, #0b0b0c 5% 9%, transparent 9% 91%, #0b0b0c 91% 95%, transparent 95%) 0 30% / 100% 40% no-repeat,
+    linear-gradient(transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
+    color-mix(in srgb, var(--plastic) 90%, #fff);
+}
+
+/* The openings where the tape meets the player's head. */
+.edge-bottom {
+  top: 100%;
+  background:
+    linear-gradient(90deg, transparent 17%, #0b0b0c 17% 27%, transparent 27% 32%, #0b0b0c 32% 41%, transparent 41% 43%, #0b0b0c 43% 57%, transparent 57% 59%, #0b0b0c 59% 68%, transparent 68% 73%, #0b0b0c 73% 83%, transparent 83%) 0 50% / 100% 56% no-repeat,
+    color-mix(in srgb, var(--plastic) 70%, #000);
+}
+
+.edge-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 44% 17%;
+  background: #6b4632;
+}
+
+.edge-left,
+.edge-right {
+  top: calc(1 * var(--em));
+  bottom: calc(1 * var(--em));
+  width: var(--deep);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  background:
+    linear-gradient(90deg, transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
+    color-mix(in srgb, var(--plastic) 74%, #000);
+}
+
+.edge-left {
+  left: 0;
+}
+
+.edge-right {
+  left: 100%;
+}
+
+/* A push, a spring out towards you, a fall back in, and a small bounce. The landing at 84% is
+   when the player makes its clunk (see player.ts). */
+@keyframes lift {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  9% {
+    transform: translate3d(0, 0, calc(-2.2 * var(--em)));
+    animation-timing-function: cubic-bezier(0.15, 0.75, 0.35, 1);
+  }
+  48% {
+    transform: translate3d(0, calc(2.5 * var(--em)), calc(24 * var(--em)));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.9, 0.45);
+  }
+  84% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  90% {
+    transform: translate3d(0, calc(-0.4 * var(--em)), calc(2.4 * var(--em)));
+    animation-timing-function: ease-in;
+  }
+  97%,
+  100% {
+    transform: none;
+  }
+}
+
+/* Head over heels once, and half round sideways, so it lands with its other side up. */
+@keyframes tumble {
+  0%,
+  9% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    animation-timing-function: cubic-bezier(0.35, 0.1, 0.5, 0.9);
+  }
+  46% {
+    transform: rotateX(-175deg) rotateY(74deg) rotateZ(9deg);
+    animation-timing-function: cubic-bezier(0.4, 0.1, 0.5, 1);
+  }
+  80%,
+  100% {
+    transform: rotateX(-360deg) rotateY(180deg) rotateZ(0deg);
+  }
+}
+
+@keyframes ground {
+  0%,
+  9%,
+  84%,
+  100% {
+    opacity: 0.75;
+    filter: blur(8px);
+    transform: translateY(6px);
+  }
+  48% {
+    opacity: 0.35;
+    filter: blur(26px);
+    transform: translateY(20px) scale(0.82);
+  }
+}
+
 @keyframes insert {
   from {
     transform: translateY(-105%);
@@ -190,6 +376,7 @@ button {
 
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(1.2 * var(--em));
 }
 
@@ -210,10 +397,40 @@ button {
   min-width: 0;
 }
 
-.display p {
+/* Text that doesn't fit runs round in a loop. Both copies are the same width, gap included. */
+.ticker {
+  display: block;
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ticker-loop > span {
+  display: inline-block;
+}
+
+.ticker-running {
+  mask-image: linear-gradient(90deg, transparent, #000 10px calc(100% - 22px), transparent);
+  margin-left: -10px;
+  padding-left: 10px;
+}
+
+.ticker-running .ticker-loop {
+  display: inline-block;
+  animation: ticker var(--round) linear infinite;
+}
+
+.ticker-running .ticker-loop > span {
+  padding-right: 3.2em;
+}
+
+@keyframes ticker {
+  0%,
+  14% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .song-title {
@@ -423,6 +640,37 @@ button {
   gap: 8px;
 }
 
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+}
+
+.switch-slot {
+  width: 30px;
+  height: 13px;
+  padding: 2px;
+  border-radius: 2px;
+  background: #060607;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.switch-slot::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 9px;
+  border-radius: 1px;
+  background: linear-gradient(#a5a6a8, #6a6b6f);
+  transition: transform 0.1s;
+}
+
+.switch[aria-checked="true"] .switch-slot::before {
+  transform: translateX(13px);
+  background: var(--light);
+}
+
 /* ---- Tapes in their cases, spines out. ---- */
 
 .rack {
@@ -520,6 +768,22 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticker {
+    text-overflow: ellipsis;
+  }
+  .ticker-running {
+    mask-image: none;
+  }
+  .ticker-running .ticker-loop {
+    display: inline;
+    animation: none;
+  }
+  .ticker-loop > span {
+    display: inline !important;
+  }
+  .ticker-loop > span + span {
+    display: none !important;
+  }
   *,
   *::before,
   *::after {
