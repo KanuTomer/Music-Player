@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LevelTrack } from "../src/wave/levels";
-import { BAND_EDGES } from "../src/wave/live";
 // @ts-expect-error plain JavaScript shared with the import script
-import { EDGES, RATE, measure, movement, pack } from "../scripts/levels.mjs";
+import { RATE, measure, movement, pack } from "../scripts/levels.mjs";
 // @ts-expect-error plain JavaScript shared with the import script
 import { matchFiles } from "../scripts/match-files.mjs";
 
@@ -21,9 +20,6 @@ function drums(seconds: number) {
 }
 
 describe("measuring a file", () => {
-  it("listens to the same bands as Listen live", () => {
-    expect(EDGES).toEqual([...BAND_EDGES]);
-  });
   it("puts tones in their own band", () => {
     [60, 150, 350, 800, 1800, 4000, 10000].forEach((hertz, band) => {
       const tone = Float32Array.from({ length: SAMPLE_RATE }, (_, i) => 0.2 * Math.sin((2 * Math.PI * hertz * i) / SAMPLE_RATE));

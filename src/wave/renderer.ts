@@ -35,13 +35,11 @@ void main(){
 const FINAL_FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D near; uniform sampler2D far; uniform sampler2D lines;
-uniform vec4 deck; uniform vec3 halo; uniform vec2 strength;
+uniform vec2 strength;
 in vec2 uv; out vec4 result;
 float noise(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 void main(){
   vec3 light=texture(near,uv).rgb*strength.x+texture(far,uv).rgb*strength.y;
-  float away=length((uv-deck.xy)/deck.zw);
-  light+=halo*exp(-away*away*2.2);
   // Bright spots run towards white, like a neon tube, instead of clipping.
   vec3 colour=vec3(.0157,.0157,.0196)+1.-exp(-light);
   vec4 line=texture(lines,uv);
@@ -140,7 +138,6 @@ export class Renderer {
   private targets: Target[] = [];
   private width = 1;
   private height = 1;
-  private density = 1;
 
   constructor(private canvas: HTMLCanvasElement) {
     const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
@@ -182,7 +179,6 @@ export class Renderer {
     const { gl } = this;
     this.canvas.width = this.width = Math.max(1, Math.round(width * density));
     this.canvas.height = this.height = Math.max(1, Math.round(height * density));
-    this.density = density;
     for (const { texture, buffer } of this.targets) {
       gl.deleteTexture(texture);
       gl.deleteFramebuffer(buffer);
@@ -224,9 +220,9 @@ export class Renderer {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  /** `deck` is the player's centre and half size in CSS pixels; `halo` is the light behind it. */
-  flush(deck: readonly [number, number, number, number], halo: Rgb, near: number, far: number) {
-    const { gl, density } = this;
+  /** `near` and `far` are how strong the tight and the wide glow are. */
+  flush(near: number, far: number) {
+    const { gl } = this;
     const [a, b, c, d, sharp] = this.targets as [Target, Target, Target, Target, Target];
     this.strip(this.glow, a, true);
     this.strip(this.lines, sharp, false);
@@ -247,10 +243,6 @@ export class Renderer {
       gl.bindTexture(gl.TEXTURE_2D, target.texture);
       gl.uniform1i(this.final.at(name), unit);
     });
-    const w = this.width / density;
-    const h = this.height / density;
-    gl.uniform4f(this.final.at("deck"), deck[0] / w, 1 - deck[1] / h, deck[2] / w, deck[3] / h);
-    gl.uniform3f(this.final.at("halo"), ...(halo as [number, number, number]));
     gl.uniform2f(this.final.at("strength"), near, far);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // A texture can't stay bound here while the next frame draws into it.

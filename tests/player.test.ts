@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY, FULL, ReelMotion, fitText, reelAngles, tapeRadii } from "../src/cassette/reels";
 import { Clock } from "../src/player/clock";
-import { advance, afterFailure, goBack, makeQueue } from "../src/player/queue";
+import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf } from "../src/player/queue";
 
 describe("queue", () => {
   it("plays every song once per round and never repeats across rounds", () => {
@@ -34,6 +34,27 @@ describe("queue", () => {
     expect(afterFailure(true, true, 1)).toBe("skip");
     expect(afterFailure(false, false, 4)).toBe("skip");
     expect(afterFailure(false, false, 5)).toBe("stop");
+  });
+});
+
+describe("a side of the tape", () => {
+  const seconds = [600, 500, 400, 700, 300, 900];
+  const order = [2, 0, 5, 1, 4, 3];
+  it("holds songs until the half hour is passed", () => {
+    expect(sideOf({ order, at: 0 }, seconds, 0, 1800)).toEqual([2, 0, 5]);
+    expect(sideOf({ order, at: 3 }, seconds, 0, 1800)).toEqual([1, 4, 3]);
+  });
+  it("stays the same while it plays, whatever was skipped", () => {
+    expect(sideOf({ order, at: 1 }, seconds, 400, 1800)).toEqual([2, 0, 5]);
+    expect(sideOf({ order, at: 2 }, seconds, 1000, 1800)).toEqual([2, 0, 5]);
+  });
+  it("still shows the current song when the side is all but used up, or the tape is empty", () => {
+    expect(sideOf({ order, at: 0 }, seconds, 1799, 1800)).toContain(2);
+    expect(sideOf({ order: [], at: 0 }, [], 0, 1800)).toEqual([]);
+  });
+  it("restores a saved order only if it fits", () => {
+    expect(restoreQueue({ order: [1, 2, 0], at: 1 }, 3, 2)).toEqual({ order: [1, 2, 0], at: 1 });
+    for (const bad of [undefined, null, { order: [1, 2], at: 1 }, { order: [1, 2, 2], at: 1 }, { order: [1, 2, 7], at: 1 }, { order: [2, 1, 0], at: 1 }]) expect(restoreQueue(bad, 3, 2)).toBeUndefined();
   });
 });
 

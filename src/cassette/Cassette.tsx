@@ -1,6 +1,7 @@
 // A compact cassette at its real proportions: 100.4 x 63.8 mm, drawn in tenths of a millimetre.
 // Hubs, screws and holes were measured from a photo of a TDK D46.
-import { useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
+// The hubs are open: what turns them belongs to the player (see Spindles).
+import { useLayoutEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { Tape } from "../data/tapes";
 import { ReelMotion, fitText, tapeRadii } from "./reels";
 
@@ -41,13 +42,9 @@ function Pack({ x, radius }: { x: number; radius: number }) {
 function Hub({ x, tape, ref }: { x: number; tape: Tape; ref: Ref<SVGGElement> }) {
   return (
     <g>
-      {/* The player's drive spindle, seen through the hub. It turns with the reel. */}
-      <circle cx={x} cy={HUB_Y} r="56" fill="#060607" />
+      {/* The hub throws the hole into shade, so what is under it looks deeper. */}
+      <circle cx={x} cy={HUB_Y} r="54" fill="url(#shade)" />
       <g ref={ref}>
-        <circle cx={x} cy={HUB_Y} r="22" fill="#26272a" stroke="#4a4b50" strokeWidth="2" />
-        {[0, 120, 240].map((angle) => (
-          <rect key={angle} x={x - 5} y={HUB_Y - 34} width="10" height="18" rx="3" fill="#3a3b40" transform={`rotate(${angle + 30} ${x} ${HUB_Y})`} />
-        ))}
         <path
           fill={tape.shell.hub}
           fillRule="evenodd"
@@ -78,53 +75,61 @@ function Screw({ x, y, turn }: { x: number; y: number; turn: number }) {
   );
 }
 
+export type Turned = [left: number, right: number];
+
 type Props = {
   tape: Tape;
   side: "A" | "B";
-  title: string;
-  artist: string;
   /** Length of this side of the tape, in seconds. */
   duration: number;
   moving: boolean;
   /** How far along the side the tape is, in seconds, read on every frame. */
   position: () => number;
+  /** The angles its hubs start at. */
+  from?: Turned;
+  /** Told on every frame how far round its hubs are, in degrees. */
+  onTurn?: (now: Turned) => void;
 };
 
-export function Cassette({ tape, side, title, artist, duration, moving, position }: Props) {
+export function Cassette({ tape, side, duration, moving, position, from, onTurn }: Props) {
   const leftHub = useRef<SVGGElement>(null);
   const rightHub = useRef<SVGGElement>(null);
   const reels = useRef<ReelMotion>(undefined);
-  const now = useRef({ duration, moving });
-  now.current = { duration, moving };
+  const now = useRef({ duration, moving, onTurn });
+  now.current = { duration, moving, onTurn };
   const [progress, setProgress] = useState(() => (duration ? position() / duration : 0));
 
-  useEffect(() => {
+  // Before the first paint, so the hubs never show at another angle first.
+  useLayoutEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let last = performance.now();
+    // Every tape goes in with its hubs lined up to the spindles.
+    let [left, right] = from ?? [0, 0];
     const step = (time: number) => {
       const { duration, moving } = now.current;
       const target = position();
       if (!reels.current || still.matches) reels.current = new ReelMotion(target, duration);
       const motion = reels.current;
+      const [before, after] = [motion.left, motion.right];
       motion.step(target, duration, moving, (time - last) / 1000);
       last = time;
       if (!still.matches) {
-        leftHub.current?.setAttribute("transform", `rotate(${motion.left % 360} ${LEFT} ${HUB_Y})`);
-        rightHub.current?.setAttribute("transform", `rotate(${motion.right % 360} ${RIGHT} ${HUB_Y})`);
+        leftHub.current?.setAttribute("transform", `rotate(${(left += motion.left - before) % 360} ${LEFT} ${HUB_Y})`);
+        rightHub.current?.setAttribute("transform", `rotate(${(right += motion.right - after) % 360} ${RIGHT} ${HUB_Y})`);
+        now.current.onTurn?.([left, right]);
       }
       // The tape packs change slowly, so they are redrawn only when the difference shows.
       setProgress((before) => (Math.abs(before - motion.progress) > 0.002 ? motion.progress : before));
       frame = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(step);
+    step(last);
     return () => cancelAnimationFrame(frame);
   }, [position]);
 
   const { plastic, print, stripe } = tape.shell;
   const { left, right } = tapeRadii(progress);
-  const heading = fitText(title || "No songs yet", 690, 62, 36, 0.42);
-  const performer = fitText(artist, 690, 38, 28, 0.42);
+  const heading = fitText(tape.name, 690, 62, 36, 0.42);
   const packs = (
     <>
       <Pack x={LEFT} radius={left} />
@@ -146,6 +151,10 @@ export function Cassette({ tape, side, title, artist, duration, moving, position
           <stop offset="0.93" stopColor="#38251b" />
           <stop offset="1" stopColor="#1d120d" />
         </radialGradient>
+        <radialGradient id="shade" cx="0.56" cy="0.58">
+          <stop offset="0.25" stopOpacity="0.12" />
+          <stop offset="1" stopOpacity="0.85" />
+        </radialGradient>
         <linearGradient id="screw" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#c9cace" />
           <stop offset="1" stopColor="#55565b" />
@@ -156,22 +165,26 @@ export function Cassette({ tape, side, title, artist, duration, moving, position
           <stop offset="0.75" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity="0.28" />
         </linearGradient>
-        <pattern id="grip" width="8" height="8" patternUnits="userSpaceOnUse">
-          <path d="M 0 0 H 8" stroke="#000" strokeOpacity="0.3" strokeWidth="2.6" />
-        </pattern>
         <clipPath id="window">
           <rect x="112" y="196" width="780" height="188" rx="10" />
         </clipPath>
+        <mask id="hollow" maskUnits="userSpaceOnUse" x="0" y="0" width="1004" height="638">
+          <rect width="1004" height="638" fill="#fff" />
+          <circle cx={LEFT} cy={HUB_Y} r="60" />
+          <circle cx={RIGHT} cy={HUB_Y} r="60" />
+        </mask>
       </defs>
 
-      <path d={BODY} fill={plastic} />
-      <rect x="106" y="190" width="792" height="200" rx="14" fill="#000" fillOpacity="0.45" />
-      <rect x="112" y="196" width="780" height="188" rx="10" fill="#131316" />
-      <g clipPath="url(#window)">
-        {packs}
-        {hubs}
-        <path d="M 112 196 H 470 L 402 384 H 112 Z" fill="#fff" fillOpacity="0.05" />
+      <g mask="url(#hollow)">
+        <path d={BODY} fill={plastic} />
+        <rect x="106" y="190" width="792" height="200" rx="14" fill="#000" fillOpacity="0.45" />
+        <rect x="112" y="196" width="780" height="188" rx="10" fill="#131316" />
+        <g clipPath="url(#window)">
+          {packs}
+          <path d="M 112 196 H 470 L 402 384 H 112 Z" fill="#fff" fillOpacity="0.05" />
+        </g>
       </g>
+      <g clipPath="url(#window)">{hubs}</g>
 
       {/* The paper label, written on by hand. */}
       <g>
@@ -184,15 +197,15 @@ export function Cassette({ tape, side, title, artist, duration, moving, position
         <text x="186" y="109" fontFamily={HAND} fontSize={heading.size} fill="#1c2c66">
           {heading.shown}
         </text>
-        <text x="186" y="158" fontFamily={HAND} fontSize={performer.size} fill="#1c2c66">
-          {performer.shown}
+        <text x="186" y="158" fontFamily={HAND} fontSize="38" fill="#1c2c66">
+          Part {side}
         </text>
       </g>
 
-      {/* The maker's print: the same on every tape in the range. */}
+      {/* The maker's print: the same on every tape in the range. A C60 holds 30 minutes a side. */}
       <g className="print" fill={print}>
         <text x="82" y="441" fontSize="37" fontWeight="750">
-          {tape.name}
+          C60
         </text>
         <text x="922" y="427" fontSize="17" fontWeight="600" textAnchor="end">
           Normal bias 120 µs EQ
@@ -204,7 +217,6 @@ export function Cassette({ tape, side, title, artist, duration, moving, position
 
       {/* The thicker part where the player's head reaches in. */}
       <path d={HEAD} fill={plastic} />
-      <path d={HEAD} fill="url(#grip)" fillOpacity="0.7" />
       <path d={HEAD} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="3" />
       <path d="M 190 487 H 814" stroke="#fff" strokeOpacity="0.35" strokeWidth="2.5" />
       {[262, 742].map((x) => (
@@ -214,13 +226,33 @@ export function Cassette({ tape, side, title, artist, duration, moving, position
         <rect key={x} x={x} y="568" width="40" height="38" rx="9" fill="#050506" stroke="#fff" strokeOpacity="0.16" strokeWidth="2" />
       ))}
 
-      <path d={BODY} fill="url(#gloss)" />
+      <path d={BODY} fill="url(#gloss)" opacity="0.45" />
       <path d={BODY} fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="3" />
       <Screw x={31} y={27} turn={20} />
       <Screw x={973} y={27} turn={64} />
       <Screw x={33} y={610} turn={48} />
       <Screw x={971} y={610} turn={5} />
       <Screw x={502} y={533} turn={33} />
+    </svg>
+  );
+}
+
+/** The player's two drive spindles, standing in the well whether or not a tape is on them. */
+export function Spindles({ left, right }: { left: Ref<SVGGElement>; right: Ref<SVGGElement> }) {
+  return (
+    <svg className="spindles" viewBox="0 0 1004 638" aria-hidden="true">
+      {[LEFT, RIGHT].map((x, index) => (
+        <g key={x} transform={`translate(${x} ${HUB_Y})`}>
+          <circle r="50" fill="#0d0e10" stroke="#26272b" strokeWidth="2" />
+          <g ref={index ? right : left}>
+            {[30, 150, 270].map((angle) => (
+              <rect key={angle} x="-5.5" y="-45" width="11" height="30" rx="4" fill="#5b5d64" stroke="#17181a" strokeWidth="1.5" transform={`rotate(${angle})`} />
+            ))}
+            <circle r="23" fill="#45474d" stroke="#6d6f77" strokeWidth="2" />
+          </g>
+          <circle r="11" fill="#5f6169" />
+        </g>
+      ))}
     </svg>
   );
 }

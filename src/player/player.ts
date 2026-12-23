@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { TAPES, tapeById, type Song, type Tape, type TapeId } from "../data/tapes";
 import { Clock } from "./clock";
-import { advance, afterFailure, goBack, makeQueue, type Queue } from "./queue";
+import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
 import { playSound } from "./sounds";
 import { createYouTube, type YouTubePlayer } from "./youtube";
 
@@ -10,9 +10,11 @@ export type Side = "A" | "B";
 export type PlayerState = {
   tape: Tape;
   song: Song | undefined;
+  list: Song[]; // the songs on this side, in the order they play
   playing: boolean; // what the listener asked for
   loading: boolean; // asked for, but no sound yet
   changing: boolean; // the tape is out of the deck, or being turned over
+  arriving: Tape | null; // the tape on its way in, while tapes change
   coming: { side: Side; song: Song | undefined } | null; // what is on the other side, while it turns
   side: Side;
   used: number; // seconds of songs that have gone by on this side, played or skipped
@@ -29,10 +31,18 @@ type Saved = Partial<{
   volume: number;
   side: Side;
   used: number;
+  queue: Queue;
 }>;
 
 const KEY = "sidetape";
-export const EJECT_MS = 520;
+/** Changing tapes, in milliseconds. The page moves the cassettes to these times. */
+export const SWAP = {
+  open: 320, // the door swings up first
+  home: 640, // the old tape goes back to its case
+  leave: 560, // when the new one starts out, counted from the open door
+  travel: 980,
+};
+export const SWAP_MS = SWAP.open + SWAP.leave + SWAP.travel;
 export const FLIP_MS = 1700;
 /** When the turned cassette lands, as a share of the turn. Matches the animation in styles.css. */
 const LANDING = 0.84;
@@ -60,27 +70,29 @@ class Player {
   private heard = false; // the current song has already played
   private waitingSince = 0;
   private reloaded = false;
-  private timer = 0;
   private started = false;
-  private pendingTape: Tape | undefined;
+  private wanted: TapeId | undefined; // chosen while the player was busy with a tape
   state: PlayerState;
 
   constructor() {
     const saved = readSaved();
     const tape = tapeById(saved.tape);
     const known = tape.songs.findIndex((song) => song.id === saved.song);
-    this.queue = makeQueue(tape.songs.length, known >= 0 ? known : undefined);
+    this.queue = restoreQueue(saved.queue, tape.songs.length, known) ?? makeQueue(tape.songs.length, known >= 0 ? known : undefined);
     const song = tape.songs[this.queue.order[this.queue.at]!];
     const volume = Number(saved.volume ?? 80);
+    const used = Math.max(0, Number(saved.used) || 0);
     this.state = {
       tape,
       song,
+      list: this.listFor(tape, this.queue, used),
       playing: false,
       loading: false,
       changing: false,
+      arriving: null,
       coming: null,
       side: saved.side === "B" ? "B" : "A",
-      used: Math.max(0, Number(saved.used) || 0),
+      used,
       seconds: known >= 0 ? Number(saved.seconds) || 0 : 0,
       duration: song?.seconds ?? 0,
       volume: Number.isFinite(volume) ? Math.min(100, Math.max(0, volume)) : 80,
@@ -103,7 +115,7 @@ class Player {
     const { tape, song, seconds, volume, side, used } = this.state;
     this.savedAt = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, volume, side, used }));
+      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, volume, side, used, queue: this.queue }));
     } catch {
       // Private windows can refuse storage. Playing still works.
     }
@@ -197,11 +209,16 @@ class Player {
     return this.state.tape.songs[queue.order[queue.at]!];
   }
 
+  private listFor(tape: Tape, queue: Queue, used: number) {
+    const seconds = tape.songs.map((song) => song.seconds);
+    return sideOf(queue, seconds, used, SIDE_SECONDS).map((index) => tape.songs[index]!);
+  }
+
   private show(queue: Queue) {
     this.queue = queue;
     this.onBackup = false;
     const song = this.songAt(queue);
-    this.set({ song, seconds: 0, duration: song?.seconds ?? 0, loading: this.state.playing });
+    this.set({ song, list: this.listFor(this.state.tape, queue, this.state.used), seconds: 0, duration: song?.seconds ?? 0, loading: this.state.playing });
     this.save();
     this.load();
   }
@@ -255,12 +272,12 @@ class Player {
     this.youtube?.pauseVideo();
     playSound("tape", this.state.volume);
     this.set({ changing: true, coming: { side, song: this.songAt(queue) }, notice: "" });
-    window.clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => {
+    window.setTimeout(() => {
       playSound("tape", this.state.volume);
-      this.timer = window.setTimeout(() => {
+      window.setTimeout(() => {
         this.set({ side, used: 0, changing: false, coming: null });
         this.show(queue);
+        this.changeToWanted();
       }, FLIP_MS * (1 - LANDING));
     }, FLIP_MS * LANDING);
   }
@@ -286,23 +303,35 @@ class Player {
     this.save();
   };
 
+  /** Changes tapes. One chosen while another is still moving goes in next. */
   insert = (id: TapeId) => {
+    const { changing, volume } = this.state;
+    if (changing) {
+      this.wanted = id;
+      return;
+    }
     const tape = tapeById(id);
-    if (tape.id === (this.pendingTape ?? this.state.tape).id) return;
-    this.pendingTape = tape;
+    if (tape.id === this.state.tape.id) return;
     this.youtube?.pauseVideo();
-    playSound("tape", this.state.volume);
-    this.set({ changing: true, coming: null, notice: "" });
-    window.clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => {
-      this.pendingTape = undefined;
-      this.failures = 0;
-      this.set({ tape, changing: false, side: "A", used: 0 });
-      this.show(makeQueue(tape.songs.length));
-    }, EJECT_MS);
+    playSound("tape", volume);
+    this.set({ seconds: this.position(), changing: true, arriving: tape, notice: "" });
+    const landing = SWAP_MS - SWAP.travel * 0.1;
+    window.setTimeout(() => {
+      playSound("tape", this.state.volume);
+      window.setTimeout(() => {
+        this.failures = 0;
+        this.set({ tape, changing: false, arriving: null, side: "A", used: 0 });
+        this.show(makeQueue(tape.songs.length));
+        this.changeToWanted();
+      }, SWAP_MS - landing);
+    }, landing);
   };
 
-  notify = (notice: string) => this.set({ notice });
+  private changeToWanted() {
+    const id = this.wanted;
+    this.wanted = undefined;
+    if (id) this.insert(id);
+  }
 
   setVolume = (volume: number) => {
     this.set({ volume });

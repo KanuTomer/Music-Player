@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TAPES } from "../src/data/tapes";
 import { BANDS, Reactive } from "../src/wave/envelope";
-import { Profile, bandLevels } from "../src/wave/live";
 import { LINES, edgeFade, lineAt, taper, type Deck } from "../src/wave/shape";
 import { tempoLevels } from "../src/wave/tempo";
 
@@ -31,27 +30,6 @@ describe("wave", () => {
     expect(taper(0)).toBeCloseTo(0);
     expect([edgeFade(0, 900), edgeFade(900, 900), edgeFade(-20, 900)]).toEqual([0, 0, 0]);
     for (let line = 1; line < LINES; line += 1) expect(Math.abs(taper(line) - taper(line - 1))).toBeLessThan(0.1);
-  });
-  it("hears bass as bass, ignores the volume slider and stays still in silence", () => {
-    const width = 48000 / 2048;
-    const tone = (hertz: number, db: number) => Array.from({ length: 1024 }, (_, i) => (i === Math.round(hertz / width) ? db : -140));
-    const read = (bins: number[], volume = 1) => [...bandLevels(new Float32Array(BANDS), bins, width, volume)];
-    const loudest = (levels: number[]) => levels.indexOf(Math.max(...levels));
-    expect([60, 150, 350, 800, 1800, 4000, 10000].map((hertz) => loudest(read(tone(hertz, -20))))).toEqual([0, 1, 2, 3, 4, 5, 6]);
-    expect(read(tone(60, -34), 0.2)[0]).toBeCloseTo(read(tone(60, -20))[0]!, 1);
-    expect(read(tone(60, -120), 0.01)).toEqual(new Array(BANDS).fill(0));
-    expect([...new Profile().relative(new Float32Array(BANDS), 0.016)]).toEqual(new Array(BANDS).fill(0));
-  });
-  it("makes beats stand out in both quiet and loud music", () => {
-    for (const base of [0.15, 0.7]) {
-      const profile = new Profile();
-      const at = (level: number) => profile.relative(new Float32Array(BANDS).fill(level), 1 / 60)[0]!;
-      let on = 0;
-      let off = 0;
-      for (let i = 0; i < 600; i += 1) if (i % 30 < 5) on = at(base + 0.2);
-        else off = at(base);
-      expect(on).toBeGreaterThan(off + 0.3);
-    }
   });
   it("moves both sides of the screen with the bass", () => {
     const { wave } = TAPES.find((tape) => tape.id === "rock")!;

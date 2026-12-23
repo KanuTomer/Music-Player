@@ -32,10 +32,10 @@ const youtube = (state: number) => {
 async function open() {
   vi.resetModules();
   calls.length = 0;
-  const { player, EJECT_MS } = await import("../src/player/player");
+  const { player, SWAP_MS } = await import("../src/player/player");
   player.start({ replaceChildren: () => undefined } as unknown as HTMLElement);
   await vi.advanceTimersByTimeAsync(0);
-  return { player, EJECT_MS };
+  return { player, SWAP_MS };
 }
 
 beforeEach(() => {
@@ -80,16 +80,20 @@ it("tries the backup, skips what won't play, and stops after five in a row", asy
 });
 
 it("changes tape and keeps playing, and the last tape chosen wins", async () => {
-  const { player, EJECT_MS } = await open();
+  const { player, SWAP_MS } = await open();
   player.toggle();
   youtube(1);
   player.insert("rock");
-  await vi.advanceTimersByTimeAsync(EJECT_MS / 2);
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  player.insert("punk");
   player.insert("study");
-  await vi.advanceTimersByTimeAsync(EJECT_MS);
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  expect(player.state).toMatchObject({ tape: { id: "rock" }, arriving: { id: "study" }, changing: true });
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
   expect(player.state).toMatchObject({ changing: false, playing: true });
   expect(player.state.tape.id).toBe("study");
   expect(player.state.tape.songs).toContain(player.state.song);
+  expect(player.state.list).toContain(player.state.song);
 });
 
 it("doesn't start the music when seeking while paused", async () => {
@@ -111,9 +115,9 @@ it("follows a media key that pauses and resumes YouTube", async () => {
 });
 
 it("remembers the tape, song, place and volume", async () => {
-  const { player, EJECT_MS } = await open();
+  const { player, SWAP_MS } = await open();
   player.insert("roadtrip");
-  await vi.advanceTimersByTimeAsync(EJECT_MS);
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
   player.seek(61);
   player.setVolume(35);
   const { song } = player.state;
@@ -158,11 +162,13 @@ it("turns the tape over at the first song change after 30 minutes, counting skip
   youtube(5);
   player.toggle();
   youtube(1);
+  const { list } = player.state;
   let gone = 0;
   while (gone + player.state.song!.seconds < SIDE_SECONDS) {
     gone += player.state.song!.seconds;
     player.next();
     expect(player.state).toMatchObject({ side: "A", used: gone, coming: null });
+    expect(player.state.list).toEqual(list);
   }
   // This song crosses the half hour. It plays to its end first.
   youtube(1);
@@ -170,6 +176,7 @@ it("turns the tape over at the first song change after 30 minutes, counting skip
   await vi.advanceTimersByTimeAsync(3000);
   expect(player.state).toMatchObject({ side: "A", coming: null, playing: true });
   const last = player.state.song;
+  expect(last).toBe(list.at(-1)); // the card and the turn agree
   const loads = calls.length;
   youtube(0);
   expect(player.state).toMatchObject({ side: "A", changing: true, song: last, coming: { side: "B" } });
@@ -198,17 +205,18 @@ it("turns back to side A, winds back on Previous, and remembers the side", async
   player.next();
   player.previous();
   expect(player.state.used).toBe(used);
-  expect((await open()).player.state).toMatchObject({ side: "A", used });
+  const { list } = player.state;
+  expect((await open()).player.state).toMatchObject({ side: "A", used, list });
 });
 
 it("starts a newly inserted tape on side A, even in the middle of a turn", async () => {
   store.set("sidetape", JSON.stringify({ tape: "punk", side: "A", used: 1799 }));
-  const { player, EJECT_MS } = await open();
+  const { player, SWAP_MS } = await open();
   player.next();
   await vi.advanceTimersByTimeAsync(100);
   player.insert("rock");
   await vi.advanceTimersByTimeAsync(5000);
   expect(player.state).toMatchObject({ side: "A", used: 0, coming: null, changing: false });
   expect(player.state.tape.id).toBe("rock");
-  expect(EJECT_MS).toBeLessThan(5000);
+  expect(SWAP_MS).toBeLessThan(5000);
 });

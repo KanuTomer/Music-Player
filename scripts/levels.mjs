@@ -1,5 +1,5 @@
 // Turns the sound of a song into how its seven bands move, 30 times a second.
-// The bands are the ones src/wave/live.ts listens to.
+// Seven bands, from bass to treble.
 
 export const RATE = 30;
 export const EDGES = [30, 90, 220, 500, 1100, 2500, 6000, 16000];
