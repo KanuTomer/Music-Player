@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { TAPES } from "../src/data/tapes";
+import { BANDS, Reactive } from "../src/wave/envelope";
+import { LINES, lineAt, type Deck } from "../src/wave/shape";
+import { tempoLevels } from "../src/wave/tempo";
+
+const deck: Deck = { from: 700, to: 1200, mouth: 500, centre: 400, reach: 500, length: 1920, scale: 1 };
+
+describe("wave", () => {
+  it("keeps tempo levels in range and louder on the beat for punchy tapes", () => {
+    const out = new Float32Array(BANDS);
+    for (let t = 0; t < 60; t += 0.013) for (const level of tempoLevels(out, t, 120, 0.4, 0.9)) expect(level >= 0 && level <= 1).toBe(true);
+    const onBeat = tempoLevels(out, 8, 120, 0.4, 1)[0]!;
+    const offBeat = tempoLevels(out, 8.45, 120, 0.4, 1)[0]!;
+    expect(onBeat).toBeGreaterThan(offBeat * 2);
+  });
+  it("moves the same at any frame rate and settles in silence", () => {
+    const run = (fps: number) => {
+      const reactive = new Reactive();
+      for (let i = 0; i < fps; i += 1) reactive.step(new Array(BANDS).fill(0.7), 1 / fps, 0.3);
+      return reactive;
+    };
+    expect(run(30).energy).toBeCloseTo(run(144).energy, 1);
+    const reactive = run(60);
+    for (let i = 0; i < 600; i += 1) reactive.step(new Array(BANDS).fill(0), 1 / 60, 0.3);
+    expect(reactive.energy).toBeLessThan(0.01);
+  });
+  it.each(TAPES.map((tape) => [tape.name, tape] as const))("%s: gathers in the cassette and fans out beyond it", (_, { wave }) => {
+    const motion = { drift: 3, travel: 5, fan: 1, stir: 1, pulse: new Float32Array(BANDS).fill(0.4) };
+    const at = (along: number) => Array.from({ length: LINES }, (_, line) => lineAt(line, along, deck, wave, motion));
+    const spread = (ys: number[]) => Math.max(...ys) - Math.min(...ys);
+    expect(spread(at(950))).toBeLessThan(8);
+    expect(spread(at(100))).toBeGreaterThan(400);
+    // No jumps along a line.
+    for (let line = 0; line < LINES; line += 1)
+      for (let x = 0; x < 1920; x += 10)
+        expect(Math.abs(lineAt(line, x + 10, deck, wave, motion) - lineAt(line, x, deck, wave, motion))).toBeLessThan(32);
+  });
+});

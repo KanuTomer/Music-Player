@@ -1,0 +1,422 @@
+{
+ "shoegaze": [
+  {
+   "id": "7mneRO01pJtLWlIiSptL9d",
+   "title": "Scenic",
+   "artist": "Ozean",
+   "seconds": 288,
+   "bpm": 90.5,
+   "video": "aG7RAc4IVJk"
+  },
+  {
+   "id": "58AWfmYbSeMywgJtXkey7Q",
+   "title": "Vapour Trail",
+   "artist": "Ride",
+   "seconds": 258,
+   "bpm": 107.4,
+   "video": "H_ych_InyAI",
+   "backup": "TukykwouUW0"
+  },
+  {
+   "id": "1Pr2b8WV0rFkSAjrnzUeDc",
+   "title": "Sweetness and Light",
+   "artist": "Lush",
+   "seconds": 317,
+   "bpm": 109.9,
+   "video": "qghw6Z3aXZE"
+  },
+  {
+   "id": "0kCzcpTLcdi6ClEI2x28hb",
+   "title": "Pearl - Edit",
+   "artist": "Chapterhouse",
+   "seconds": 291,
+   "bpm": 100,
+   "video": "wlqKSAJZsZs"
+  },
+  {
+   "id": "17djDdG4A6RaonAObaffsH",
+   "title": "Kaleidoscope",
+   "artist": "Ringo Deathstarr",
+   "seconds": 125,
+   "bpm": 136,
+   "video": "ZadttCQennw",
+   "backup": "LxyYPlv4RVs"
+  },
+  {
+   "id": "4TJVYq699BO7PagAjXxYhJ",
+   "title": "soon",
+   "artist": "my bloody valentine",
+   "seconds": 418,
+   "bpm": 109.5,
+   "video": "gmFMnYM_D4w"
+  },
+  {
+   "id": "2KylN9C0wNbzLgZNTG9oiU",
+   "title": "when you sleep",
+   "artist": "my bloody valentine",
+   "seconds": 252,
+   "bpm": 128.9,
+   "video": "hcOhXThqh_0"
+  },
+  {
+   "id": "7nq6qpHhCJ3pNOa3KHi8fe",
+   "title": "Star Roving",
+   "artist": "Slowdive",
+   "seconds": 339,
+   "bpm": 72,
+   "video": "Vnq_dan219c",
+   "backup": "sLzuiGElcaA"
+  }
+ ],
+ "punk": [
+  {
+   "id": "5dAxeuDkIkpa6wZpMOuG9i",
+   "title": "I Fought the Law",
+   "artist": "The Clash",
+   "seconds": 163,
+   "bpm": 75.9,
+   "video": "yg2YLYtQSXU",
+   "backup": "HamwWdFI8Rg"
+  },
+  {
+   "id": "4KcH1ZRV2W1q7Flq0QqC76",
+   "title": "Blitzkrieg Bop",
+   "artist": "Ramones",
+   "seconds": 134,
+   "bpm": 88.3,
+   "video": "skdE0KAFCEA",
+   "backup": "8nYXTsbwsxA"
+  },
+  {
+   "id": "6L89mwZXSOwYl76YXfX13s",
+   "title": "Basket Case",
+   "artist": "Green Day",
+   "seconds": 182,
+   "bpm": 87,
+   "video": "gS86jipcKzw"
+  },
+  {
+   "id": "59WN2psjkt1tyaxjspN8fp",
+   "title": "Killing In The Name",
+   "artist": "Rage Against The Machine",
+   "seconds": 314,
+   "bpm": 128.8,
+   "video": "2o9aoL0NWpw",
+   "backup": "bWXazVhlyxQ"
+  },
+  {
+   "id": "3z5ggGtcs4t8pizW521gW9",
+   "title": "Pretend We're Dead",
+   "artist": "L7",
+   "seconds": 235,
+   "bpm": 116,
+   "video": "g-UOTOqtU0M"
+  },
+  {
+   "id": "0Tw60ETiprzweU3AYHuTdq",
+   "title": "Lowlife",
+   "artist": "Neck Deep",
+   "seconds": 190,
+   "bpm": 128,
+   "video": "S3li9I2J2AU",
+   "backup": "DQz3So_p62Y"
+  },
+  {
+   "id": "7wCmS9TTVUcIhRalDYFgPy",
+   "title": "Where Is My Mind?",
+   "artist": "Pixies",
+   "seconds": 235,
+   "bpm": 81.2,
+   "video": "49FB9hhoO6c"
+  },
+  {
+   "id": "1FTSo4v6BOZH9QxKc3MbVM",
+   "title": "Song 2",
+   "artist": "Blur",
+   "seconds": 121,
+   "bpm": 129.9,
+   "video": "SQrKCytWbj8",
+   "backup": "Bz4l9_bzfZM"
+  }
+ ],
+ "alt": [
+  {
+   "id": "7kzKAuUzOITUauHAhoMoxA",
+   "title": "Last Nite",
+   "artist": "The Strokes",
+   "seconds": 194,
+   "bpm": 104,
+   "video": "phDGgIvwAmw"
+  },
+  {
+   "id": "6lQE6LF3MU63Z6VyhPxaV3",
+   "title": "Stars",
+   "artist": "Hum",
+   "seconds": 309,
+   "bpm": 88.9,
+   "video": "45nBD1sk7Ro",
+   "backup": "gMEB4HNNZ2I"
+  },
+  {
+   "id": "5eSllZgRWCIJsDTAqFRwQw",
+   "title": "Coffee & TV",
+   "artist": "Blur",
+   "seconds": 359,
+   "bpm": 121.6,
+   "video": "CgLDTlzeVNQ"
+  },
+  {
+   "id": "0q6LuUqGLUiCPP1cbdwFs3",
+   "title": "On Melancholy Hill",
+   "artist": "Gorillaz",
+   "seconds": 234,
+   "bpm": 120.4,
+   "video": "p00v9ZFhWJM"
+  },
+  {
+   "id": "5rTIpPWeO0IL4HWlGWrz5G",
+   "title": "Brianstorm",
+   "artist": "Arctic Monkeys",
+   "seconds": 170,
+   "bpm": 82.6,
+   "video": "khyduwR1Uyw",
+   "backup": "30w8DyEJ__0"
+  },
+  {
+   "id": "63OQupATfueTdZMWTxW03A",
+   "title": "Karma Police",
+   "artist": "Radiohead",
+   "seconds": 264,
+   "bpm": 75.3,
+   "video": "4IJI6soiQhI",
+   "backup": "nbCOAPR33ME"
+  },
+  {
+   "id": "04uR2cdkgiaLIzebPcs25m",
+   "title": "Two Weeks",
+   "artist": "Grizzly Bear",
+   "seconds": 246,
+   "bpm": 79.9,
+   "video": "QSNVMVNKS7k"
+  },
+  {
+   "id": "4wajJ1o7jWIg62YqpkHC7S",
+   "title": "Weird Fishes / Arpeggi",
+   "artist": "Radiohead",
+   "seconds": 318,
+   "bpm": 76.6,
+   "video": "LUjGtyYEi90"
+  },
+  {
+   "id": "7mneRO01pJtLWlIiSptL9d",
+   "title": "Scenic",
+   "artist": "Ozean",
+   "seconds": 288,
+   "bpm": 90.5,
+   "video": "aG7RAc4IVJk"
+  }
+ ],
+ "rock": [
+  {
+   "id": "7N3PAbqfTjSEU1edb2tY8j",
+   "title": "Jump",
+   "artist": "Van Halen",
+   "seconds": 242,
+   "bpm": 129.9,
+   "video": "bX9RMdcFQAw",
+   "backup": "ggJI9dKBk48"
+  },
+  {
+   "id": "40riOy7x9W7GXjyGp4pjAv",
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "seconds": 391,
+   "bpm": 73.6,
+   "video": "BciS5krYL80"
+  },
+  {
+   "id": "1QEEqeFIZktqIpPI4jSVSF",
+   "title": "More Than a Feeling",
+   "artist": "Boston",
+   "seconds": 285,
+   "bpm": 108.7,
+   "video": "ufQUxoidxkM"
+  },
+  {
+   "id": "6ToM0uwxtPKo9CMpbPGYvM",
+   "title": "Break on Through (To the Other Side)",
+   "artist": "The Doors",
+   "seconds": 146,
+   "bpm": 90.7,
+   "video": "NFeUko-lQHg"
+  },
+  {
+   "id": "24NwBd5vZ2CK8VOQVnqdxr",
+   "title": "Sweet Emotion",
+   "artist": "Aerosmith",
+   "seconds": 274,
+   "bpm": 99.3,
+   "video": "15aa3WIHk5M",
+   "backup": "82cJgPXU-ik"
+  },
+  {
+   "id": "6Vjk8MNXpQpi0F4BefdTyq",
+   "title": "Kashmir",
+   "artist": "Led Zeppelin",
+   "seconds": 517,
+   "bpm": 81.4,
+   "video": "tzVJPgCn-Z8",
+   "backup": "SsaFBNvhceA"
+  },
+  {
+   "id": "2z71jdeVcC782NgsYZ6N8q",
+   "title": "Paranoid",
+   "artist": "Black Sabbath",
+   "seconds": 167,
+   "bpm": 81.6,
+   "video": "m7nwbJLO9qo",
+   "backup": "WfmXJuurKH8"
+  },
+  {
+   "id": "1gnP3cx9uzFAVll8OfBcqz",
+   "title": "This Time Tomorrow",
+   "artist": "The Kinks",
+   "seconds": 204,
+   "bpm": 126.7,
+   "video": "jW1FYmr92h8",
+   "backup": "zN--PCFmenA"
+  }
+ ],
+ "study": [
+  {
+   "id": "0YBS6C6lgMzcQKB8IT3WXB",
+   "title": "Tick Of The Clock",
+   "artist": "Chromatics",
+   "seconds": 288,
+   "bpm": 100.8,
+   "video": "WTWMyhRzPpA",
+   "backup": "K5jqz2X56A0"
+  },
+  {
+   "id": "5hSEdbmADd7DvnLvxyFbVk",
+   "title": "Decay",
+   "artist": "Home",
+   "seconds": 251,
+   "bpm": 70.7,
+   "video": "ld8dTz7u5QQ",
+   "backup": "Ko2IEpr0AXI"
+  },
+  {
+   "id": "65r94rVdiMwqXyQFEr3tqT",
+   "title": "Resonance",
+   "artist": "Home",
+   "seconds": 213,
+   "bpm": 85,
+   "video": "_8Gyye3NQRs"
+  },
+  {
+   "id": "6XeZna9NRNjUZDVHg3zB7v",
+   "title": "Sun",
+   "artist": "憂鬱",
+   "seconds": 323,
+   "bpm": 95,
+   "video": "RakcYpzOI8A",
+   "backup": "oxoqm05c7yA"
+  },
+  {
+   "id": "2XV5CUyw7gPVi18d718D4f",
+   "title": "Plantasia",
+   "artist": "Mort Garson",
+   "seconds": 201,
+   "bpm": 88.5,
+   "video": "LkesIsPGlSU"
+  },
+  {
+   "id": "68gzf3AleOyt4NlKwpV0MY",
+   "title": "Kids",
+   "artist": "Kyle Dixon & Michael Stein",
+   "seconds": 158,
+   "bpm": 120.4,
+   "video": "Ha2OcL_0gtM"
+  },
+  {
+   "id": "5Hf2h59YLInKlic7ooWZVd",
+   "title": "Roygbiv",
+   "artist": "Boards of Canada",
+   "seconds": 149,
+   "bpm": 84,
+   "video": "SM4tQcUt_mQ"
+  },
+  {
+   "id": "3eQijz4pPT7rb020LqdhdX",
+   "title": "Another Medium",
+   "artist": "Toby Fox",
+   "seconds": 142,
+   "bpm": 130,
+   "video": "fduyBqxhXKs"
+  }
+ ],
+ "roadtrip": [
+  {
+   "id": "0RFgvrhkf9FiDRLA0BhzpZ",
+   "title": "Drift Away",
+   "artist": "Uncle Kracker",
+   "seconds": 256,
+   "bpm": 76,
+   "video": "A69BertdSt4"
+  },
+  {
+   "id": "1gnP3cx9uzFAVll8OfBcqz",
+   "title": "This Time Tomorrow",
+   "artist": "The Kinks",
+   "seconds": 204,
+   "bpm": 126.7,
+   "video": "jW1FYmr92h8",
+   "backup": "zN--PCFmenA"
+  },
+  {
+   "id": "7HX9f8AMBl0vQxAoAzLqhS",
+   "title": "You Make My Dreams (Come True)",
+   "artist": "Daryl Hall & John Oates",
+   "seconds": 188,
+   "bpm": 83.4,
+   "video": "E4CZuj7solw",
+   "backup": "kY27wmTZwyg"
+  },
+  {
+   "id": "18AXbzPzBS8Y3AkgSxzJPb",
+   "title": "In the Air Tonight",
+   "artist": "Phil Collins",
+   "seconds": 336,
+   "bpm": 94.9,
+   "video": "NX39p_UMJ_0"
+  },
+  {
+   "id": "2374M0fQpWi3dLnB54qaLX",
+   "title": "Africa",
+   "artist": "TOTO",
+   "seconds": 295,
+   "bpm": 92.8,
+   "video": "QAo_Ycocl1E",
+   "backup": "1yLNtddTIN8"
+  },
+  {
+   "id": "4S1VYqwfkLit9mKVY3MXoo",
+   "title": "Forever Young",
+   "artist": "Alphaville",
+   "seconds": 227,
+   "bpm": 136.9,
+   "video": "9OUurVdRGsc",
+   "backup": "oNjQXmoxiQ8"
+  },
+  {
+   "id": "72ahyckBJfTigJCFCviVN7",
+   "title": "Don't Bring Me Down",
+   "artist": "Electric Light Orchestra",
+   "seconds": 243,
+   "bpm": 115.7,
+   "video": "kW0HZy8J0v0",
+   "backup": "XIg8VQVvjtw"
+  }
+ ]
+}
