@@ -53,7 +53,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: color-mix(in oklab, var(--light) 5%, #060608);
+  background: color-mix(in srgb, var(--light) 5%, #060608);
 }
 
 /* Sound only. Removing it from the page would stop the music. */
@@ -66,13 +66,17 @@ button {
   pointer-events: none;
 }
 
+.youtube iframe {
+  position: absolute;
+  inset: 0;
+}
+
 .wave {
   position: absolute;
   inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
-  mix-blend-mode: screen;
   pointer-events: none;
 }
 
@@ -102,29 +106,58 @@ button {
   z-index: 2;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.6));
+  pointer-events: none;
 }
 
-.line path[pathLength],
-.shine {
-  fill: none;
+.way {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .ribbon {
+  fill: none;
   stroke: #30231d;
   stroke-width: var(--ribbon, 15px);
   stroke-dasharray: 1 1;
   transition: stroke-dashoffset 0.75s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.ribbon-lit,
-.shine {
+.ribbon-lit {
   stroke-width: calc(var(--ribbon, 15px) * 0.73);
 }
 
-.shine {
-  stroke: rgb(255 226 200 / 0.045);
+/* A shadow made of two strokes. A blurred one costs more to draw than everything else. */
+.ribbon-shade,
+.ribbon-shade-wide {
+  stroke: rgb(0 0 0 / 0.28);
+  stroke-width: calc(var(--ribbon, 15px) + 1px);
+  translate: 0 5px;
+}
+
+.ribbon-shade-wide {
+  stroke: rgb(0 0 0 / 0.16);
+  stroke-width: calc(var(--ribbon, 15px) + 8px);
+}
+
+.marks {
   transition: opacity 0.2s 0.5s;
+}
+
+.marks i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: calc(var(--ribbon, 15px) * 0.73);
+  background: rgb(255 226 200 / 0.045);
+  will-change: transform;
+}
+
+/* Short enough for the tighter bends. */
+.page:not([data-kind="wide"]) .marks i {
+  width: 9px;
 }
 
 .page:not([data-kind="wide"]) {
@@ -137,12 +170,15 @@ button {
   transition: stroke-dashoffset 0.45s 0.28s cubic-bezier(0.5, 0, 0.6, 1);
 }
 
-.line-in .shine {
+.line-in .marks {
   opacity: 0;
   transition: opacity 0.1s;
 }
 
 .roller {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 6px 9px rgb(0 0 0 / 0.55);
   animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 
@@ -150,6 +186,12 @@ button {
   from {
     transform: scale(0);
   }
+}
+
+.roller svg {
+  display: block;
+  overflow: visible;
+  will-change: transform;
 }
 
 .spool {
@@ -337,6 +379,10 @@ button {
 .spindles {
   position: absolute;
   inset: 0;
+}
+
+.spindles > svg:first-child {
+  display: block;
   width: 100%;
 }
 
@@ -366,9 +412,39 @@ button {
 }
 
 .cassette {
+  position: relative;
+}
+
+.cassette > svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* The hubs lie over the cassette on their own, so turning them doesn't redraw it. */
+.window {
+  position: absolute;
+  top: 30.721%;
+  left: 11.155%;
+  width: 77.689%;
+  height: 29.467%;
+  overflow: hidden;
+  border-radius: calc(0.42 * var(--em));
+}
+
+.hub {
+  position: absolute;
+  top: -6.383%;
+  width: 27.179%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.arms {
+  position: absolute;
+  width: 9.96%;
+  translate: -50% -50%;
+  will-change: transform;
 }
 
 .cassette .print {

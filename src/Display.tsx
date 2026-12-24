@@ -1,6 +1,7 @@
 // The player's display: a two-line fluorescent dot matrix with a spectrum meter, as on an old hi-fi.
 import { useEffect, useRef } from "react";
 import { player, usePlayer } from "./player/player";
+import { onFrame } from "./frames";
 import { loadTrack, type BeatTrack } from "./wave/beats";
 import { BANDS } from "./wave/envelope";
 import { LevelTrack } from "./wave/levels";
@@ -65,11 +66,11 @@ export function Display({ light }: { light: readonly [string, string] }) {
     let readFor = "";
     let waiting = 0; // seconds spent loading
     let glow = new Float32Array(); // of every dot in the two lines
-    let frame = 0;
     let last = performance.now();
+    let shown = ""; // what the last picture was made of
 
-    const step = (now: number) => {
-      frame = requestAnimationFrame(step);
+    return onFrame((now) => {
+      if (now - last < 30) return; // a display like this is never quicker
       const seconds = Math.min(0.1, (now - last) / 1000);
       last = now;
       const { song, tape, playing, loading, changing } = player.state;
@@ -102,6 +103,7 @@ export function Display({ light }: { light: readonly [string, string] }) {
       const meter = width - (bands * bar - 1) * pitch;
       const room = bands ? Math.floor((meter - pitch * 5) / pitch) : across;
 
+      let made = `${width} ${height} ${colours.current} `;
       const off = new Path2D();
       const upper = new Path2D();
       const lit = [0, 1].map(() => Array.from({ length: SHADES }, () => new Path2D()));
@@ -131,7 +133,8 @@ export function Display({ light }: { light: readonly [string, string] }) {
             // Dots light at once and take a moment to go out.
             const at = (line * 7 + row) * room + x;
             glow[at] = bits & (1 << row) ? 1 : still.matches ? 0 : glow[at]! * dim;
-            const shade = Math.ceil(glow[at]! * SHADES - 0.35);
+            const shade = Math.max(0, Math.ceil(glow[at]! * SHADES - 0.35));
+            made += shade;
             (shade > 0 ? lit[line]![shade - 1]! : off).rect(x * pitch, y + row * pitch, dot, dot);
           }
         }
@@ -145,6 +148,7 @@ export function Display({ light }: { light: readonly [string, string] }) {
         peaks[band] = Math.max(bars[band]!, peaks[band]! - seconds * 0.55);
         const high = chase === band ? 2 : Math.round(bars[band]! * STEPS);
         const peak = Math.round(peaks[band]! * STEPS);
+        made += ` ${high} ${peak}`;
         for (let at = 0; at < STEPS; at += 1) {
           const on = at < high || (at === peak - 1 && peak > 1);
           const warm = at >= STEPS - 2;
@@ -158,6 +162,8 @@ export function Display({ light }: { light: readonly [string, string] }) {
         context.shadowBlur = glow * pitch;
         context.fill(path);
       };
+      if (made === shown) return;
+      shown = made;
       const [hotter, usual] = colours.current;
       context.clearRect(0, 0, width, height);
       paint(off, usual, 0.055);
@@ -170,9 +176,7 @@ export function Display({ light }: { light: readonly [string, string] }) {
       );
       paint(upper, usual, 1, 2.2);
       paint(hot, hotter, 1, 2.2);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    });
   }, []);
 
   return (

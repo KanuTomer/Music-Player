@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { onFrame } from "../frames";
 import type { Tape } from "../data/tapes";
 import { TAPE_OUT_MS, WAVE_IN_MS, WAVE_OUT_MS, player } from "../player/player";
 import { loadTrack, type BeatTrack } from "./beats";
@@ -10,6 +11,7 @@ import { seedFrom, tempoLevels } from "./tempo";
 
 const STEP = 6;
 const PADDING = 40;
+const PIXELS = 2_600_000; // drawn for each picture, at most
 const TIP = 220; // length over which the end of a wave on its way out fades
 const WHITE: Rgb = [0.96, 0.96, 0.98];
 
@@ -27,6 +29,7 @@ export type Source = Partial<{
   centre: number; // the middle of the fan
   reach: number; // distance over which it fans out
   after: boolean; // only drawn beyond the opening, not before it
+  ground: string; // the colour of the dark, before any light
   gather: (along: number) => number; // 0 pulls the lines together at `mouth`, 1 leaves them
 }>;
 const SOURCE = -4000;
@@ -65,7 +68,8 @@ export function Wave({ source }: { source: (width: number, height: number) => So
     let seededFor = "";
     let seed = 0;
     let track: BeatTrack | LevelTrack | null = null;
-    let frame = 0;
+    let stop = () => {};
+    let odd = false;
     let last = 0;
     let spot: Source = {};
     let settled = false;
@@ -76,8 +80,8 @@ export function Wave({ source }: { source: (width: number, height: number) => So
       settled = false;
       width = window.innerWidth;
       height = window.innerHeight;
-      // Up to 2x sharpness, less on very large screens.
-      density = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5_000_000 / (width * height)));
+      // Glowing lines don't need every pixel of a very sharp screen, and pixels are what costs.
+      density = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(PIXELS / (width * height))));
       renderer.resize(width, height, density);
       const scale = Math.min(1.25, Math.max(0.55, height / 900 || 1));
       const centre = height * 0.47;
@@ -157,10 +161,13 @@ export function Wave({ source }: { source: (width: number, height: number) => So
         renderer.lines.add(points, shade, 0.6 * density, soft, mix(pale, mix(colour, WHITE, 0.6 - 0.3 * focus), lit), (0.7 + 0.25 * lit) * weight * (1 - 0.4 * focus));
       }
       shine(tape, seconds);
-      renderer.flush((1.9 + 1.5 * flare) * lit, (0.9 + 1.7 * flare) * lit, mix([0, 0, 0], light[0], 0.16 + 0.4 * lit), lamps);
+      renderer.flush((1.9 + 1.5 * flare) * lit, (0.9 + 1.7 * flare) * lit, mix([0, 0, 0], light[0], 0.16 + 0.4 * lit), mix([0.0235, 0.0235, 0.0314], rgb(spot.ground ?? "#000000"), 0.05), lamps);
     };
 
     const step = (now: number) => {
+      // Paused, it only drifts, and half as many pictures show that just as well.
+      odd = !odd;
+      if (odd && !player.state.playing && lit < 0.02 && out >= 1 && !turned.away) return;
       const seconds = Math.min(0.05, (now - last) / 1000);
       last = now;
       const { tape, song, playing, loading, changing } = player.state;
@@ -202,7 +209,6 @@ export function Wave({ source }: { source: (width: number, height: number) => So
       light = [rgb(tape.light[0]), rgb(tape.light[1])];
       follow(seconds);
       draw(tape, seconds);
-      frame = requestAnimationFrame(step);
     };
 
     // One quiet frame, redrawn only when the tape or the play state changes.
@@ -228,10 +234,10 @@ export function Wave({ source }: { source: (width: number, height: number) => So
     });
 
     const run = () => {
-      cancelAnimationFrame(frame);
+      stop();
       last = performance.now();
       if (still.matches) hold();
-      else frame = requestAnimationFrame(step);
+      else stop = onFrame(step);
     };
     const remeasure = () => {
       measure();
@@ -240,7 +246,7 @@ export function Wave({ source }: { source: (width: number, height: number) => So
     const lost = (event: Event) => {
       event.preventDefault();
       setFailed(true);
-      cancelAnimationFrame(frame);
+      stop();
     };
 
     light = [rgb(player.state.tape.light[0]), rgb(player.state.tape.light[1])];
@@ -251,7 +257,7 @@ export function Wave({ source }: { source: (width: number, height: number) => So
     still.addEventListener("change", run);
     element.addEventListener("webglcontextlost", lost);
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
       observer.disconnect();
       unsubscribe();
       still.removeEventListener("change", run);

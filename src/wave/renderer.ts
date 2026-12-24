@@ -56,8 +56,8 @@ void main(){
 
 const FINAL_FRAGMENT = `#version 300 es
 precision highp float;
-uniform sampler2D near; uniform sampler2D far; uniform sampler2D lines;
-uniform vec2 strength; uniform vec3 lamp; uniform sampler2D air;
+uniform sampler2D near; uniform sampler2D far;
+uniform vec2 strength; uniform vec3 lamp; uniform vec3 ground; uniform sampler2D air;
 in vec2 uv; out vec4 result;
 float noise(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 // The wave's own light again, further off: smaller, softer and drawn towards a point deep in the space.
@@ -70,8 +70,7 @@ void main(){
   light+=lamp*texture(air,uv).r+(beyond(.74)*.35+beyond(.5)*.25)*max(lamp.r,max(lamp.g,lamp.b));
   // Bright spots run towards white, like a neon tube, instead of clipping.
   vec3 colour=vec3(.0157,.0157,.0196)+1.-exp(-light);
-  vec4 line=texture(lines,uv);
-  colour=colour*(1.-line.a)+line.rgb;
+  colour=ground+colour-ground*colour;
   float grain=noise(gl_FragCoord.xy)+noise(gl_FragCoord.xy+vec2(47.,17.))-1.;
   result=vec4(colour+grain/255.,1.);
 }`;
@@ -222,18 +221,20 @@ export class Renderer {
       this.target(...eighth, this.deep),
       this.target(...eighth, this.deep),
       this.target(...eighth, this.deep),
-      this.target(this.width, this.height, false),
     ];
   }
 
-  private strip({ data, used }: Strip, into: Target, add: boolean) {
+  /** Draws into a target of its own, or over what is on the screen. */
+  private strip({ data, used }: Strip, into?: Target) {
     const { gl } = this;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, into.buffer);
-    gl.viewport(0, 0, into.width, into.height);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (into) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, into.buffer);
+      gl.viewport(0, 0, into.width, into.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendFunc(gl.ONE, into ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(this.drawLine.handle);
     gl.uniform2f(this.drawLine.at("size"), this.width, this.height);
     gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, used), gl.DYNAMIC_DRAW);
@@ -251,12 +252,12 @@ export class Renderer {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  /** `near` and `far` are how strong the tight and the wide glow are, `lamp` the light in the space around. */
-  flush(near: number, far: number, lamp: Rgb, lamps: Float32Array) {
+  /** `near` and `far` are how strong the tight and the wide glow are, `lamp` the light in the
+   * space around, `ground` the colour of the dark. */
+  flush(near: number, far: number, lamp: Rgb, ground: Rgb, lamps: Float32Array) {
     const { gl } = this;
-    const [a, b, c, d, air, sharp] = this.targets as [Target, Target, Target, Target, Target, Target];
-    this.strip(this.glow, a, true);
-    this.strip(this.lines, sharp, false);
+    const [a, b, c, d, air] = this.targets as [Target, Target, Target, Target, Target];
+    this.strip(this.glow, a);
 
     gl.useProgram(this.blur.handle);
     gl.activeTexture(gl.TEXTURE0);
@@ -276,16 +277,19 @@ export class Renderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.width, this.height);
     gl.useProgram(this.final.handle);
-    ([["near", a], ["far", d], ["lines", sharp], ["air", air]] as const).forEach(([name, target], unit) => {
+    ([["near", a], ["far", d], ["air", air]] as const).forEach(([name, target], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, target.texture);
       gl.uniform1i(this.final.at(name), unit);
     });
     gl.uniform2f(this.final.at("strength"), near, far);
     gl.uniform3f(this.final.at("lamp"), ...lamp);
+    gl.uniform3f(this.final.at("ground"), ...ground);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // The lines go straight onto the light.
+    this.strip(this.lines);
     // A texture can't stay bound here while the next frame draws into it.
-    for (let unit = 3; unit >= 0; unit -= 1) {
+    for (let unit = 2; unit >= 0; unit -= 1) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, null);
     }

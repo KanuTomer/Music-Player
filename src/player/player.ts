@@ -34,6 +34,8 @@ type Saved = Partial<{
 }>;
 
 const KEY = "sidetape";
+const HICCUP_MS = 700; // a gap in the sound shorter than this isn't worth stopping the page for
+const PREPARE_AFTER = 4; // seconds into a song, so its own beginning is fetched first
 /*
  * The order of a change: the wave is drawn back into the head, the tape winds back into the cassette,
  * the cassettes change, the new tape runs out to the head, and out of that comes the new wave. The
@@ -72,6 +74,7 @@ class Player {
   private cued = false; // YouTube has the paused song ready
   private heard = false; // the current song has already played
   private waitingSince = 0;
+  private hiccup = 0;
   private reloaded = false;
   private started = false;
   private wanted: TapeId | undefined; // chosen while the player was busy with a tape
@@ -133,6 +136,7 @@ class Player {
     createYouTube(host, {
       onReady: () => undefined,
       onState: (state) => {
+        window.clearTimeout(this.hiccup);
         if (state === "cued") {
           this.cued = true;
           if (this.state.playing && !this.state.changing) this.youtube?.playVideo();
@@ -143,7 +147,7 @@ class Player {
           if (this.state.playing) this.set({ loading: false, notice: "" });
           else if (this.state.changing || Date.now() - this.pausedAt < 1500) this.youtube?.pauseVideo();
           else this.set({ playing: true, loading: false, notice: "" }); // resumed with a media key
-        } else if (state === "buffering" && this.state.playing) this.set({ loading: true });
+        } else if (state === "buffering" && this.state.playing) this.hiccup = window.setTimeout(() => this.state.playing && this.set({ loading: true }), HICCUP_MS);
         else if (state === "paused") window.setTimeout(() => this.pausedElsewhere(), 400);
       },
       onError: () => this.failed(),
@@ -181,10 +185,16 @@ class Player {
     const seconds = this.youtube.getCurrentTime() || 0;
     const duration = this.youtube.getDuration() || this.state.duration;
     this.set({ seconds, duration });
+    // After the last song comes a new shuffle, which isn't known yet.
+    const next = seconds > PREPARE_AFTER && this.queue.at + 1 < this.queue.order.length && this.songAt(advance(this.queue));
+    if (next) this.youtube.prepare(next.video);
     if (Date.now() - this.savedAt > 5000) this.save();
   }
 
-  /** A load that YouTube has dropped is asked for once more, and after that the listener is told. */
+  /**
+   * A load that YouTube has dropped is asked for once more, and after that the listener is told. One
+   * that is still coming in gets more time, because asking again would throw away what is here.
+   */
   private checkStalled() {
     const { playing, loading, changing, seconds } = this.state;
     if (!this.youtube || !playing || !loading || changing) {
@@ -193,7 +203,7 @@ class Player {
       return;
     }
     this.waitingSince ||= Date.now();
-    if (Date.now() - this.waitingSince < (this.reloaded ? 8000 : 5000)) return;
+    if (Date.now() - this.waitingSince < (this.youtube.getPlayerState() === 3 ? 15000 : this.reloaded ? 8000 : 5000)) return;
     this.waitingSince = Date.now();
     if (this.reloaded) this.set({ notice: "YouTube is taking a long time. Try Next, or check your connection." });
     this.reloaded = true;

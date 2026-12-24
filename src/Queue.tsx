@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Song } from "./data/tapes";
+import { onFrame } from "./frames";
 import { hang, type Hung, type Layout } from "./layout";
 
 type Props = { songs: Song[]; /** Seconds until each starts. */ waits: number[]; /** How many there are when the side begins. */ most: number; layout: Layout; w: number; away: boolean };
@@ -84,9 +85,7 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
   useLayoutEffect(() => {
     const all = cards.current;
     let last = performance.now();
-    let frame = 0;
-    const step = (now: number) => {
-      frame = requestAnimationFrame(step);
+    return onFrame((now) => {
       const seconds = Math.min(0.5, (now - last) / 1000);
       last = now;
       let gone = false;
@@ -108,9 +107,7 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
         if (card.leaving && card.now.here < 0.02) gone = all.delete(id);
       }
       if (gone) refresh((count) => count + 1);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    });
   }, [tiny]);
 
   const paper = layout.kind === "wide" ? "paper" : "flag";

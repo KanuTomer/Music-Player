@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { onFrame } from "../frames";
 import type { Turned } from "./Cassette";
 
 /**
@@ -6,29 +7,28 @@ import type { Turned } from "./Cassette";
  * come to rest where the next tape's hubs will fit: the hubs have six teeth, so every 60 degrees.
  */
 export function useSpindles(free: boolean) {
-  const left = useRef<SVGGElement>(null);
-  const right = useRef<SVGGElement>(null);
+  const left = useRef<SVGSVGElement>(null);
+  const right = useRef<SVGSVGElement>(null);
   const angles = useRef([0, 0]);
   const loose = useRef(false);
-  const draw = () => [left, right].forEach((each, index) => each.current?.setAttribute("transform", `rotate(${angles.current[index]! % 360})`));
+  const draw = () => [left, right].forEach((each, index) => each.current && (each.current.style.transform = `rotate(${(angles.current[index]! % 360).toFixed(2)}deg)`));
 
   useEffect(() => {
     if (!free) return;
-    let frame = 0;
+    let stop = () => {};
     let rest: number[] = [];
     const settle = () => {
-      angles.current = angles.current.map((angle, index) => angle + (rest[index]! - angle) * 0.14);
+      angles.current = angles.current.map((angle, index) => angle + (rest[index]! - angle) * 0.26);
       draw();
-      frame = requestAnimationFrame(settle);
     };
     const timer = window.setTimeout(() => {
       loose.current = true;
       rest = angles.current.map((angle) => Math.round(angle / 60) * 60);
-      settle();
+      stop = onFrame(settle);
     }, 450);
     return () => {
       window.clearTimeout(timer);
-      cancelAnimationFrame(frame);
+      stop();
       loose.current = false;
     };
   }, [free]);

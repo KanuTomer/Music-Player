@@ -33,7 +33,7 @@ async function open() {
   vi.resetModules();
   calls.length = 0;
   const { player, SWAP_MS } = await import("../src/player/player");
-  player.start({ replaceChildren: () => undefined } as unknown as HTMLElement);
+  player.start({ append: () => undefined } as unknown as HTMLElement);
   await vi.advanceTimersByTimeAsync(0);
   return { player, SWAP_MS };
 }
@@ -80,6 +80,24 @@ it("opens with the tape coming in, and can already be played meanwhile", async (
   expect(calls.at(-1)).toBe("play");
   await vi.advanceTimersByTimeAsync(1000);
   expect(player.state).toMatchObject({ opening: false, playing: true });
+});
+
+it("plays through a short gap in the sound, and shows a long one", async () => {
+  const { player } = await open();
+  youtube(5);
+  player.toggle();
+  youtube(1);
+  youtube(3);
+  await vi.advanceTimersByTimeAsync(400);
+  expect(player.state.loading).toBe(false);
+  youtube(1);
+  youtube(3);
+  await vi.advanceTimersByTimeAsync(800);
+  expect(player.state.loading).toBe(true);
+  // Still coming in, so it isn't asked for again.
+  const asked = calls.length;
+  await vi.advanceTimersByTimeAsync(9000);
+  expect(calls.slice(asked)).toEqual([]);
 });
 
 it("tries the backup, skips what won't play, and stops after five in a row", async () => {
