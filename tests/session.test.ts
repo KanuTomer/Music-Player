@@ -143,6 +143,22 @@ it("follows a media key that pauses and resumes YouTube", async () => {
   expect(player.state.playing).toBe(true);
 });
 
+it("never repeats a song because tapes were changed, not even after a reload", async () => {
+  let { player, SWAP_MS } = await open();
+  const heard: string[] = [];
+  for (let visit = 0; visit < 12; visit += 1) {
+    if (visit === 6) player = (await open()).player;
+    player.insert("rock");
+    await vi.advanceTimersByTimeAsync(SWAP_MS);
+    heard.push(player.state.song!.id);
+    player.next();
+    heard.push(player.state.song!.id);
+    player.insert("punk");
+    await vi.advanceTimersByTimeAsync(SWAP_MS);
+  }
+  expect(new Set(heard).size).toBe(24);
+});
+
 it("ignores the arrow keys while tapes change", async () => {
   const { player } = await open();
   player.toggle();

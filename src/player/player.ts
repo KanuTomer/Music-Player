@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { tapeById, type Song, type Tape, type TapeId } from "../data/tapes";
 import { Clock } from "./clock";
-import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
+import { advance, afterFailure, comeBack, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
 import { playSound } from "./sounds";
 import { createYouTube, type YouTubePlayer } from "./youtube";
 
@@ -24,6 +24,9 @@ type PlayerState = {
   notice: string;
 };
 
+/** How far each of the other tapes has got, so that none starts over when it goes back in. */
+type Shelf = Partial<Record<TapeId, Queue>>;
+
 type Saved = Partial<{
   tape: TapeId;
   song: string;
@@ -31,6 +34,7 @@ type Saved = Partial<{
   side: Side;
   used: number;
   queue: Queue;
+  shelf: Shelf;
 }>;
 
 const KEY = "sidetape";
@@ -67,6 +71,7 @@ class Player {
   private listeners = new Set<() => void>();
   private youtube: YouTubePlayer | undefined;
   private queue: Queue;
+  private shelf: Shelf;
   private onBackup = false;
   private failures = 0;
   private clock = new Clock();
@@ -87,6 +92,7 @@ class Player {
     const tape = tapeById(saved.tape);
     const known = tape.songs.findIndex((song) => song.id === saved.song);
     this.queue = restoreQueue(saved.queue, tape.songs.length, known) ?? makeQueue(tape.songs.length, known >= 0 ? known : undefined);
+    this.shelf = { ...saved.shelf };
     const song = tape.songs[this.queue.order[this.queue.at]!];
     const used = Math.max(0, Number(saved.used) || 0);
     this.state = {
@@ -122,7 +128,7 @@ class Player {
     const { tape, song, seconds, side, used } = this.state;
     this.savedAt = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, side, used, queue: this.queue }));
+      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, side, used, queue: this.queue, shelf: this.shelf }));
     } catch {
       // Private windows can refuse storage. Playing still works.
     }
@@ -347,8 +353,10 @@ class Player {
       playSound("tape");
       window.setTimeout(() => {
         this.failures = 0;
+        this.shelf[this.state.tape.id] = this.queue;
         this.set({ tape, changing: false, arriving: null, side: "A", used: 0 });
-        this.show(makeQueue(tape.songs.length));
+        const left = restoreQueue(this.shelf[tape.id], tape.songs.length);
+        this.show(left ? comeBack(left) : makeQueue(tape.songs.length));
         this.changeToWanted();
       }, SWAP_MS - landing);
     }, landing);

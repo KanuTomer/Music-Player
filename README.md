@@ -8,7 +8,7 @@ A personal music player made of six cassettes, one for each of my playlists. Put
 
 - **Tapes:** Shoegaze, Punk, Alt/Indie Rock, Rock, Study/Vibe and Road Trip, 475 songs between them. Each has its own colour and its own kind of wave.
 - **Sides:** a side holds about 30 minutes, counting songs you skip. Then the cassette turns over by itself. About one time in ten it tumbles through the air instead.
-- **Order:** always shuffled. The page remembers the tape, the side and your place in the song.
+- **Order:** always shuffled. A tape plays every song once before any comes round again, also when you change tapes in between. The page remembers the tape, the side and your place in the song.
 - **Keys:** space plays and pauses, the left and right arrows move five seconds.
 - **Phones:** the page has a layout of its own, upright or sideways.
 

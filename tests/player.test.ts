@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY, FULL, ReelMotion, reelAngles, tapeRadii } from "../src/cassette/reels";
 import { Clock } from "../src/player/clock";
-import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf } from "../src/player/queue";
+import { advance, afterFailure, comeBack, goBack, makeQueue, restoreQueue, sideOf } from "../src/player/queue";
 
 describe("queue", () => {
   it("plays every song once per round and never repeats across rounds", () => {
@@ -20,6 +20,27 @@ describe("queue", () => {
         expect(new Set(played).size).toBe(7);
       }
     }
+  });
+  it("keeps the songs heard last out of the start of the next round", () => {
+    for (let run = 0; run < 200; run += 1) {
+      const last = { ...makeQueue(41), at: 40 };
+      const { order } = advance(last);
+      expect(new Set(order).size).toBe(41);
+      for (const song of order.slice(0, 13)) expect(last.order.slice(-13)).not.toContain(song);
+    }
+  });
+  it("goes on with songs a tape hasn't played yet when it comes back, in a new order", () => {
+    let queue = makeQueue(41);
+    const heard = new Set([queue.order[0]]);
+    // Two songs at a time, with other tapes in between, until the tape has been through.
+    while (heard.size < 41) {
+      queue = heard.size % 2 ? advance(queue) : comeBack(queue);
+      expect(heard).not.toContain(queue.order[queue.at]);
+      heard.add(queue.order[queue.at]);
+    }
+    expect(new Set(comeBack(queue).order).size).toBe(41);
+    const ahead = new Set(Array.from({ length: 50 }, () => comeBack({ order: queue.order, at: 5 }).order[6]));
+    expect(ahead.size).toBeGreaterThan(10);
   });
   it("starts from a chosen song and goes back no further than the first", () => {
     expect(makeQueue(5, 3).order[0]).toBe(3);
@@ -55,6 +76,8 @@ describe("a side of the tape", () => {
   it("restores a saved order only if it fits", () => {
     expect(restoreQueue({ order: [1, 2, 0], at: 1 }, 3, 2)).toEqual({ order: [1, 2, 0], at: 1 });
     for (const bad of [undefined, null, { order: [1, 2], at: 1 }, { order: [1, 2, 2], at: 1 }, { order: [1, 2, 7], at: 1 }, { order: [2, 1, 0], at: 1 }]) expect(restoreQueue(bad, 3, 2)).toBeUndefined();
+    expect(restoreQueue({ order: [1, 2, 0], at: 1 }, 3)).toEqual({ order: [1, 2, 0], at: 1 });
+    expect(restoreQueue({ order: [1, 2, 0], at: 3 }, 3)).toBeUndefined();
   });
 });
 

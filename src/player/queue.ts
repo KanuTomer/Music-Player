@@ -2,9 +2,11 @@ export type Queue = { order: number[]; at: number };
 
 type Random = () => number;
 
-function shuffled(size: number, random: Random) {
-  const order = Array.from({ length: size }, (_, index) => index);
-  for (let i = size - 1; i > 0; i -= 1) {
+const upTo = (size: number) => Array.from({ length: size }, (_, index) => index);
+
+function shuffled(songs: number[], random: Random) {
+  const order = [...songs];
+  for (let i = order.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
     [order[i], order[j]] = [order[j]!, order[i]!];
   }
@@ -13,7 +15,7 @@ function shuffled(size: number, random: Random) {
 
 /** A shuffled play order over `size` songs. `first`, if given, is where it starts. */
 export function makeQueue(size: number, first?: number, random: Random = Math.random): Queue {
-  const order = shuffled(size, random);
+  const order = shuffled(upTo(size), random);
   if (first !== undefined) {
     const from = order.indexOf(first);
     if (from > 0) [order[0], order[from]] = [order[from]!, order[0]!];
@@ -21,13 +23,19 @@ export function makeQueue(size: number, first?: number, random: Random = Math.ra
   return { order, at: 0 };
 }
 
-/** Moves on. Every song plays once before any repeats, and a new round never opens with the last one. */
+/** Moves on. Every song plays once before any repeats, and those heard last don't open the new round. */
 export function advance(queue: Queue, random: Random = Math.random): Queue {
-  if (queue.at + 1 < queue.order.length) return { ...queue, at: queue.at + 1 };
-  const last = queue.order[queue.at];
-  const order = shuffled(queue.order.length, random);
-  if (order.length > 1 && order[0] === last) order.push(order.shift()!);
-  return { order, at: 0 };
+  const { order, at } = queue;
+  if (at + 1 < order.length) return { order, at: at + 1 };
+  // The last third to have played stays out of the first third.
+  const third = Math.max(1, Math.floor(order.length / 3));
+  const older = shuffled(order.slice(0, -third), random);
+  return { order: [...older.slice(0, third), ...shuffled([...older.slice(third), ...order.slice(-third)], random)], at: 0 };
+}
+
+/** Goes on with a tape that was out for a while: only with songs it hasn't played yet, in a new order. */
+export function comeBack({ order, at }: Queue, random: Random = Math.random): Queue {
+  return advance({ order: [...order.slice(0, at + 1), ...shuffled(order.slice(at + 1), random)], at }, random);
 }
 
 export function goBack(queue: Queue): Queue {
@@ -47,10 +55,10 @@ export function sideOf({ order, at }: Queue, seconds: number[], used: number, fu
   return order.slice(from, to);
 }
 
-/** A saved play order, if it still fits the tape and stands at the saved song. */
-export function restoreQueue(saved: unknown, size: number, current: number): Queue | undefined {
+/** A saved play order, if it still fits the tape and, where that is known, stands at the saved song. */
+export function restoreQueue(saved: unknown, size: number, current?: number): Queue | undefined {
   const { order, at } = (saved ?? {}) as Partial<Queue>;
-  if (!Array.isArray(order) || order.length !== size || order[at!] !== current) return undefined;
+  if (!Array.isArray(order) || order.length !== size || order[at!] === undefined || (current !== undefined && order[at!] !== current)) return undefined;
   return new Set(order).size === size && order.every((place) => Number.isInteger(place) && place >= 0 && place < size) ? { order, at: at! } : undefined;
 }
 
