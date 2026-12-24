@@ -16,12 +16,13 @@ const FONT = GLYPHS.split(" ").map((glyph) => glyph.match(/../g)!.map((column) =
 
 const ROWS = 16; // two lines of seven, two dots apart
 const LOWER = 9; // where the second line starts
-const LIT = "#86f7e2";
-const HOT = "#ff8a5c";
 const COLUMNS_A_SECOND = 15;
 const HOLD = 2.2; // seconds a long line rests before it runs
 const GAP = 18; // empty columns between two rounds
 const STEPS = ROWS / 2;
+const CELL = 6; // columns to a letter
+const CELL_MS = 30; // time the sweep takes to rewrite one
+const SHADES = 5; // steps in which a dot goes out
 
 /** A line of text as columns of dots. Accents are dropped, and so is what the display has no shape for. */
 export function toColumns(text: string) {
@@ -31,15 +32,27 @@ export function toColumns(text: string) {
   return columns;
 }
 
-export function Display() {
-  const { song, notice } = usePlayer();
+type Line = { columns: number[]; since: number; before: number[]; seen: number[] };
+
+function write(line: Line, text: string, delay: number) {
+  Object.assign(line, { columns: toColumns(text), since: performance.now() + delay, before: [...line.seen] });
+}
+
+/** `light` is the tape's: the deeper colour for the top of the meter, the paler for everything else. */
+export function Display({ light }: { light: readonly [string, string] }) {
+  const { song, notice, changing, opening } = usePlayer();
   const canvas = useRef<HTMLCanvasElement>(null);
+  const colours = useRef(light);
+  colours.current = light;
   const title = song?.title ?? "No songs yet";
   const under = notice || (song?.artist ?? "");
-  const lines = useRef([{ columns: [] as number[], since: 0 }, { columns: [] as number[], since: 0 }]);
+  // `before` is what stood there when the text changed, `seen` what stands there now.
+  const lines = useRef([0, 1].map((): Line => ({ columns: [], since: 0, before: [], seen: [] })));
 
-  useEffect(() => void (lines.current[0] = { columns: toColumns(title), since: performance.now() }), [title]);
-  useEffect(() => void (lines.current[1] = { columns: toColumns(under), since: performance.now() }), [under]);
+  // Blank while there is no tape in.
+  const [upper, lower] = changing || opening ? ["", ""] : [title, under];
+  useEffect(() => write(lines.current[0]!, upper, 0), [upper]);
+  useEffect(() => write(lines.current[1]!, lower, CELL_MS * 3), [lower]);
 
   useEffect(() => {
     const element = canvas.current!;
@@ -51,6 +64,7 @@ export function Display() {
     let track: BeatTrack | LevelTrack | null = null;
     let readFor = "";
     let waiting = 0; // seconds spent loading
+    let glow = new Float32Array(); // of every dot in the two lines
     let frame = 0;
     let last = performance.now();
 
@@ -90,10 +104,13 @@ export function Display() {
 
       const off = new Path2D();
       const upper = new Path2D();
-      const lower = new Path2D();
+      const lit = [0, 1].map(() => Array.from({ length: SHADES }, () => new Path2D()));
+      if (glow.length !== room * 14) glow = new Float32Array(room * 14);
+      const dim = Math.exp(-seconds * 15);
       const hot = new Path2D();
       const faint = new Path2D();
-      lines.current.forEach(({ columns, since }, line) => {
+      lines.current.forEach((text, line) => {
+        const { columns, since, before, seen } = text;
         const y = top + (line ? LOWER : 0) * pitch;
         const round = columns.length + GAP;
         const run = Math.max(0, (now - since) / 1000 - HOLD);
@@ -102,9 +119,21 @@ export function Display() {
         // Where motion is unwelcome, the line changes a stretch at a time instead of running.
         const moved = still.matches ? Math.ceil(run / 3) * (room - 12) : Math.min(round, Math.floor((run % cycle) * COLUMNS_A_SECOND));
         const shift = loops ? moved % round : 0;
+        // A solid block runs along the line and leaves the new text behind it, a letter at a time.
+        const front = still.matches ? Infinity : Math.floor((now - since) / CELL_MS) * CELL;
+        const end = Math.min(room, Math.max(columns.length, before.findLastIndex(Boolean) + 1));
+        seen.length = room;
         for (let x = 0; x < room; x += 1) {
-          const bits = columns[loops ? (x + shift) % round : x] ?? 0;
-          for (let row = 0; row < 7; row += 1) (bits & (1 << row) ? (line ? lower : upper) : off).rect(x * pitch, y + row * pitch, dot, dot);
+          let bits = columns[loops ? (x + shift) % round : x] ?? 0;
+          if (x >= front && front < end) bits = x < front + CELL - 1 ? 127 : (before[x] ?? 0);
+          seen[x] = bits;
+          for (let row = 0; row < 7; row += 1) {
+            // Dots light at once and take a moment to go out.
+            const at = (line * 7 + row) * room + x;
+            glow[at] = bits & (1 << row) ? 1 : still.matches ? 0 : glow[at]! * dim;
+            const shade = Math.ceil(glow[at]! * SHADES - 0.35);
+            (shade > 0 ? lit[line]![shade - 1]! : off).rect(x * pitch, y + row * pitch, dot, dot);
+          }
         }
       });
 
@@ -114,10 +143,10 @@ export function Display() {
         // Up at once, down slowly, with the highest step hanging on for a moment.
         bars[band] = Math.max(level, bars[band]! - seconds * 2.4);
         peaks[band] = Math.max(bars[band]!, peaks[band]! - seconds * 0.55);
-        const lit = chase === band ? 2 : Math.round(bars[band]! * STEPS);
+        const high = chase === band ? 2 : Math.round(bars[band]! * STEPS);
         const peak = Math.round(peaks[band]! * STEPS);
         for (let at = 0; at < STEPS; at += 1) {
-          const on = at < lit || (at === peak - 1 && peak > 1);
+          const on = at < high || (at === peak - 1 && peak > 1);
           const warm = at >= STEPS - 2;
           (on ? (warm ? hot : upper) : warm ? faint : off).rect(meter + band * bar * pitch, top + (ROWS - 2 - at * 2) * pitch, (bar - 1) * pitch - (pitch - dot), 2 * pitch - (pitch - dot));
         }
@@ -129,12 +158,18 @@ export function Display() {
         context.shadowBlur = glow * pitch;
         context.fill(path);
       };
+      const [hotter, usual] = colours.current;
       context.clearRect(0, 0, width, height);
-      paint(off, LIT, 0.055);
-      paint(faint, HOT, 0.08);
-      paint(lower, LIT, 0.72, 1.6);
-      paint(upper, LIT, 1, 2.2);
-      paint(hot, HOT, 1, 2.2);
+      paint(off, usual, 0.055);
+      paint(faint, hotter, 0.08);
+      lit.forEach((shades, line) =>
+        shades.forEach((path, shade) => {
+          const strength = (shade + 1) / SHADES;
+          paint(path, usual, (line ? 0.72 : 1) * strength ** 1.5, strength < 1 ? 0 : line ? 1.6 : 2.2);
+        }),
+      );
+      paint(upper, usual, 1, 2.2);
+      paint(hot, hotter, 1, 2.2);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);

@@ -15,7 +15,7 @@ describe("display", () => {
 });
 
 describe("page", () => {
-  it("renders with every tape in the rack", () => {
+  it("renders with every tape in the tabs", () => {
     const html = renderToString(<App />);
     for (const tape of TAPES) expect(html).toContain(tape.name);
   });

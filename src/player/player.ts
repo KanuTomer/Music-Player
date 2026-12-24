@@ -14,13 +14,13 @@ export type PlayerState = {
   playing: boolean; // what the listener asked for
   loading: boolean; // asked for, but no sound yet
   changing: boolean; // the tape is out of the deck, or being turned over
+  opening: boolean; // the page has just loaded, and the tape comes in; everything already works
   arriving: Tape | null; // the tape on its way in, while tapes change
   coming: { side: Side; song: Song | undefined } | null; // what is on the other side, while it turns
   side: Side;
   used: number; // seconds of songs that have gone by on this side, played or skipped
   seconds: number;
   duration: number;
-  volume: number;
   notice: string;
 };
 
@@ -28,24 +28,27 @@ type Saved = Partial<{
   tape: TapeId;
   song: string;
   seconds: number;
-  volume: number;
   side: Side;
   used: number;
   queue: Queue;
 }>;
 
 const KEY = "sidetape";
-/** Changing tapes, in milliseconds. The page moves the cassettes to these times. */
-export const SWAP = {
-  open: 320, // the door swings up first
-  home: 640, // the old tape goes back to its case
-  leave: 560, // when the new one starts out, counted from the open door
-  travel: 980,
-};
-export const SWAP_MS = SWAP.open + SWAP.leave + SWAP.travel;
-export const FLIP_MS = 1700;
+/*
+ * The order of a change: the wave is drawn back into the head, the tape winds back into the cassette,
+ * the cassettes change, the new tape runs out to the head, and out of that comes the new wave. The
+ * wave keeps time by these; the tape and the cassettes move in styles.css.
+ */
+export const WAVE_IN_MS = 360;
+export const TAPE_OUT_MS = 750; // from the cassette to the head
+export const WAVE_OUT_MS = 1100;
+export const SWAP_OUT_MS = 1180; // the old cassette is gone
+export const SWAP_MS = 2080;
+/** When the new one has landed. Matches the animations in styles.css. */
+const SWAP_LANDING = 0.89;
+export const FLIP_MS = 2050;
 /** When the turned cassette lands, as a share of the turn. Matches the animation in styles.css. */
-const LANDING = 0.84;
+const LANDING = 0.867;
 /** One side of the tape holds half an hour. */
 export const SIDE_SECONDS = 30 * 60;
 
@@ -80,7 +83,6 @@ class Player {
     const known = tape.songs.findIndex((song) => song.id === saved.song);
     this.queue = restoreQueue(saved.queue, tape.songs.length, known) ?? makeQueue(tape.songs.length, known >= 0 ? known : undefined);
     const song = tape.songs[this.queue.order[this.queue.at]!];
-    const volume = Number(saved.volume ?? 80);
     const used = Math.max(0, Number(saved.used) || 0);
     this.state = {
       tape,
@@ -89,13 +91,13 @@ class Player {
       playing: false,
       loading: false,
       changing: false,
+      opening: typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === false,
       arriving: null,
       coming: null,
       side: saved.side === "B" ? "B" : "A",
       used,
       seconds: known >= 0 ? Number(saved.seconds) || 0 : 0,
       duration: song?.seconds ?? 0,
-      volume: Number.isFinite(volume) ? Math.min(100, Math.max(0, volume)) : 80,
       notice: "",
     };
   }
@@ -112,10 +114,10 @@ class Player {
   }
 
   private save() {
-    const { tape, song, seconds, volume, side, used } = this.state;
+    const { tape, song, seconds, side, used } = this.state;
     this.savedAt = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, volume, side, used, queue: this.queue }));
+      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, side, used, queue: this.queue }));
     } catch {
       // Private windows can refuse storage. Playing still works.
     }
@@ -126,6 +128,8 @@ class Player {
     this.started = true;
     window.addEventListener("pagehide", () => this.save());
     window.setInterval(() => this.tick(), 250);
+    // The second half of a change, with no tape to take out first.
+    if (this.state.opening) window.setTimeout(() => this.set({ opening: false }), SWAP_MS - SWAP_OUT_MS);
     createYouTube(host, {
       onReady: () => undefined,
       onState: (state) => {
@@ -147,7 +151,7 @@ class Player {
     }).then(
       (youtube) => {
         this.youtube = youtube;
-        youtube.setVolume(this.state.volume);
+        youtube.setVolume(100); // YouTube remembers an older one
         this.load(this.state.seconds);
       },
       () => this.set({ playing: false, loading: false, notice: "YouTube didn't load. Check your connection or ad blocker, then reload." }),
@@ -270,10 +274,10 @@ class Player {
   private turnOver(queue: Queue) {
     const side = this.state.side === "A" ? "B" : "A";
     this.youtube?.pauseVideo();
-    playSound("tape", this.state.volume);
-    this.set({ changing: true, coming: { side, song: this.songAt(queue) }, notice: "" });
+    playSound("tape");
+    this.set({ changing: true, opening: false, coming: { side, song: this.songAt(queue) }, notice: "" });
     window.setTimeout(() => {
-      playSound("tape", this.state.volume);
+      playSound("tape");
       window.setTimeout(() => {
         this.set({ side, used: 0, changing: false, coming: null });
         this.show(queue);
@@ -285,7 +289,7 @@ class Player {
   /** Back to the start of the song, or to the one before if it has only just begun. */
   previous = () => {
     if (this.state.changing) return;
-    playSound("rewind", this.state.volume);
+    playSound("rewind");
     if (this.state.seconds > 3 || this.queue.at === 0) this.seek(0);
     else {
       const queue = goBack(this.queue);
@@ -305,7 +309,7 @@ class Player {
 
   /** Changes tapes. One chosen while another is still moving goes in next. */
   insert = (id: TapeId) => {
-    const { changing, volume } = this.state;
+    const { changing } = this.state;
     if (changing) {
       this.wanted = id;
       return;
@@ -313,11 +317,11 @@ class Player {
     const tape = tapeById(id);
     if (tape.id === this.state.tape.id) return;
     this.youtube?.pauseVideo();
-    playSound("tape", volume);
-    this.set({ seconds: this.position(), changing: true, arriving: tape, notice: "" });
-    const landing = SWAP_MS - SWAP.travel * 0.1;
+    playSound("tape");
+    this.set({ seconds: this.position(), changing: true, opening: false, arriving: tape, notice: "" });
+    const landing = SWAP_MS * SWAP_LANDING;
     window.setTimeout(() => {
-      playSound("tape", this.state.volume);
+      playSound("tape");
       window.setTimeout(() => {
         this.failures = 0;
         this.set({ tape, changing: false, arriving: null, side: "A", used: 0 });
@@ -333,11 +337,6 @@ class Player {
     if (id) this.insert(id);
   }
 
-  setVolume = (volume: number) => {
-    this.set({ volume });
-    this.youtube?.setVolume(volume);
-    this.save();
-  };
 }
 
 export const player = new Player();
