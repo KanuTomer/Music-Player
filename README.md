@@ -12,7 +12,7 @@ A personal music player made of six cassettes, one for each of my playlists. Put
 - **Keys:** space plays and pauses, the left and right arrows move five seconds.
 - **Phones:** the page has a layout of its own, upright or sideways.
 
-There are no accounts, no database and no server: it's a static page. The sound comes from YouTube, so it needs a connection.
+There are no accounts, no database and no server: it's a static page. The sound comes from YouTube, so it needs a connection. On a computer the next song is fetched while one plays, so it starts without a wait.
 
 ## Running it
 
@@ -42,6 +42,7 @@ See [import/README.md](import/README.md). The finished list is `src/data/songs.j
 | `src/layout.ts` | Where everything lies, on every size of screen |
 | `src/Queue.tsx`, `src/Line.tsx`, `src/Display.tsx` | The song cards, the tape on its way, the dot display |
 | `src/Deck.tsx`, `src/cassette/` | The cassette, drawn to real measurements, and how it turns |
+| `src/frames.ts` | The one clock everything that moves shares, to spare the graphics chip |
 | `src/wave/` | The wave and its light, in WebGL |
 | `src/player/` | Playing, shuffling, sides and tape sounds |
 | `scripts/` | Everything that prepares songs, levels and beats |

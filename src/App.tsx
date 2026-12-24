@@ -89,6 +89,7 @@ export function App() {
           centre: kind === "wide" ? height * 0.55 : head.y + height * 0.04,
           reach: width * 0.42,
           after: true,
+          ground: light[0],
           // Less room to spread out on a phone.
           gather: kind === "wide" ? undefined : () => (kind === "tall" ? 0.36 : 0.62),
         })}
