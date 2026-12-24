@@ -37,8 +37,7 @@ declare global {
   }
 }
 
-export type YouTubeEvents = {
-  onReady(): void;
+type YouTubeEvents = {
   onState(state: "playing" | "paused" | "ended" | "buffering" | "cued"): void;
   onError(): void;
   onBlocked(): void;
@@ -74,6 +73,7 @@ export async function createYouTube(host: HTMLElement, events: YouTubeEvents): P
   let playing: Deck;
   let spare: Deck | undefined;
   let holds = ""; // the song in the spare player
+  let coming = false; // the spare player has been asked for
   let held = false; // it has started, so its beginning is here
   let refused = ""; // one that won't play, which the page finds out when it gets there
   let check = 0;
@@ -113,7 +113,6 @@ export async function createYouTube(host: HTMLElement, events: YouTubeEvents): P
   };
 
   playing = await new Promise<Deck>((resolve) => open(resolve));
-  events.onReady();
 
   const fetchInto = (deck: Deck, videoId: string) => {
     deck.mute();
@@ -132,6 +131,8 @@ export async function createYouTube(host: HTMLElement, events: YouTubeEvents): P
       holds = videoId;
       held = false;
       if (spare) return fetchInto(spare, videoId);
+      if (coming) return;
+      coming = true;
       open((deck) => {
         spare = deck;
         if (holds) fetchInto(deck, holds);

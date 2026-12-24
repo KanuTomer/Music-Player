@@ -30,7 +30,7 @@ class Deck {
 }
 
 let decks: Deck[] = [];
-const events = { onReady: vi.fn(), onState: vi.fn(), onError: vi.fn(), onBlocked: vi.fn() };
+const events = { onState: vi.fn(), onError: vi.fn(), onBlocked: vi.fn() };
 
 async function open(mouse = true) {
   vi.stubGlobal("window", { YT: { Player: Deck }, location: { origin: "http://localhost" }, matchMedia: () => ({ matches: mouse }), setTimeout, clearTimeout });
@@ -104,6 +104,15 @@ it("goes back to the first player for good where the browser keeps the second on
   expect(decks[0]!.calls.at(-1)).toBe("load two");
   player.prepare("three");
   expect(decks[1]!.calls).not.toContain("load three");
+});
+
+it("opens only one spare player, however quickly songs are skipped", async () => {
+  const player = await open();
+  player.prepare("two");
+  player.prepare("three");
+  await vi.advanceTimersByTimeAsync(0);
+  expect(decks).toHaveLength(2);
+  expect(decks[1]!.calls).toEqual(["mute", "load three"]);
 });
 
 it("uses one player on a phone", async () => {

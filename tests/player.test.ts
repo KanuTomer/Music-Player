@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY, FULL, ReelMotion, fitText, reelAngles, tapeRadii } from "../src/cassette/reels";
+import { EMPTY, FULL, ReelMotion, reelAngles, tapeRadii } from "../src/cassette/reels";
 import { Clock } from "../src/player/clock";
 import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf } from "../src/player/queue";
 
@@ -59,20 +59,20 @@ describe("a side of the tape", () => {
 });
 
 describe("cassette", () => {
-  it("moves the tape from the left reel to the right without losing any", () => {
-    expect(tapeRadii(0)).toEqual({ left: FULL, right: EMPTY });
-    expect(tapeRadii(1)).toEqual({ left: EMPTY, right: FULL });
-    expect(tapeRadii(Number.NaN).left).toBe(FULL);
-    const { left, right } = tapeRadii(0.37);
-    expect(left ** 2 + right ** 2).toBeCloseTo(FULL ** 2 + EMPTY ** 2);
+  it("moves the tape from one reel to the other without losing any", () => {
+    expect(tapeRadii(0)).toEqual({ giving: FULL, taking: EMPTY });
+    expect(tapeRadii(1)).toEqual({ giving: EMPTY, taking: FULL });
+    expect(tapeRadii(Number.NaN).giving).toBe(FULL);
+    const { giving, taking } = tapeRadii(0.37);
+    expect(giving ** 2 + taking ** 2).toBeCloseTo(FULL ** 2 + EMPTY ** 2);
   });
   it("turns both reels the same way with the tape, faster when emptier, and back when rewound", () => {
     const at = (seconds: number) => reelAngles(seconds / 200, 200);
-    const speed = (side: "left" | "right", seconds: number) => at(seconds + 1)[side] - at(seconds)[side];
-    for (const seconds of [0, 50, 100, 150, 198]) for (const side of ["left", "right"] as const) expect(speed(side, seconds)).toBeLessThan(-40);
-    expect(speed("right", 0)).toBeCloseTo(-360 / 3.2, 0);
-    expect(speed("left", 0)).toBeGreaterThan(speed("right", 0));
-    expect(at(20).right).toBeGreaterThan(at(90).right);
+    const speed = (side: "giving" | "taking", seconds: number) => at(seconds + 1)[side] - at(seconds)[side];
+    for (const seconds of [0, 50, 100, 150, 198]) for (const side of ["giving", "taking"] as const) expect(speed(side, seconds)).toBeLessThan(-40);
+    expect(speed("taking", 0)).toBeCloseTo(-360 / 3.2, 0);
+    expect(speed("giving", 0)).toBeGreaterThan(speed("taking", 0));
+    expect(at(20).taking).toBeGreaterThan(at(90).taking);
   });
   it("coasts to a stop and eases back up, with no jolt and no turning back", () => {
     const reels = new ReelMotion(60, 200);
@@ -81,9 +81,9 @@ describe("cassette", () => {
     const run = (seconds: number, moving: boolean) => {
       for (let i = 0; i < seconds * 120; i += 1) {
         if (moving) target += 1 / 120;
-        const before = reels.right;
+        const before = reels.taking;
         reels.step(target, 200, moving, 1 / 120);
-        const next = (before - reels.right) * 120;
+        const next = (before - reels.taking) * 120;
         expect(next).toBeGreaterThan(-0.5);
         expect(Math.abs(next - speed)).toBeLessThan(8);
         speed = next;
@@ -104,15 +104,9 @@ describe("cassette", () => {
     }
     expect(reels.seconds).toBeLessThan(0.5);
     const other = new ReelMotion(100, 200);
-    const before = other.right;
+    const before = other.taking;
     other.step(0, 300, false, 0.008);
-    expect(Math.abs(other.right - before)).toBeLessThan(10);
-  });
-  it("fits long titles", () => {
-    const long = fitText("x".repeat(90), 770, 56, 27, 0.6);
-    expect(long.shown.endsWith("…")).toBe(true);
-    expect(long.shown.length * long.size * 0.6).toBeLessThanOrEqual(771);
-    expect(fitText("Soon", 770, 56, 27, 0.6)).toEqual({ shown: "Soon", size: 56 });
+    expect(Math.abs(other.taking - before)).toBeLessThan(10);
   });
 });
 

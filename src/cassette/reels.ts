@@ -6,11 +6,14 @@ const TURN = 3.2;
 
 const share = (progress: number) => (Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0);
 
-/** Radius of the tape on each reel. Area, not radius, moves steadily from left to right. */
+/**
+ * Radius of the tape on each reel: the one giving it, on the right, and the one taking it, on the
+ * left. Area, not radius, moves steadily from one to the other.
+ */
 export function tapeRadii(progress: number) {
   const done = share(progress);
   const radius = (part: number) => Math.sqrt(EMPTY ** 2 + (FULL ** 2 - EMPTY ** 2) * part);
-  return { left: radius(1 - done), right: radius(done) };
+  return { giving: radius(1 - done), taking: radius(done) };
 }
 
 /**
@@ -19,9 +22,9 @@ export function tapeRadii(progress: number) {
  * the tape on them always agree, whether playing, rewinding or skipping.
  */
 export function reelAngles(progress: number, duration: number) {
-  const { left, right } = tapeRadii(progress);
+  const { giving, taking } = tapeRadii(progress);
   const perUnit = (360 / TURN) * ((2 * EMPTY * Math.max(1, duration)) / (FULL ** 2 - EMPTY ** 2));
-  return { left: (left - FULL) * perUnit, right: (EMPTY - right) * perUnit };
+  return { giving: (giving - FULL) * perUnit, taking: (EMPTY - taking) * perUnit };
 }
 
 /**
@@ -29,8 +32,8 @@ export function reelAngles(progress: number, duration: number) {
  * wind quickly to a new place after a jump, never changing speed in a single frame.
  */
 export class ReelMotion {
-  left = 0;
-  right = 0;
+  giving = 0;
+  taking = 0;
   private speed = 0; // seconds of tape per second
   private winding = false;
 
@@ -39,8 +42,8 @@ export class ReelMotion {
     private duration: number,
   ) {
     const angles = reelAngles(this.progress, duration);
-    this.left = angles.left;
-    this.right = angles.right;
+    this.giving = angles.giving;
+    this.taking = angles.taking;
   }
 
   get progress() {
@@ -65,14 +68,7 @@ export class ReelMotion {
     const after = reelAngles(this.progress, duration);
     // Any faster than this and the hubs would seem to flicker instead of spin.
     const most = 900 * time;
-    this.left += Math.min(most, Math.max(-most, after.left - before.left));
-    this.right += Math.min(most, Math.max(-most, after.right - before.right));
+    this.giving += Math.min(most, Math.max(-most, after.giving - before.giving));
+    this.taking += Math.min(most, Math.max(-most, after.taking - before.taking));
   }
-}
-
-/** Shortens text and picks a size so it fits `width`. */
-export function fitText(text: string, width: number, largest: number, smallest: number, letter: number) {
-  const most = Math.floor(width / (smallest * letter));
-  const shown = text.length > most ? `${text.slice(0, most - 1).trimEnd()}…` : text;
-  return { shown, size: Math.min(largest, width / (shown.length * letter)) };
 }

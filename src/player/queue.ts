@@ -54,7 +54,7 @@ export function restoreQueue(saved: unknown, size: number, current: number): Que
   return new Set(order).size === size && order.every((place) => Number.isInteger(place) && place >= 0 && place < size) ? { order, at: at! } : undefined;
 }
 
-export const MAX_FAILURES = 5;
+const MAX_FAILURES = 5;
 
 /** What to do when YouTube refuses a video. `failures` counts songs in a row, this one included. */
 export function afterFailure(hasBackup: boolean, onBackup: boolean, failures: number) {
