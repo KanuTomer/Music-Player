@@ -1,7 +1,7 @@
 // There is no player here, only what's inside one. The tape leaves the cassette, runs round the
-// page with the songs still to come hanging from it, passes the head and turns into light. The
-// page is the same for every tape, in the one colour of that tape. What sets them apart is that colour
-// and the way each one's wave moves.
+// page with the songs still to come hanging from it, turns into light at the head and goes back in on
+// the other reel. The page is the same for every tape, in the one colour of that tape. What sets them
+// apart is that colour and the way each one's wave moves.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Deck } from "./Deck";
 import { Display } from "./Display";
@@ -9,7 +9,8 @@ import { Line } from "./Line";
 import { Queue } from "./Queue";
 import { NextSymbol, PauseSymbol, PlaySymbol, PreviousSymbol } from "./icons";
 import { layOut } from "./layout";
-import { TAPES, player, usePlayer } from "./player/player";
+import { TAPES } from "./data/tapes";
+import { player, usePlayer } from "./player/player";
 import { useShown } from "./useShown";
 import { Wave } from "./wave/Wave";
 
@@ -41,7 +42,7 @@ function useKeys() {
 }
 
 function useSize() {
-  const read = () => (typeof window === "undefined" ? { w: 1440, h: 860 } : { w: window.innerWidth, h: window.innerHeight });
+  const read = () => (typeof window === "undefined" ? { w: 1440, h: 860, ratio: 1 } : { w: window.innerWidth, h: window.innerHeight, ratio: window.devicePixelRatio });
   const [size, setSize] = useState(read);
   useLayoutEffect(() => {
     const update = () => setSize(read());
@@ -53,8 +54,8 @@ function useSize() {
 
 export function App() {
   const { song, list, seconds, playing, loading, changing, opening } = usePlayer();
-  const { w, h } = useSize();
-  const layout = useMemo(() => layOut(w, h), [w, h]);
+  const { w, h, ratio } = useSize();
+  const layout = useMemo(() => layOut(w, h, ratio), [w, h, ratio]);
   const { kind, head } = layout;
   const shown = useShown();
   const { id, light, shell } = shown.tape;
@@ -79,29 +80,17 @@ export function App() {
   }, [list, song, tick]);
 
   return (
-    <div className="page" data-kind={kind} data-playing={playing && !changing} style={{ "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
+    <div className="page" data-kind={kind} data-playing={playing && !changing} style={{ "--size": layout.size, "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
       <div ref={youtube} className="youtube" aria-hidden="true" inert />
-      <Wave
-        source={(width, height) => ({
-          from: -9000,
-          to: head.x + (kind === "wide" ? 30 : 12),
-          mouth: head.y,
-          centre: kind === "wide" ? height * 0.55 : head.y + height * 0.04,
-          reach: width * 0.42,
-          after: true,
-          ground: light[0],
-          // Less room to spread out on a phone.
-          gather: kind === "wide" ? undefined : () => (kind === "tall" ? 0.36 : 0.62),
-        })}
-      />
+      <Wave x={head.x + (kind === "wide" ? 34 : 20)} y={head.y} colour={light[0]} />
       <main>
         <h1 className="spoken">Sidetape</h1>
-        <Line layout={layout} id={id} light={light[0]} away={changing || opening} />
+        <Line layout={layout} away={changing || opening} />
         <div className="head" style={{ left: head.x, top: head.y }} aria-hidden="true">
           <i />
         </div>
         <Queue songs={coming} waits={waits} most={list.length - 1} layout={layout} w={w} away={changing || opening} />
-        <Deck shown={shown} at={layout.cassette} />
+        <Deck shown={shown} at={layout.cassette} out={!changing && !opening} />
 
         <section className="desk" aria-label="Controls">
           <Display light={light} />

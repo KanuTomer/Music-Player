@@ -3,7 +3,7 @@ import type { Song } from "./data/tapes";
 import { onFrame } from "./frames";
 import { hang, type Hung, type Layout } from "./layout";
 
-type Props = { songs: Song[]; /** Seconds until each starts. */ waits: number[]; /** How many there are when the side begins. */ most: number; layout: Layout; w: number; away: boolean };
+type Props = { songs: Song[]; /** Seconds until each starts. */ waits: number[]; /** How many there are when the side begins. */ most: number; layout: Layout; w: number; away: boolean; };
 
 /** What moves about a card: its place, how far down it hangs, its height, and how much of it there is. */
 const PARTS = ["x", "y", "drop", "height", "here"] as const;
@@ -11,7 +11,7 @@ type Place = Record<(typeof PARTS)[number], number>;
 type Card = { song: Song; goal: Place; now: Place; speed: Place; from: number; leaving: boolean };
 
 const still = (): Place => ({ x: 0, y: 0, drop: 0, height: 0, here: 0 });
-const WOUND_IN_MS = 280; // the tape starts to wind back this long after a change begins
+const RUN_ON_MS = 280; // the tape starts to run on to its end this long after a change begins
 const RUN_OUT_MS = 180; // and the new one takes this long to get to the first spindle
 const PULL = 10; // how briskly they move
 const CARD = 66; // height of a card on a desk, as in styles.css; a slip on a phone held sideways is 38
@@ -19,7 +19,7 @@ const SLIP = 38;
 
 /**
  * The songs still to come. They ride on the tape: the next one leaves round the corner towards the
- * head and the rest move up behind it, and when the tape winds in or runs out they go with it. At
+ * head and the rest move up behind it, and when the tape runs out or comes to its end they go with it. At
  * either end they go under the spindle there, small enough to be hidden by it.
  */
 export function Queue({ songs, waits, most, layout, w, away }: Props) {
@@ -38,31 +38,32 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
   const shown = [...songs, ...[...cards.current.values()].filter((card) => !ids.has(card.song.id)).map((card) => card.song)];
 
   useLayoutEffect(() => {
-    const { kind, left, right, bend, top } = layout;
+    const { kind, left, right, bend, top, size } = layout;
     const all = cards.current;
     const now = performance.now();
     const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /** In the middle of the spindle at `x`. */
     const into = (x: number, { height }: Place): Place => {
       if (kind === "tall") return { x: x - (width * tiny) / 2, y: top + bend - (height * tiny) / 2, drop: 0, height, here: 0 };
-      return { x, y: top + bend - ((kind === "wide" ? CARD : SLIP) * tiny) / 2, drop: 0, height, here: 0 };
+      return { x, y: top + bend - ((kind === "wide" ? CARD * size : SLIP) * tiny) / 2, drop: 0, height, here: 0 };
     };
     const goalOf = ({ x, y, drop, height = 0 }: Hung): Place => ({ x, y, drop, height, here: 1 });
     const fresh = !songs.some((song) => all.has(song.id) && !all.get(song.id)!.leaving);
     // On the first view, and after the window changes, everything is simply where it belongs.
     const jump = quiet || laidOut.current !== layout;
     const turning = away !== wasAway.current;
+    const again = fresh || (turning && !away); // all of them come out of the cassette
 
     songs.forEach((song, index) => {
       const at = goalOf(places[index]!);
-      const goal = away ? into(right - bend, at) : at;
+      const goal = away ? into(left + bend, at) : at;
       let card = all.get(song.id);
-      if (!card || (fresh && !jump)) {
+      if (!card || (again && !jump)) {
         // A new side comes out of the cassette. One gone back to returns the way it left.
-        const start = jump ? goal : into(fresh ? right - bend : left + bend, at);
-        card = { song, goal, now: { ...start }, speed: still(), from: fresh && !jump ? now + RUN_OUT_MS : now, leaving: false };
+        const start = jump ? goal : into(again ? right - bend : left + bend, at);
+        card = { song, goal, now: { ...start }, speed: still(), from: again && !jump ? now + RUN_OUT_MS : now, leaving: false };
         all.set(song.id, card);
-      } else if (turning) card.from = now + (away ? WOUND_IN_MS : RUN_OUT_MS);
+      } else if (turning) card.from = now + (away ? RUN_ON_MS : RUN_OUT_MS);
       Object.assign(card, { goal, leaving: false });
       if (jump) Object.assign(card, { now: { ...goal }, speed: still() });
     });

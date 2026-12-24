@@ -21,9 +21,16 @@ describe("page", () => {
   });
   it.each(TAPES.map((tape) => [tape.name, tape] as const))("%s has its own name and part on the label", (_, tape) => {
     expect(tape.songs.length).toBeGreaterThan(0);
-    const html = renderToString(<Cassette tape={tape} side="B" duration={200} moving={false} position={() => 80} />).replaceAll("<!-- -->", "");
+    const html = renderToString(<Cassette tape={tape} side="B" ending={false} duration={200} moving={false} position={() => 80} out />).replaceAll("<!-- -->", "");
     expect(html).toContain(tape.name);
     expect(html).toContain("Part B");
     expect(html).not.toMatch(/NaN|undefined/);
+  });
+  it("shows the tape in the shell only while it runs round the page", () => {
+    const draw = (out: boolean, at: number) => renderToString(<Cassette tape={TAPES[0]!} side="A" ending={!out} duration={200} moving={false} position={() => at} out={out} />);
+    expect(draw(true, 0)).not.toContain("strand-gone");
+    expect(draw(false, 0)).toContain("strand-gone");
+    // Drawn whole with either reel full, when the tape has the least room.
+    for (const at of [0, 100, 200]) expect(draw(true, at)).not.toMatch(/NaN/);
   });
 });

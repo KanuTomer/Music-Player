@@ -143,6 +143,53 @@ it("follows a media key that pauses and resumes YouTube", async () => {
   expect(player.state.playing).toBe(true);
 });
 
+it("never repeats a song because tapes were changed, not even after a reload", async () => {
+  let { player, SWAP_MS } = await open();
+  const heard: string[] = [];
+  for (let visit = 0; visit < 12; visit += 1) {
+    if (visit === 6) player = (await open()).player;
+    player.insert("rock");
+    await vi.advanceTimersByTimeAsync(SWAP_MS);
+    heard.push(player.state.song!.id);
+    player.next();
+    heard.push(player.state.song!.id);
+    player.insert("punk");
+    await vi.advanceTimersByTimeAsync(SWAP_MS);
+  }
+  expect(new Set(heard).size).toBe(24);
+});
+
+it("ignores the arrow keys while tapes change", async () => {
+  const { player } = await open();
+  player.toggle();
+  youtube(1);
+  player.insert(player.state.tape.id === "rock" ? "punk" : "rock");
+  const asked = calls.length;
+  player.seek(30);
+  expect(calls).toHaveLength(asked);
+});
+
+it("says so when YouTube is blocked, however often Play is pressed", async () => {
+  vi.stubGlobal("window", { ...window, YT: undefined });
+  const scripts: { onerror?: () => void }[] = [];
+  vi.stubGlobal("document", { createElement: () => ({}), head: { append: (script: object) => scripts.push(script) } });
+  const { player } = await open();
+  // The first script comes, but never the rest.
+  player.toggle();
+  await vi.advanceTimersByTimeAsync(9000);
+  expect(player.state).toMatchObject({ loading: true, notice: "" });
+  await vi.advanceTimersByTimeAsync(2000);
+  expect(player.state.notice).toContain("YouTube didn't load");
+  // Not even the first.
+  scripts[0]!.onerror!();
+  await vi.advanceTimersByTimeAsync(0);
+  player.insert(player.state.tape.id === "rock" ? "punk" : "rock");
+  await vi.advanceTimersByTimeAsync(5000);
+  player.toggle();
+  expect(player.state).toMatchObject({ playing: false, loading: false });
+  expect(player.state.notice).toContain("YouTube didn't load");
+});
+
 it("remembers the tape, song and place", async () => {
   const { player, SWAP_MS } = await open();
   player.insert("roadtrip");

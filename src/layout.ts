@@ -1,17 +1,24 @@
 // Where everything lies: the way the tape runs round the page, and where the songs hang from it.
 
-export type Kind = "wide" | "tall" | "short"; // desks and tablets on their side, phones upright, phones on their side
+type Kind = "wide" | "tall" | "short"; // desks and tablets on their side, phones upright, phones on their side
+
+type Point = [x: number, y: number];
+/** Where the tape meets the shell, which it does edge on, and where it lies flat on the page. */
+export type Turn = { shell: Point; flat: Point };
 
 export type Layout = {
   kind: Kind;
   h: number; // height of the page
-  /** The tape's way: up from the cassette, left across the top, down to the head. */
+  size: number; // how much larger the controls and cards are on a big monitor
+  /** The flat of the tape: up from the cassette, left across the top, down past the head and back. */
   path: string;
   top: number;
   left: number;
   right: number;
+  foot: number; // where it runs back under the wave
   bend: number; // radius of its corners
-  rollers: [number, number][];
+  turns: [leaving: Turn, returning: Turn];
+  rollers: Point[];
   head: { x: number; y: number };
   cassette: { x: number; y: number; width: number };
 };
@@ -19,41 +26,79 @@ export type Layout = {
 /** A cassette is this much lower than it is wide. */
 export const SHAPE = 638 / 1004;
 
-export function layOut(w: number, h: number): Layout {
-  const kind: Kind = w < h ? "tall" : h < 660 ? "short" : "wide";
-  let top: number, left: number, right: number, bend: number, head: Layout["head"], cassette: Layout["cassette"];
-  if (kind === "tall") {
-    // The controls take the foot of the screen, and the cassette lies just above them.
-    const width = Math.min(w * 0.62, h * 0.4);
-    [top, left, right, bend] = [34, 26, w - 26, 16];
-    cassette = { x: w - width + w * 0.05, y: h - TALL_FOOT - width * SHAPE * 0.94, width };
-    head = { x: Math.min(w * 0.17, 90), y: cassette.y + width * SHAPE * 0.36 };
-  } else if (kind === "short") {
-    [top, left, right, bend] = [h * 0.09, w * 0.06, w * 0.95, 18];
-    cassette = { x: w * 0.56, y: h * 0.52, width: w * 0.45 };
-    head = { x: w * 0.17, y: h * 0.45 };
-  } else {
-    [top, left, right, bend] = [h * 0.12, w * 0.075, w * 0.93, Math.min(34, h * 0.038)];
-    cassette = { x: w * 0.54, y: h * 0.58, width: w * 0.5 };
-    // Never so high that the lower row of songs hangs in front of it.
-    head = { x: w * 0.2, y: Math.max(h * 0.47, top + 292) };
-  }
-  const start = cassette.y + cassette.width * SHAPE * 0.3;
+const LEAN = (-3 * Math.PI) / 180; // how the cassette lies on the page, as in styles.css
+/** The rollers in the two corners by the open edge, in the cassette's own units, 1004 across: how far in, how far down, and their radius. */
+export const ROLLER = { in: 86, down: 84, r: 25 };
+/** The tape goes straight up from the outer side of the right one, and comes in level over the top of the left one. */
+export const EXIT = 1004 - ROLLER.in + ROLLER.r;
+export const ENTRY = ROLLER.down - ROLLER.r;
+/** Depths in the cassette, in 42nds of its width: how far away you are, and the near side of the tape. */
+export const EYE = 110;
+export const TAPE_NEAR = 1.7;
+
+/**
+ * The page round a cassette that lies with its open edge up, all of it in view. The tape makes a
+ * full round: out of the shell, across the top, down past the head, and straight back into its side.
+ * `ratio` is how many pixels of the screen make one of the page.
+ */
+export function layOut(w: number, h: number, ratio = 1): Layout {
+  const kind: Kind = w < h ? "tall" : h < 560 ? "short" : "wide";
+  const size = kind === "wide" ? Math.min(1.6, Math.max(1, Math.min(w / 1440, h / 900))) : 1;
+  const lean = Math.sin(-LEAN) / 2; // how far each end is out of level, for a width of 1
+  const [top, left, right, bend, width, y] = {
+    wide: () => {
+      const width = Math.min(w * 0.43, (h * 0.5) / (SHAPE + 2 * lean));
+      return [h * 0.12, w * 0.075, w * 0.955, Math.min(34, h * 0.038), width, h - width * (SHAPE + lean) - h * 0.02] as const;
+    },
+    tall: () => {
+      // The controls take the foot of the screen, and the cassette lies just above them.
+      const width = Math.min(w * 0.64, h * 0.4);
+      return [34, 26, w - Math.max(26, width * 0.09), 16, width, h - TALL_FOOT - width * SHAPE * 0.98] as const;
+    },
+    short: () => [h * 0.09, w * 0.06, w * 0.955, 18, (h * 0.53) / (SHAPE + lean), h * 0.4] as const,
+  }[kind]();
+
+  // The cassette is turned about its middle, and the tape lies deeper than the front of the shell.
+  const shrunk = EYE / (EYE + TAPE_NEAR);
+  const [halfWide, halfHigh] = [width / 2, (width * SHAPE) / 2];
+  const along = ((EXIT / 1004) * width - halfWide) * shrunk;
+  const above = halfHigh * shrunk;
+  const x = right - halfWide - Math.cos(LEAN) * along - Math.sin(LEAN) * above;
+  /** Where a point inside the cassette is on the page. */
+  const place = (across: number, down: number): Point => {
+    const [dx, dy] = [((across / 1004) * width - halfWide) * shrunk, ((down / 1004) * width - halfHigh) * shrunk];
+    return [x + halfWide + Math.cos(LEAN) * dx - Math.sin(LEAN) * dy, y + halfHigh + Math.sin(LEAN) * dx + Math.cos(LEAN) * dy];
+  };
+  const [out, into] = [place(EXIT, 0), place(4, ENTRY)];
+  const foot = Math.round(into[1]);
+  // The head never so low that it meets the spindle in the corner.
+  const head = { x: left, y: kind === "wide" ? Math.min(Math.max(h * 0.42, top + 236), foot - bend * 1.8 - 44) : kind === "tall" ? foot - bend - 42 : h * 0.3 };
+
+  // Flat from a whole pixel of the screen on, so that no seam shows.
+  const whole = (place: number) => Math.round(place * ratio) / ratio;
+  const long = kind === "wide" ? 120 : 34;
+  const turns: Layout["turns"] = [
+    { shell: out, flat: [right, whole(out[1] - Math.min(long, (out[1] - top - bend) * 0.5))] },
+    { shell: [into[0], foot], flat: [whole(into[0] - Math.min(long, (into[0] - left - bend) * 0.5)), foot] },
+  ];
   const corner = `A ${bend} ${bend} 0 0 0`;
   return {
     kind,
     h,
+    size,
     top,
     left,
     right,
+    foot,
     bend,
+    turns,
     head,
-    cassette,
-    path: `M ${right} ${start} V ${top + bend} ${corner} ${right - bend} ${top} H ${left + bend} ${corner} ${left} ${top + bend} V ${head.y - bend} ${corner} ${left + bend} ${head.y} H ${head.x}`,
+    cassette: { x, y, width },
+    path: `M ${right} ${turns[0].flat[1]} V ${top + bend} ${corner} ${right - bend} ${top} H ${left + bend} ${corner} ${left} ${top + bend} V ${foot - bend} ${corner} ${left + bend} ${foot} H ${turns[1].flat[0]}`,
     rollers: [
       [right - bend, top + bend],
       [left + bend, top + bend],
-      [left + bend, head.y - bend],
+      [left + bend, foot - bend],
     ],
   };
 }
@@ -61,7 +106,7 @@ export function layOut(w: number, h: number): Layout {
 /** Height of the controls on a phone held upright. */
 export const TALL_FOOT = 242;
 
-export type Hung = { x: number; y: number; drop: number; width: number; height?: number; low: boolean };
+export type Hung = { x: number; y: number; drop: number; width: number; height?: number };
 
 /**
  * Places the songs still to come. `waits` is how long until each starts, in seconds. Across the top
@@ -69,16 +114,16 @@ export type Hung = { x: number; y: number; drop: number; width: number; height?:
  * hangs lower, and stays there as the side plays. On a phone held upright they are stuck to the side
  * of the tape instead, the next one first.
  */
-export function hang(waits: number[], { kind, h, top, left, right, bend, cassette }: Layout, w: number, most = waits.length): Hung[] {
+export function hang(waits: number[], { kind, h, size, top, left, right, bend, cassette }: Layout, w: number, most = waits.length): Hung[] {
   const count = waits.length;
   if (!count) return [];
   if (kind === "tall") {
     const from = top + bend + 14;
     const step = Math.min(58, (cassette.y - 16 - from) / count);
     const width = Math.min(right - left - 40, 460);
-    return waits.map((_, index) => ({ x: right - 6 - width, y: from + index * step, drop: 0, width, height: step - 4, low: false }));
+    return waits.map((_, index) => ({ x: right - 6 - width, y: from + index * step, drop: 0, width, height: step - 4 }));
   }
-  const width = kind === "short" ? 122 : Math.max(118, Math.min(158, w * 0.104));
+  const width = kind === "short" ? 122 : size * Math.max(118, Math.min(158, w * 0.104));
   const from = left + bend + width / 2 + 34;
   const room = right - bend - width / 2 - 34 - from;
   const crowded = most * (width + 12) > room + width;
@@ -91,7 +136,7 @@ export function hang(waits: number[], { kind, h, top, left, right, bend, cassett
     free = x + least;
     // Counted from the last, so a song keeps its row when the one in front has gone.
     const low = crowded && (count - 1 - index) % 2 === 1;
-    const drop = kind === "short" ? (low ? 51 : 8) : low ? h * 0.125 : 14;
-    return { x: from + x, y: top + 6, drop, width, low };
+    const drop = kind === "short" ? (low ? 51 : 8) : low ? Math.max(h * 0.125, 20 + 66 * size) : 14;
+    return { x: from + x, y: top + 6, drop, width };
   });
 }

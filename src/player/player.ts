@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from "react";
-import { TAPES, tapeById, type Song, type Tape, type TapeId } from "../data/tapes";
+import { tapeById, type Song, type Tape, type TapeId } from "../data/tapes";
 import { Clock } from "./clock";
-import { advance, afterFailure, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
+import { advance, afterFailure, comeBack, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
 import { playSound } from "./sounds";
 import { createYouTube, type YouTubePlayer } from "./youtube";
 
 export type Side = "A" | "B";
 
-export type PlayerState = {
+type PlayerState = {
   tape: Tape;
   song: Song | undefined;
   list: Song[]; // the songs on this side, in the order they play
@@ -24,6 +24,9 @@ export type PlayerState = {
   notice: string;
 };
 
+/** How far each of the other tapes has got, so that none starts over when it goes back in. */
+type Shelf = Partial<Record<TapeId, Queue>>;
+
 type Saved = Partial<{
   tape: TapeId;
   song: string;
@@ -31,18 +34,19 @@ type Saved = Partial<{
   side: Side;
   used: number;
   queue: Queue;
+  shelf: Shelf;
 }>;
 
 const KEY = "sidetape";
 const HICCUP_MS = 700; // a gap in the sound shorter than this isn't worth stopping the page for
 const PREPARE_AFTER = 4; // seconds into a song, so its own beginning is fetched first
 /*
- * The order of a change: the wave is drawn back into the head, the tape winds back into the cassette,
- * the cassettes change, the new tape runs out to the head, and out of that comes the new wave. The
- * wave keeps time by these; the tape and the cassettes move in styles.css.
+ * The order of a change: the wave is drawn back into the head, the tape runs on to its end and into
+ * the cassette, the cassettes change, the new tape runs out past the head, and out of that comes the
+ * new wave. The wave keeps time by these; the tape and the cassettes move in styles.css.
  */
 export const WAVE_IN_MS = 360;
-export const TAPE_OUT_MS = 750; // from the cassette to the head
+export const TAPE_OUT_MS = 750; // round the page
 export const WAVE_OUT_MS = 1100;
 export const SWAP_OUT_MS = 1180; // the old cassette is gone
 export const SWAP_MS = 2080;
@@ -51,6 +55,7 @@ const SWAP_LANDING = 0.89;
 export const FLIP_MS = 2050;
 /** When the turned cassette lands, as a share of the turn. Matches the animation in styles.css. */
 const LANDING = 0.867;
+const NO_YOUTUBE = "YouTube didn't load. Check your connection or ad blocker, then reload.";
 /** One side of the tape holds half an hour. */
 export const SIDE_SECONDS = 30 * 60;
 
@@ -66,6 +71,7 @@ class Player {
   private listeners = new Set<() => void>();
   private youtube: YouTubePlayer | undefined;
   private queue: Queue;
+  private shelf: Shelf;
   private onBackup = false;
   private failures = 0;
   private clock = new Clock();
@@ -77,6 +83,7 @@ class Player {
   private hiccup = 0;
   private reloaded = false;
   private started = false;
+  private blocked = false; // YouTube didn't load at all
   private wanted: TapeId | undefined; // chosen while the player was busy with a tape
   state: PlayerState;
 
@@ -85,6 +92,7 @@ class Player {
     const tape = tapeById(saved.tape);
     const known = tape.songs.findIndex((song) => song.id === saved.song);
     this.queue = restoreQueue(saved.queue, tape.songs.length, known) ?? makeQueue(tape.songs.length, known >= 0 ? known : undefined);
+    this.shelf = { ...saved.shelf };
     const song = tape.songs[this.queue.order[this.queue.at]!];
     const used = Math.max(0, Number(saved.used) || 0);
     this.state = {
@@ -120,7 +128,7 @@ class Player {
     const { tape, song, seconds, side, used } = this.state;
     this.savedAt = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, side, used, queue: this.queue }));
+      localStorage.setItem(KEY, JSON.stringify({ tape: tape.id, song: song?.id, seconds, side, used, queue: this.queue, shelf: this.shelf }));
     } catch {
       // Private windows can refuse storage. Playing still works.
     }
@@ -134,7 +142,6 @@ class Player {
     // The second half of a change, with no tape to take out first.
     if (this.state.opening) window.setTimeout(() => this.set({ opening: false }), SWAP_MS - SWAP_OUT_MS);
     createYouTube(host, {
-      onReady: () => undefined,
       onState: (state) => {
         window.clearTimeout(this.hiccup);
         if (state === "cued") {
@@ -155,10 +162,14 @@ class Player {
     }).then(
       (youtube) => {
         this.youtube = youtube;
+        this.waitingSince = 0;
         youtube.setVolume(100); // YouTube remembers an older one
         this.load(this.state.seconds);
       },
-      () => this.set({ playing: false, loading: false, notice: "YouTube didn't load. Check your connection or ad blocker, then reload." }),
+      () => {
+        this.blocked = true;
+        this.set({ playing: false, loading: false, notice: NO_YOUTUBE });
+      },
     );
   }
 
@@ -194,16 +205,22 @@ class Player {
   /**
    * A load that YouTube has dropped is asked for once more, and after that the listener is told. One
    * that is still coming in gets more time, because asking again would throw away what is here.
+   * An ad blocker can also keep YouTube itself from ever arriving, without a word.
    */
   private checkStalled() {
     const { playing, loading, changing, seconds } = this.state;
-    if (!this.youtube || !playing || !loading || changing) {
+    if (!playing || !loading || changing) {
       this.waitingSince = 0;
       this.reloaded = false;
       return;
     }
     this.waitingSince ||= Date.now();
-    if (Date.now() - this.waitingSince < (this.youtube.getPlayerState() === 3 ? 15000 : this.reloaded ? 8000 : 5000)) return;
+    const waited = Date.now() - this.waitingSince;
+    if (!this.youtube) {
+      if (waited > 10000 && !this.state.notice) this.set({ notice: NO_YOUTUBE });
+      return;
+    }
+    if (waited < (this.youtube.getPlayerState() === 3 ? 15000 : this.reloaded ? 8000 : 5000)) return;
     this.waitingSince = Date.now();
     if (this.reloaded) this.set({ notice: "YouTube is taking a long time. Try Next, or check your connection." });
     this.reloaded = true;
@@ -256,6 +273,7 @@ class Player {
 
   toggle = () => {
     if (!this.state.song) return;
+    if (this.blocked) return this.set({ notice: NO_YOUTUBE });
     if (this.state.playing) {
       this.pausedAt = Date.now();
       this.set({ seconds: this.position(), playing: false, loading: false });
@@ -310,6 +328,7 @@ class Player {
   };
 
   seek = (seconds: number) => {
+    if (this.state.changing) return;
     const to = Math.min(Math.max(0, seconds), Math.max(0, this.state.duration - 1));
     this.set({ seconds: to });
     if (this.state.playing) this.youtube?.seekTo(to, true);
@@ -334,8 +353,10 @@ class Player {
       playSound("tape");
       window.setTimeout(() => {
         this.failures = 0;
+        this.shelf[this.state.tape.id] = this.queue;
         this.set({ tape, changing: false, arriving: null, side: "A", used: 0 });
-        this.show(makeQueue(tape.songs.length));
+        const left = restoreQueue(this.shelf[tape.id], tape.songs.length);
+        this.show(left ? comeBack(left) : makeQueue(tape.songs.length));
         this.changeToWanted();
       }, SWAP_MS - landing);
     }, landing);
@@ -346,9 +367,7 @@ class Player {
     this.wanted = undefined;
     if (id) this.insert(id);
   }
-
 }
 
 export const player = new Player();
 export const usePlayer = () => useSyncExternalStore(player.subscribe, player.snapshot, player.snapshot);
-export { TAPES };

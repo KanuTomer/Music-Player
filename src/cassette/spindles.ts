@@ -33,13 +33,11 @@ export function useSpindles(free: boolean) {
     };
   }, [free]);
 
-  const hubs = useRef<Turned>([0, 0]); // where the hubs of the tape in the player are
   const onTurn = (now: Turned) => {
-    hubs.current = now;
     if (loose.current) return;
     // Straight from the hubs, so they can never drift apart; whole teeth keep it from jumping.
     angles.current = now.map((hub, index) => hub + Math.round((angles.current[index]! - hub) / 60) * 60);
     draw();
   };
-  return { left, right, hubs, onTurn };
+  return { left, right, onTurn };
 }

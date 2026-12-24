@@ -1,5 +1,5 @@
 // The player's display: a two-line fluorescent dot matrix with a spectrum meter, as on an old hi-fi.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { player, usePlayer } from "./player/player";
 import { onFrame } from "./frames";
 import { loadTrack, type BeatTrack } from "./wave/beats";
@@ -23,6 +23,7 @@ const GAP = 18; // empty columns between two rounds
 const STEPS = ROWS / 2;
 const CELL = 6; // columns to a letter
 const CELL_MS = 30; // time the sweep takes to rewrite one
+const BLEED = 26; // room around the dots for their glow, in pixels of the page
 const SHADES = 5; // steps in which a dot goes out
 
 /** A line of text as columns of dots. Accents are dropped, and so is what the display has no shape for. */
@@ -89,9 +90,10 @@ export function Display({ light }: { light: readonly [string, string] }) {
       waiting = loading ? waiting + seconds : 0;
 
       const ratio = window.devicePixelRatio || 1;
-      const width = Math.round(element.clientWidth * ratio);
-      const height = Math.round(element.clientHeight * ratio);
-      if (element.width !== width || element.height !== height) Object.assign(element, { width, height });
+      const bleed = Math.round(BLEED * ratio);
+      const [whole, tall] = [Math.round(element.clientWidth * ratio), Math.round(element.clientHeight * ratio)];
+      if (element.width !== whole || element.height !== tall) Object.assign(element, { width: whole, height: tall });
+      const [width, height] = [whole - 2 * bleed, tall - 2 * bleed]; // of the dots
       // Whole screen pixels to a dot, so that every dot is the same.
       const pitch = Math.max(2, Math.floor(height / ROWS));
       const dot = pitch - Math.max(1, Math.round(pitch * 0.24));
@@ -165,7 +167,9 @@ export function Display({ light }: { light: readonly [string, string] }) {
       if (made === shown) return;
       shown = made;
       const [hotter, usual] = colours.current;
-      context.clearRect(0, 0, width, height);
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, whole, tall);
+      context.translate(bleed, bleed);
       paint(off, usual, 0.055);
       paint(faint, hotter, 0.08);
       lit.forEach((shades, line) =>
@@ -181,7 +185,7 @@ export function Display({ light }: { light: readonly [string, string] }) {
 
   return (
     <div className="screen" title={song ? `${title}, ${under}` : undefined}>
-      <canvas ref={canvas} aria-hidden="true" />
+      <canvas ref={canvas} style={{ "--bleed": `${BLEED}px` } as CSSProperties} aria-hidden="true" />
       <p className="spoken" role="status">{`${title}, ${under}`}</p>
     </div>
   );

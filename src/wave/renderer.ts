@@ -108,8 +108,10 @@ class Strip {
   data = new Float32Array(STRIDE * 1024);
   used = 0;
 
-  add(points: Float32Array, strength: Float32Array, half: number, soft: number, [r, g, b]: Rgb, alpha: number) {
-    const count = points.length / 2;
+  /** Adds a line through `points`, or through one in so many of them. */
+  add(points: Float32Array, strength: Float32Array, half: number, soft: number, [r, g, b]: Rgb, alpha: number, every = 1) {
+    const last = points.length / 2 - 1;
+    const count = Math.floor(last / every) + 1;
     const needed = this.used + (count + 1) * 2 * STRIDE;
     if (needed > this.data.length) {
       const larger = new Float32Array(needed * 2);
@@ -117,9 +119,9 @@ class Strip {
       this.data = larger;
     }
     const reach = half + soft * 0.5;
-    for (let k = 0; k < count; k += 1) {
-      const before = Math.max(0, k - 1) * 2;
-      const after = Math.min(count - 1, k + 1) * 2;
+    for (let k = 0; k <= last; k += every) {
+      const before = Math.max(0, k - every) * 2;
+      const after = Math.min(last, k + every) * 2;
       const dx = points[after]! - points[before]!;
       const dy = points[after + 1]! - points[before + 1]!;
       const length = Math.hypot(dx, dy) || 1;
@@ -132,7 +134,7 @@ class Strip {
       if (k === 0) this.push(x - nx, y - ny, -reach, half, soft, r * a, g * a, b * a, a);
       this.push(x - nx, y - ny, -reach, half, soft, r * a, g * a, b * a, a);
       this.push(x + nx, y + ny, reach, half, soft, r * a, g * a, b * a, a);
-      if (k === count - 1) this.push(x + nx, y + ny, reach, half, soft, r * a, g * a, b * a, a);
+      if (k + every > last) this.push(x + nx, y + ny, reach, half, soft, r * a, g * a, b * a, a);
     }
   }
 

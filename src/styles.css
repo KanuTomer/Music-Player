@@ -7,6 +7,25 @@
   background: #050506;
 }
 
+/* Declared as colours, so that they can fade. */
+@property --light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+
+@property --plastic {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+
+@property --stripe {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -40,6 +59,9 @@ button {
 /* Layers, from the bottom: YouTube, the dark (-1), the light and then the songs (1), the tape and its
    spindles (2), the head (3), the cassette (4) and the controls (5). Sizes come from layout.ts. */
 .page {
+  --ribbon: 15px;
+  /* One colour gives way to the next. */
+  transition: --light 0.7s, --plastic 0.7s, --stripe 0.7s;
   position: fixed;
   inset: 0;
   overflow: clip; /* not hidden, which focus can still scroll */
@@ -116,76 +138,114 @@ button {
   height: 100%;
 }
 
+/* The tape only ever runs one way: off the right reel, round the page and onto the left one. When it
+   goes, the right reel runs empty and the loose end follows the rest round, before the cassette moves.
+
+   Iron oxide on clear film, some 17 thousandths of a millimetre thick: brown, and just thin enough
+   for a bright light to show through. */
 .ribbon {
   fill: none;
-  stroke: #30231d;
-  stroke-width: var(--ribbon, 15px);
-  stroke-dasharray: 1 1;
-  transition: stroke-dashoffset 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  stroke: rgb(66 38 24 / 0.6);
+  stroke-width: var(--ribbon);
+  stroke-dasharray: 1.02 1.1; /* a little over the whole of it, or it ends just short */
+  animation: run-out 0.75s cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }
 
-.ribbon-lit {
-  stroke-width: calc(var(--ribbon, 15px) * 0.73);
-}
-
-/* A shadow made of two strokes. A blurred one costs more to draw than everything else. */
-.ribbon-shade,
-.ribbon-shade-wide {
-  stroke: rgb(0 0 0 / 0.28);
-  stroke-width: calc(var(--ribbon, 15px) + 1px);
+.ribbon-shade {
+  stroke: rgb(0 0 0 / 0.07);
   translate: 0 5px;
 }
 
-.ribbon-shade-wide {
-  stroke: rgb(0 0 0 / 0.16);
-  stroke-width: calc(var(--ribbon, 15px) + 8px);
-}
-
-.marks {
+.glints {
   transition: opacity 0.2s 0.5s;
 }
 
-.marks i {
+.glints svg {
   position: absolute;
   top: 0;
   left: 0;
-  width: 26px;
-  height: calc(var(--ribbon, 15px) * 0.73);
-  background: rgb(255 226 200 / 0.045);
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  opacity: 0.13;
+  stroke-width: var(--ribbon);
   will-change: transform;
-}
-
-/* Short enough for the tighter bends. */
-.page:not([data-kind="wide"]) .marks i {
-  width: 9px;
 }
 
 .page:not([data-kind="wide"]) {
   --ribbon: 9px;
 }
 
-/* Wound back in before the cassette moves. */
 .line-in .ribbon {
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.45s 0.28s cubic-bezier(0.5, 0, 0.6, 1);
+  animation: none;
+  stroke-dashoffset: -1.02;
+  transition: stroke-dashoffset 0.45s 0.3s cubic-bezier(0.4, 0, 0.7, 1);
 }
 
-.line-in .marks {
+@keyframes run-out {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+.line-in .glints {
   opacity: 0;
-  transition: opacity 0.1s;
+  transition: opacity 0.14s 0.2s;
+}
+
+/* Right outside the shell and inside it. Out of the right reel first, and off the left one last. */
+.twist {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.strand,
+.twist {
+  animation: tape-here 0.1s backwards;
+}
+
+.strand-take {
+  animation-delay: 0.74s;
+}
+
+.twist-in {
+  animation-delay: 0.68s;
+}
+
+.strand-gone,
+.twist[data-there="false"] {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.06s 0.26s;
+}
+
+.twist-out[data-there="false"] {
+  transition-delay: 0.3s;
+}
+
+.twist-in[data-there="false"] {
+  transition-delay: 0.73s;
+}
+
+.strand-take.strand-gone {
+  transition-delay: 0.78s;
+}
+
+@keyframes tape-here {
+  from {
+    opacity: 0;
+  }
 }
 
 .roller {
   position: absolute;
   border-radius: 50%;
-  box-shadow: 0 6px 9px rgb(0 0 0 / 0.55);
-  animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
+  box-shadow: 0 5px 12px rgb(0 0 0 / 0.3);
 }
 
 .roller svg {
@@ -194,51 +254,68 @@ button {
   will-change: transform;
 }
 
+/* The spindles: tinted discs you can see the tape through, with real holes in them. */
 .spool {
-  fill: var(--plastic);
+  fill: color-mix(in srgb, var(--plastic) 55%, transparent);
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1.2;
 }
 
 .spool-hole {
-  fill: #0c0c0e;
+  fill: rgb(0 0 0 / 0.42);
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 0.8;
 }
 
+/* A block of the same plastic, on steel pins, that the tape runs past. What it reads leaves on the
+   other side as light. */
 .head {
   position: absolute;
   z-index: 3;
-  width: 40px;
-  height: 74px;
-  translate: -8px -50%;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #8b8d93, #e4e5e8 30%, #a6a8ad 62%, #595b61);
+  width: 54px;
+  height: 78px;
+  translate: -20px -50%;
+  border-radius: 7px;
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05) 34%, rgb(255 255 255 / 0.14) 35%, transparent 60%), color-mix(in srgb, var(--plastic) 40%, transparent);
   box-shadow:
-    0 0 0 1px #000,
-    8px 12px 22px rgb(0 0 0 / 0.7);
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.42),
+    inset 0 0 0 5px color-mix(in srgb, var(--plastic) 38%, transparent),
+    6px 10px 20px rgb(0 0 0 / 0.32);
 }
 
 .head::before,
 .head::after {
   content: "";
   position: absolute;
-  left: 14px;
-  width: 11px;
-  height: 11px;
+  left: 35px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #46484d;
-  box-shadow: inset 1px 1px 2px #000;
+  background: linear-gradient(135deg, #d5d6da, #5d5e63);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
 }
 
 .head::before {
-  top: 7px;
+  top: 12px;
 }
 
 .head::after {
-  bottom: 7px;
+  bottom: 12px;
 }
 
+/* From a point on the tape to the edge of the block, where the wave begins. */
 .head i {
   position: absolute;
-  inset: 27px 0;
-  background: linear-gradient(90deg, #2a2b2e, var(--light));
+  inset: calc(50% - 7px) 0 calc(50% - 7px) 20px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--light) 75%, transparent) 45%, color-mix(in srgb, var(--light) 40%, #fff));
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transition: opacity 0.2s 0.6s;
+}
+
+/* Dark while no tape runs past it. */
+.line-in ~ .head i {
+  opacity: 0;
+  transition: opacity 0.15s;
 }
 
 .page:not([data-kind="wide"]) .head {
@@ -297,32 +374,40 @@ button {
   -webkit-line-clamp: 2;
 }
 
+/* The songs: gel in the colour of the tape, written on in white. */
+.paper,
+.flag {
+  color: #fff;
+  background: color-mix(in srgb, color-mix(in srgb, var(--plastic) 44%, #0a0a0d) 80%, transparent);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 6px 16px rgb(0 0 0 / 0.28);
+}
+
 .paper {
-  height: 66px;
-  padding: 11px 10px 0;
-  color: #1b1b1e;
-  background: linear-gradient(var(--stripe) 5px, #f3f0e6 5px);
-  border-radius: 3px;
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+  height: calc(66px * var(--size));
+  padding: calc(7px * var(--size)) calc(10px * var(--size)) 0;
+  border-top: calc(5px * var(--size)) solid color-mix(in srgb, var(--stripe) 88%, transparent);
 }
 
 .paper span {
-  font-size: 14px;
+  font-size: calc(14px * var(--size));
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.01em;
 }
 
 .paper small {
-  margin-top: 3px;
-  font-size: 12px;
+  margin-top: calc(3px * var(--size));
+  font-size: calc(12px * var(--size));
   line-height: 1.2;
-  opacity: 0.68;
+  opacity: 0.82;
 }
 
 /* On phones there is only room for the words. */
-.page.page:not([data-kind="wide"]) .hung li::before,
-.page.page:not([data-kind="wide"]) .hung li::after {
+.page:not([data-kind="wide"]) .hung li::before {
   display: none;
 }
 
@@ -330,10 +415,6 @@ button {
   overflow: hidden;
   padding: 5px 8px;
   font: 600 12.5px/1.15 "Archivo Variable", sans-serif;
-  color: #1b1b1e;
-  background: #f3f0e6;
-  border-radius: 3px;
-  box-shadow: 0 4px 9px rgb(0 0 0 / 0.45);
 }
 
 .flag span,
@@ -344,10 +425,10 @@ button {
 
 .flag small {
   font-size: 0.88em;
-  opacity: 0.72;
+  opacity: 0.82;
 }
 
-.page.page[data-kind="tall"] .flag {
+.page[data-kind="tall"] .flag {
   top: 0;
   display: flex;
   align-items: center;
@@ -375,10 +456,11 @@ button {
   rotate: -3deg;
 }
 
-/* The spindles stay when the cassette goes. */
+/* The spindles stay when the cassette goes. They stand as deep in it as the reels are. */
 .spindles {
   position: absolute;
   inset: 0;
+  transform: scale(var(--in));
 }
 
 .spindles > svg:first-child {
@@ -411,31 +493,64 @@ button {
   }
 }
 
-.cassette {
+/* The cassette is a solid: 100 x 64 x 12 mm. Every layer of it lies at its own depth, whether it lies
+   still or turns over, which it does about its own middle, so either side ends up where the other was. */
+.lift,
+.turn {
+  --deep: calc(5 * var(--em));
   position: relative;
 }
 
-.cassette > svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.lift,
+.turn,
+.cassette {
+  transform-style: preserve-3d;
 }
 
-/* The hubs lie over the cassette on their own, so turning them doesn't redraw it. */
-.window {
+/* Black under it would show through, so its shadow lies only round it. It goes with the cassette when
+   tapes change, and stays on the desk while one turns over. */
+.turn {
+  transform-origin: 50% 50% calc(-0.5 * var(--deep));
+  border-radius: calc(1.1 * var(--em));
+}
+
+.turn,
+.deck-open::before {
+  box-shadow:
+    0 0 60px color-mix(in srgb, var(--plastic) 16%, transparent),
+    10px 24px 44px rgb(0 0 0 / 0.42);
+}
+
+.cassette {
+  position: relative;
+  aspect-ratio: 1004 / 638;
+}
+
+.ply,
+.hubs {
   position: absolute;
-  top: 30.721%;
-  left: 11.155%;
-  width: 77.689%;
-  height: 29.467%;
-  overflow: hidden;
-  border-radius: calc(0.42 * var(--em));
+  inset: 0;
+  transform: translateZ(calc(var(--depth) * -1 * var(--em)));
 }
 
+.ply {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ink,
+.ink-back {
+  backface-visibility: hidden;
+}
+
+.ink-back {
+  transform: translateZ(calc(var(--depth) * -1 * var(--em))) rotateY(180deg);
+}
+
+/* The hubs lie on their own, so turning them doesn't redraw the rest. */
 .hub {
   position: absolute;
-  top: -6.383%;
-  width: 27.179%;
   overflow: visible;
   will-change: transform;
 }
@@ -452,28 +567,9 @@ button {
   font-stretch: 112%;
 }
 
-/* The cassette as a solid: 100 x 64 x 12 mm. It turns about its own middle, so either side ends
-   up exactly where the other was. */
-.lift,
-.turn {
-  --deep: calc(5 * var(--em));
-  position: relative;
-}
-
-.turn {
-  border-radius: calc(1.1 * var(--em));
-  box-shadow: 14px 26px 34px rgb(0 0 0 / 0.7);
-}
-
 /* ---- Turning over ----
-   The cassette is a solid: 100 x 64 x 12 mm. It turns about its own middle, so either side ends up
-   exactly where the other was. First the tape winds back in (up to 30%), and only then does the
-   cassette rise. It lands at 84%, when the player makes its clunk (see player.ts). */
-.deck-open .lift,
-.deck-open .turn {
-  transform-style: preserve-3d;
-}
-
+   First the tape runs out (up to 30%), and only then does the cassette rise. It lands at 84%, when the
+   player makes its clunk (see player.ts). */
 /* Nearly always: up a little, half a turn, and back down. */
 .deck-open .lift {
   animation: lift-calm 1.7s 0.35s both;
@@ -481,7 +577,6 @@ button {
 
 .deck-open .turn {
   box-shadow: none;
-  transform-origin: 50% 50% calc(-0.5 * var(--deep));
   animation: turn-calm 1.7s 0.35s both;
 }
 
@@ -494,48 +589,20 @@ button {
   animation-name: tumble-clear;
 }
 
-/* Its shadow stays in the well, and softens as the cassette rises. */
+/* Its shadow stays in the well, and is gone while the cassette is up. */
 .deck-open::before {
   content: "";
   position: absolute;
   width: calc(42 * var(--em));
   height: calc(26.7 * var(--em));
   border-radius: calc(1.1 * var(--em));
-  background: #000;
-  filter: blur(calc(2.2 * var(--em)));
   animation: ground 1.7s 0.35s both;
 }
 
-/* Each face shows from its own side only. Otherwise the far hub's teeth show through the near one. */
-.deck-open .face {
-  backface-visibility: hidden;
-}
-
-.face-back {
-  position: absolute;
-  inset: 0;
-  transform: translateZ(calc(-1 * var(--deep))) rotateY(180deg);
-}
-
-/* Rounded layers fill the body, so the corners are solid from any angle. */
-.slab {
-  position: absolute;
-  border-radius: calc(1.1 * var(--em));
-  inset: 0.5px;
-  /* Two halves, each with the hole of its hub, so you can see through the cassette there. */
-  --inside: color-mix(in srgb, var(--plastic) 78%, #000);
-  --hole: calc(2.4 * var(--em));
-  background:
-    radial-gradient(circle at 57.4% 45.5%, transparent var(--hole), #121113 calc(var(--hole) + 0.5px) calc(var(--hole) + 0.7 * var(--em)), var(--inside) calc(var(--hole) + 0.7 * var(--em) + 0.5px)) 0 0 / 50.1% 100% no-repeat,
-    radial-gradient(circle at 42.6% 45.5%, transparent var(--hole), #121113 calc(var(--hole) + 0.5px) calc(var(--hole) + 0.7 * var(--em)), var(--inside) calc(var(--hole) + 0.7 * var(--em) + 0.5px)) 100% 0 / 50.1% 100% no-repeat;
-  transform: translateZ(calc(var(--deep) * (var(--layer) + 1) / -24));
-}
-
+/* The sides, with the seam between the two halves. */
 .edge {
   position: absolute;
-  background:
-    linear-gradient(transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
-    color-mix(in srgb, var(--plastic) 82%, #000);
+  background: linear-gradient(var(--along, 180deg), transparent 48%, rgb(255 255 255 / 0.16) 48% 52%, transparent 52%), color-mix(in srgb, var(--plastic) 30%, transparent);
 }
 
 .edge-top,
@@ -547,40 +614,22 @@ button {
   transform: rotateX(-90deg);
 }
 
-/* Two small tabs that stop a recording from being wiped. */
 .edge-top {
   top: 0;
-  background:
-    linear-gradient(90deg, transparent 5%, #0b0b0c 5% 9%, transparent 9% 91%, #0b0b0c 91% 95%, transparent 95%) 0 30% / 100% 40% no-repeat,
-    linear-gradient(transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
-    color-mix(in srgb, var(--plastic) 90%, #fff);
 }
 
-/* The openings where the tape meets the player's head. */
 .edge-bottom {
   top: 100%;
-  background:
-    linear-gradient(90deg, transparent 17%, #0b0b0c 17% 27%, transparent 27% 32%, #0b0b0c 32% 41%, transparent 41% 43%, #0b0b0c 43% 57%, transparent 57% 59%, #0b0b0c 59% 68%, transparent 68% 73%, #0b0b0c 73% 83%, transparent 83%) 0 50% / 100% 56% no-repeat,
-    color-mix(in srgb, var(--plastic) 70%, #000);
-}
-
-.edge-bottom::after {
-  content: "";
-  position: absolute;
-  inset: 44% 17%;
-  background: #6b4632;
 }
 
 .edge-left,
 .edge-right {
+  --along: 90deg;
   top: calc(1 * var(--em));
   bottom: calc(1 * var(--em));
   width: var(--deep);
   transform-origin: 0 50%;
   transform: rotateY(90deg);
-  background:
-    linear-gradient(90deg, transparent 47%, rgb(0 0 0 / 0.55) 47% 53%, transparent 53%),
-    color-mix(in srgb, var(--plastic) 74%, #000);
 }
 
 .edge-left {
@@ -663,17 +712,14 @@ button {
 
 @keyframes ground {
   0%,
-  9%,
-  84%,
+  26%,
+  86%,
   100% {
-    opacity: 0.75;
-    filter: blur(8px);
-    transform: translateY(6px);
+    opacity: 1;
   }
-  48% {
-    opacity: 0.35;
-    filter: blur(26px);
-    transform: translateY(20px) scale(0.82);
+  40%,
+  70% {
+    opacity: 0;
   }
 }
 
@@ -692,10 +738,19 @@ button {
   position: relative;
 }
 
+/* Larger than the dots on it, so that their glow is not cut off. */
 .screen canvas {
+  --tall: 10vh;
   display: block;
-  width: 100%;
-  height: 10vh;
+  width: calc(100% + 2 * var(--bleed));
+  height: calc(var(--tall) + 2 * var(--bleed));
+  margin: calc(-1 * var(--bleed));
+  pointer-events: none;
+}
+
+.keys,
+.tabs {
+  zoom: var(--size); /* larger on a big monitor */
 }
 
 .keys {
@@ -710,6 +765,12 @@ button {
   place-items: center;
   min-width: 52px;
   height: 48px;
+  color: rgb(255 255 255 / 0.88);
+  transition: color 0.2s, scale 0.12s;
+}
+
+.key:active {
+  scale: 0.9;
 }
 
 .symbol {
@@ -735,30 +796,70 @@ button {
   gap: 10px;
 }
 
+/* A thin bar of the tape's plastic over each name. The one that's in has light in it. */
 .tabs button {
+  position: relative;
   flex: 1 1 auto;
   height: 38px;
+  padding-top: 5px;
   font-size: 14px;
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
-  color: rgb(243 240 230 / 0.68);
-  border-top: 3px solid color-mix(in srgb, var(--stripe) 60%, transparent);
-  transition: color 0.2s, border-color 0.2s;
+  color: rgb(255 255 255 / 0.66);
+  transition: color 0.2s;
+}
+
+.tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%), color-mix(in srgb, var(--stripe) 50%, transparent);
+  transition: background 0.25s, box-shadow 0.25s;
 }
 
 .tabs button[aria-pressed="true"] {
   color: #fff;
-  border-color: var(--stripe);
-  border-top-width: 6px;
   cursor: default;
 }
 
+.tabs button[aria-pressed="true"]::before {
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12) 60%), var(--stripe);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--stripe) 60%, transparent);
+}
+
 @media (hover: hover) {
-  .tabs button:hover {
+  .tabs button[aria-pressed="false"]:hover {
     color: #fff;
-    border-color: var(--stripe);
   }
+
+  .tabs button[aria-pressed="false"]:hover::before {
+    background: linear-gradient(rgb(255 255 255 / 0.35), transparent 55%), color-mix(in srgb, var(--stripe) 85%, transparent);
+  }
+
+  .key:hover {
+    color: #fff;
+  }
+}
+
+/* The wave passes behind the controls, so they get some dark of their own. */
+.desk::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: -60px;
+  left: -3080px;
+  width: calc(100% + 80px);
+  z-index: -1;
+  /* Only its shadow is on the page, for the soft edges. A mask would be worked out for every picture. */
+  box-shadow: 3000px 0 54px 16px rgb(6 6 8 / var(--dark, 0.64));
+}
+
+/* On phones the wave runs right behind them. */
+.page:not([data-kind="wide"]) .desk {
+  --dark: 0.8;
 }
 
 /* Phones held upright: the controls take the foot of the screen. */
@@ -771,7 +872,7 @@ button {
 }
 
 .page[data-kind="tall"] .screen canvas {
-  height: 42px;
+  --tall: 42px;
 }
 
 .page:not([data-kind="wide"]) .tabs {
@@ -787,7 +888,7 @@ button {
 }
 
 .page[data-kind="short"] .screen canvas {
-  height: 36px;
+  --tall: 36px;
 }
 
 .page[data-kind="short"] .key {

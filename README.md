@@ -1,14 +1,14 @@
 # Sidetape
 
-A personal music player made of six cassettes, one for each of my playlists. Put a tape in and it runs out of the cassette, round the page with the coming songs hanging from it, through the playback head, and out the other side as light that moves with the music.
+A personal music player made of six cassettes, one for each of my playlists. Put a tape in and it runs off one reel, round the page with the coming songs hanging from it, past the playback head, where it turns into light that moves with the music, and back onto the other reel. The cassette is clear plastic, so you can see all of that happen.
 
-(Sidetape is a working title.)
+**[sidetape.vercel.app](https://sidetape.vercel.app)**
 
 ## Playing
 
 - **Tapes:** Shoegaze, Punk, Alt/Indie Rock, Rock, Study/Vibe and Road Trip, 475 songs between them. Each has its own colour and its own kind of wave.
 - **Sides:** a side holds about 30 minutes, counting songs you skip. Then the cassette turns over by itself. About one time in ten it tumbles through the air instead.
-- **Order:** always shuffled. The page remembers the tape, the side and your place in the song.
+- **Order:** always shuffled. A tape plays every song once before any comes round again, also when you change tapes in between. The page remembers the tape, the side and your place in the song.
 - **Keys:** space plays and pauses, the left and right arrows move five seconds.
 - **Phones:** the page has a layout of its own, upright or sideways.
 
@@ -39,9 +39,9 @@ See [import/README.md](import/README.md). The finished list is `src/data/songs.j
 |---|---|
 | `src/data/tapes.ts` | Names, colours and wave motion of the tapes |
 | `src/App.tsx`, `src/styles.css` | The page |
-| `src/layout.ts` | Where everything lies, on every size of screen |
+| `src/layout.ts`, `src/way.ts` | Where everything lies on every size of screen, and the way the tape runs |
 | `src/Queue.tsx`, `src/Line.tsx`, `src/Display.tsx` | The song cards, the tape on its way, the dot display |
-| `src/Deck.tsx`, `src/cassette/` | The cassette, drawn to real measurements, and how it turns |
+| `src/Deck.tsx`, `src/cassette/` | The cassette, in layers at their real depth, and how it turns |
 | `src/frames.ts` | The one clock everything that moves shares, to spare the graphics chip |
 | `src/wave/` | The wave and its light, in WebGL |
 | `src/player/` | Playing, shuffling, sides and tape sounds |
