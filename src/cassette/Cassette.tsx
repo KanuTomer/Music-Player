@@ -25,9 +25,6 @@ function Pack({ x, radius }: { x: number; radius: number }) {
   return (
     <g>
       <circle cx={x} cy={HUB_Y} r={radius} fill="url(#pack)" />
-      {Array.from({ length: Math.floor((radius - 112) / 9) }, (_, index) => (
-        <circle key={index} cx={x} cy={HUB_Y} r={radius - 5 - index * 9} fill="none" stroke="#000" strokeOpacity={index % 3 ? 0.13 : 0.26} strokeWidth="1.6" />
-      ))}
       {[-0.75, 2.39].map((angle) => (
         <g key={angle} fill="#ffe9d6">
           <path d={shine(angle, 0.62)} fillOpacity="0.045" />
@@ -50,13 +47,6 @@ function Hub({ x, tape, ref }: { x: number; tape: Tape; ref: Ref<SVGGElement> })
           fillRule="evenodd"
           d={`M ${x - 106} ${HUB_Y} a 106 106 0 1 0 212 0 a 106 106 0 1 0 -212 0 Z M ${x - 52} ${HUB_Y} a 52 52 0 1 0 104 0 a 52 52 0 1 0 -104 0 Z`}
         />
-        {Array.from({ length: 14 }, (_, index) => (
-          <path key={index} d={slot(x, 77, 97, (index / 14) * Math.PI * 2, 0.32)} fill="#1b1310" fillOpacity="0.72" />
-        ))}
-        {/* The clip that holds the end of the tape. */}
-        <path d={slot(x, 74, 106, -1.9, 0.72)} fill={tape.shell.stripe} />
-        <circle cx={x} cy={HUB_Y} r="68" fill="none" stroke="#000" strokeOpacity="0.2" strokeWidth="2" />
-        <circle cx={x} cy={HUB_Y} r="53" fill="none" stroke="#000" strokeOpacity="0.28" strokeWidth="3" />
         {Array.from({ length: 6 }, (_, index) => (
           <rect key={index} x={x - 7} y={HUB_Y - 54} width="14" height="18" rx="2" fill={tape.shell.hub} transform={`rotate(${index * 60} ${x} ${HUB_Y})`} />
         ))}
@@ -243,14 +233,13 @@ export function Spindles({ left, right }: { left: Ref<SVGGElement>; right: Ref<S
     <svg className="spindles" viewBox="0 0 1004 638" aria-hidden="true">
       {[LEFT, RIGHT].map((x, index) => (
         <g key={x} transform={`translate(${x} ${HUB_Y})`}>
-          <circle r="50" fill="#0d0e10" stroke="#26272b" strokeWidth="2" />
+          <circle r="50" fill="#0d0e10" />
           <g ref={index ? right : left}>
             {[30, 150, 270].map((angle) => (
-              <rect key={angle} x="-5.5" y="-45" width="11" height="30" rx="4" fill="#5b5d64" stroke="#17181a" strokeWidth="1.5" transform={`rotate(${angle})`} />
+              <rect key={angle} x="-5.5" y="-45" width="11" height="30" rx="4" fill="#7b7d84" transform={`rotate(${angle})`} />
             ))}
-            <circle r="23" fill="#45474d" stroke="#6d6f77" strokeWidth="2" />
+            <circle r="22" fill="#7b7d84" />
           </g>
-          <circle r="11" fill="#5f6169" />
         </g>
       ))}
     </svg>

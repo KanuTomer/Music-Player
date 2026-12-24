@@ -1,12 +1,49 @@
 # Sidetape
 
-Six playlists on one cassette player. Pick a tape and it goes into the player; the wave behind it follows the music.
+A personal music player made of six cassettes, one for each of my playlists. Put a tape in and it runs out of the cassette, round the page with the coming songs hanging from it, through the playback head, and out the other side as light that moves with the music.
+
+(Sidetape is a working title.)
+
+## Playing
+
+- **Tapes:** Shoegaze, Punk, Alt/Indie Rock, Rock, Study/Vibe and Road Trip, 475 songs between them. Each has its own colour and its own kind of wave.
+- **Sides:** a side holds about 30 minutes, counting songs you skip. Then the cassette turns over by itself. About one time in ten it tumbles through the air instead.
+- **Order:** always shuffled. The page remembers the tape, the side and your place in the song.
+- **Keys:** space plays and pauses, the left and right arrows move five seconds.
+- **Phones:** the page has a layout of its own, upright or sideways.
+
+There are no accounts, no database and no server: it's a static page. The sound comes from YouTube, so it needs a connection.
+
+## Running it
 
     npm install
     npm run dev
 
-- **Songs:** see [import/README.md](import/README.md). The list ships with the site in `src/data/songs.json`.
-- **Look:** one player and one maker's range of cassettes. Names, plastics, light and wave motion are in `src/data/tapes.ts`; the cassette itself, drawn to real measurements, is in `src/cassette/Cassette.tsx`.
-- **Sound** comes from YouTube, which the page can't hear. The wave and the level meter follow measurements made beforehand (`npm run import-levels`), or the song's tempo where there are none.
-- **Sides:** a side holds 30 minutes of songs, skipped ones included. Then the tape turns over; about one time in ten it tumbles.
-- **Checks:** `npm test` and `npm run build`.
+`npm test` runs the tests and `npm run build` makes the finished site in `dist/`.
+
+## How the wave follows the music
+
+A page can't listen to YouTube's sound, so what the wave needs is worked out beforehand and ships with the site. Each song uses the best there is for it:
+
+1. **Its real loudness**, in seven bands, measured from a music file: `npm run import-levels -- "C:/path/to/Music"`. Only the measurements are saved, never the music.
+2. **Its real beats**, from MusicBrainz and AcousticBrainz: `npm run import-beats`.
+3. **Its tempo**, where there is nothing else.
+
+## Changing the songs
+
+See [import/README.md](import/README.md). The finished list is `src/data/songs.json`.
+
+## Where things are
+
+| | |
+|---|---|
+| `src/data/tapes.ts` | Names, colours and wave motion of the tapes |
+| `src/App.tsx`, `src/styles.css` | The page |
+| `src/layout.ts` | Where everything lies, on every size of screen |
+| `src/Queue.tsx`, `src/Line.tsx`, `src/Display.tsx` | The song cards, the tape on its way, the dot display |
+| `src/Deck.tsx`, `src/cassette/` | The cassette, drawn to real measurements, and how it turns |
+| `src/wave/` | The wave and its light, in WebGL |
+| `src/player/` | Playing, shuffling, sides and tape sounds |
+| `scripts/` | Everything that prepares songs, levels and beats |
+
+Built with React, TypeScript and Vite.

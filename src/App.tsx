@@ -1,21 +1,17 @@
-// One desk, seen from above. The tapes lie on the left and go into the player; the wave runs
-// across the desk beneath them.
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+// There is no player here, only what's inside one. The tape leaves the cassette, runs round the
+// page with the songs still to come hanging from it, passes the head and turns into light. The
+// page is the same for every tape, in the one colour of that tape. What sets them apart is that colour
+// and the way each one's wave moves.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Deck } from "./Deck";
 import { Display } from "./Display";
-import { Traveller, type Trip } from "./Traveller";
-import { Cassette, Spindles } from "./cassette/Cassette";
-import { useSpindles } from "./cassette/spindles";
-import type { Tape } from "./data/tapes";
+import { Line } from "./Line";
+import { Queue } from "./Queue";
 import { NextSymbol, PauseSymbol, PlaySymbol, PreviousSymbol } from "./icons";
-import { SIDE_SECONDS, SWAP, TAPES, player, usePlayer, type PlayerState } from "./player/player";
+import { layOut } from "./layout";
+import { TAPES, player, usePlayer } from "./player/player";
+import { useShown } from "./useShown";
 import { Wave } from "./wave/Wave";
-
-/** How often the tape tumbles through the air instead of simply turning over. */
-const TUMBLE_CHANCE = 0.1;
-
-const atStart = () => 0;
-/** The song that crosses the half hour still fits on the side. */
-const sideLength = ({ used, song }: PlayerState) => Math.max(SIDE_SECONDS, used + (song?.seconds ?? 0));
 
 /** Space and the arrows work wherever the last click was. */
 function useKeys() {
@@ -26,8 +22,7 @@ function useKeys() {
       if (on.closest("button")) return; // reached with Tab: space presses that button
       if (event.key === " ") {
         if (!event.repeat) player.toggle();
-      } else if (on.closest("input")) return; // the arrows move the volume
-      else if (event.key === "ArrowRight") player.seek(player.state.seconds + 5);
+      } else if (event.key === "ArrowRight") player.seek(player.state.seconds + 5);
       else if (event.key === "ArrowLeft") player.seek(player.state.seconds - 5);
       else return;
       event.preventDefault();
@@ -45,42 +40,25 @@ function useKeys() {
   }, []);
 }
 
-type Swap = { to: Tape; trips: Trip[]; opened: boolean };
-
-/** The cassettes on their way while tapes change, and when the new tape's card opens. */
-function useSwap(arriving: Tape | null, leave: () => Trip) {
-  const [swap, setSwap] = useState<Swap | null>(null);
-  useEffect(() => {
-    if (!arriving || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let old: Trip;
-    const fresh: Trip = { tape: arriving, side: "A", home: false, at: 0, length: SIDE_SECONDS, hubs: [0, 0] };
-    const show = (trips: Trip[], opened: boolean) => setSwap({ to: arriving, trips, opened });
-    const timers = [
-      window.setTimeout(() => show([(old = leave())], false), SWAP.open),
-      window.setTimeout(() => show([old], true), SWAP.open + SWAP.home * 0.55),
-      window.setTimeout(() => show([old, fresh], true), SWAP.open + SWAP.leave),
-      window.setTimeout(() => show([fresh], true), SWAP.open + SWAP.home),
-    ];
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [arriving]);
-  return swap && swap.to === arriving ? swap : null;
+function useSize() {
+  const read = () => (typeof window === "undefined" ? { w: 1440, h: 860 } : { w: window.innerWidth, h: window.innerHeight });
+  const [size, setSize] = useState(read);
+  useLayoutEffect(() => {
+    const update = () => setSize(read());
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return size;
 }
 
 export function App() {
-  const state = usePlayer();
-  const { tape, song, list, arriving, coming, playing, loading, changing, volume } = state;
+  const { song, list, seconds, playing, loading, changing, opening } = usePlayer();
+  const { w, h } = useSize();
+  const layout = useMemo(() => layOut(w, h), [w, h]);
+  const { kind, head } = layout;
+  const shown = useShown();
+  const { id, light, shell } = shown.tape;
   const youtube = useRef<HTMLDivElement>(null);
-  const [raised, setRaised] = useState(false); // on phones: the cards are pulled up
-  const swap = useSwap(arriving, () => {
-    const { tape, side } = player.state;
-    // It leaves just as it lay in the player, wound as far as it was played.
-    return { tape, side, home: true, at: player.tapePosition(), length: sideLength(player.state), hubs: spindles.hubs.current };
-  });
-  const trips = swap?.trips ?? [];
-  const spindles = useSpindles(trips.length > 0 || coming !== null);
-  const open = swap?.opened ? swap.to : tape; // whose card shows its songs
-  // Decided once, as each turn begins.
-  const tumbles = useMemo(() => coming !== null && Math.random() < TUMBLE_CHANCE, [coming]);
 
   useEffect(() => player.start(youtube.current!), []);
   useKeys();
@@ -88,119 +66,64 @@ export function App() {
     document.title = song && playing ? `${song.title} by ${song.artist}` : "Sidetape";
   }, [song, playing]);
 
-  const choose = (each: Tape) => {
-    setRaised(each.id === tape.id && !raised);
-    player.insert(each.id);
-  };
+  const tick = Math.floor(seconds);
+  const [coming, waits] = useMemo(() => {
+    const coming = list.slice(list.findIndex((each) => each.id === song?.id) + 1);
+    let wait = (song?.seconds ?? 0) - tick;
+    const waits = coming.map((each) => {
+      const now = wait;
+      wait += each.seconds;
+      return now;
+    });
+    return [coming, waits];
+  }, [list, song, tick]);
 
   return (
-    <div className="scene" style={{ "--light": tape.light[0], "--stripe": tape.shell.stripe } as CSSProperties}>
+    <div className="page" data-kind={kind} data-playing={playing && !changing} style={{ "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
       <div ref={youtube} className="youtube" aria-hidden="true" inert />
-      <Wave />
-      <div className="lamp-light" />
+      <Wave
+        source={(width, height) => ({
+          from: -9000,
+          to: head.x + (kind === "wide" ? 30 : 12),
+          mouth: head.y,
+          centre: kind === "wide" ? height * 0.55 : head.y + height * 0.04,
+          reach: width * 0.42,
+          after: true,
+          // Less room to spread out on a phone.
+          gather: kind === "wide" ? undefined : () => (kind === "tall" ? 0.36 : 0.62),
+        })}
+      />
+      <main>
+        <h1 className="spoken">Sidetape</h1>
+        <Line layout={layout} id={id} light={light[0]} away={changing || opening} />
+        <div className="head" style={{ left: head.x, top: head.y }} aria-hidden="true">
+          <i />
+        </div>
+        <Queue songs={coming} waits={waits} most={list.length - 1} layout={layout} w={w} away={changing || opening} />
+        <Deck shown={shown} at={layout.cassette} />
 
-      <main className="layout">
-        <nav className={raised ? "cases cases-raised" : "cases"} aria-label="Tapes">
-          {TAPES.map((each) => {
-            const chosen = each.id === open.id;
-            const inside = each.id === tape.id && !changing;
-            return (
-              <article key={each.id} data-case={each.id} className={chosen ? "case case-open" : "case"} style={{ "--stripe": each.shell.stripe } as CSSProperties}>
-                <button type="button" className="strip" aria-pressed={each.id === tape.id} onClick={() => choose(each)}>
-                  <span>{each.name}</span>
-                  <small>{chosen && inside ? `side ${state.side}` : `${each.songs.length} songs`}</small>
-                </button>
-                <div className="card" inert={!chosen}>
-                  {inside && (
-                    <ol key={state.side} style={{ "--lines": list.length } as CSSProperties}>
-                      {list.map((line) => (
-                        <li key={line.id} aria-current={line.id === song?.id || undefined}>
-                          <span>{line.title}</span>
-                          <small>{line.artist.split(", ")[0]}</small>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </nav>
-        {raised && <button type="button" className="behind-cases" aria-label="Lower the cards" onClick={() => setRaised(false)} />}
-
-        <section className="machine" aria-label="Cassette player">
-          <h1>Sidetape</h1>
-          <div className="door">
-            <div className={coming ? `well well-open${tumbles ? " well-tumble" : ""}` : "well"}>
-              <Spindles left={spindles.left} right={spindles.right} />
-              <div className="slot" style={{ opacity: trips.length ? 0 : undefined }}>
-                <div className="lift">
-                  <div className="turn" style={{ "--plastic": tape.shell.plastic } as CSSProperties}>
-                    <div className="face">
-                      <Cassette
-                        key={`${tape.id}${state.side}`}
-                        tape={tape}
-                        side={state.side}
-                        duration={sideLength(state)}
-                        moving={playing && !loading && !changing}
-                        position={player.tapePosition}
-                        onTurn={spindles.onTurn}
-                      />
-                    </div>
-                    {coming && (
-                      <>
-                        {Array.from({ length: 23 }, (_, layer) => (
-                          <i key={layer} className="slab" style={{ "--layer": layer } as CSSProperties} />
-                        ))}
-                        <i className="edge edge-top" />
-                        <i className="edge edge-bottom" />
-                        <i className="edge edge-left" />
-                        <i className="edge edge-right" />
-                        <div className="face face-back">
-                          <Cassette tape={tape} side={coming.side} duration={SIDE_SECONDS} moving={false} position={atStart} />
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className={changing ? "lid lid-up" : "lid"} aria-hidden="true">
-              <i className="lid-inside" />
-              <i className="lid-window" />
-              <i className="lid-side lid-left" />
-              <i className="lid-side lid-right" />
-              <i className="lid-lip" />
-              <i className="lid-front" />
-            </div>
-            <i className="hinge" />
-            <i className="hinge" />
-          </div>
-          <Display />
+        <section className="desk" aria-label="Controls">
+          <Display light={light} />
           <div className="keys">
             <Key name="Previous" onPress={player.previous} symbol={PreviousSymbol} />
             <Key name={playing ? "Pause" : "Play"} down={playing} waiting={loading} onPress={player.toggle} symbol={playing ? PauseSymbol : PlaySymbol} />
             <Key name="Next" onPress={player.next} symbol={NextSymbol} />
           </div>
-          <label className="volume">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" />
-            </svg>
-            <input type="range" min={0} max={100} value={volume} aria-label="Volume" style={{ "--at": `${volume}%` } as CSSProperties} onChange={(event) => player.setVolume(Number(event.target.value))} />
-          </label>
+          <nav className="tabs" aria-label="Tapes">
+            {TAPES.map((each) => (
+              <button key={each.id} type="button" style={{ "--stripe": each.shell.stripe } as CSSProperties} aria-pressed={each.id === id} onClick={() => player.insert(each.id)}>
+                {each.name}
+              </button>
+            ))}
+          </nav>
         </section>
       </main>
-
-      {trips.map((trip) => (
-        <Traveller key={`${trip.tape.id}${trip.home}`} trip={trip} />
-      ))}
     </div>
   );
 }
 
 type KeyProps = { name: string; symbol: ReactNode; onPress: () => void; down?: boolean; waiting?: boolean };
 
-/** Play stays down, and lit, while the tape runs. */
 function Key({ name, symbol, onPress, down, waiting }: KeyProps) {
   return (
     <button type="button" className="key" data-down={down} aria-busy={waiting} aria-label={name} title={name} onClick={onPress}>

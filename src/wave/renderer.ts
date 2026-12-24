@@ -32,14 +32,42 @@ void main(){
   result=vec4(sum/total,1.);
 }`;
 
+/** How many points of the wave light the space around it. */
+export const LAMPS = 16;
+
+const AIR_FRAGMENT = `#version 300 es
+#define LAMPS ${LAMPS}
+precision highp float;
+uniform float aspect; uniform vec3 lamps[LAMPS];
+// Empty space with nothing in it to catch the light but the air. Every point of the wave lights the
+// air around it as brightly as it shines there. x and y are places, z is how bright. Lengths are in
+// screen heights, from the top left.
+in vec2 uv; out vec4 result;
+void main(){
+  vec2 at=vec2(uv.x*aspect,1.-uv.y);
+  float sum=0.;
+  for(int i=0;i<LAMPS;i++){
+    vec2 to=lamps[i].xy-at;
+    sum+=lamps[i].z/(1.+30.*dot(to,to));
+  }
+  result=vec4(sum/float(LAMPS));
+}
+`;
+
 const FINAL_FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D near; uniform sampler2D far; uniform sampler2D lines;
-uniform vec2 strength;
+uniform vec2 strength; uniform vec3 lamp; uniform sampler2D air;
 in vec2 uv; out vec4 result;
 float noise(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+// The wave's own light again, further off: smaller, softer and drawn towards a point deep in the space.
+vec3 beyond(float scale){
+  vec2 deep=vec2(1.,.62);
+  return texture(far,deep+(uv-deep)/scale).rgb*smoothstep(0.,.25,deep.x+(uv.x-deep.x)/scale);
+}
 void main(){
   vec3 light=texture(near,uv).rgb*strength.x+texture(far,uv).rgb*strength.y;
+  light+=lamp*texture(air,uv).r+(beyond(.74)*.35+beyond(.5)*.25)*max(lamp.r,max(lamp.g,lamp.b));
   // Bright spots run towards white, like a neon tube, instead of clipping.
   vec3 colour=vec3(.0157,.0157,.0196)+1.-exp(-light);
   vec4 line=texture(lines,uv);
@@ -133,6 +161,7 @@ export class Renderer {
   private gl: WebGL2RenderingContext;
   private drawLine: Program;
   private blur: Program;
+  private air: Program;
   private final: Program;
   private deep: boolean;
   private targets: Target[] = [];
@@ -146,6 +175,7 @@ export class Renderer {
     this.deep = Boolean(gl.getExtension("EXT_color_buffer_float") ?? gl.getExtension("EXT_color_buffer_half_float"));
     this.drawLine = new Program(gl, LINE_VERTEX, LINE_FRAGMENT);
     this.blur = new Program(gl, SCREEN_VERTEX, BLUR_FRAGMENT);
+    this.air = new Program(gl, SCREEN_VERTEX, AIR_FRAGMENT);
     this.final = new Program(gl, SCREEN_VERTEX, FINAL_FRAGMENT);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     let offset = 0;
@@ -191,6 +221,7 @@ export class Renderer {
       this.target(...half, this.deep),
       this.target(...eighth, this.deep),
       this.target(...eighth, this.deep),
+      this.target(...eighth, this.deep),
       this.target(this.width, this.height, false),
     ];
   }
@@ -220,10 +251,10 @@ export class Renderer {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  /** `near` and `far` are how strong the tight and the wide glow are. */
-  flush(near: number, far: number) {
+  /** `near` and `far` are how strong the tight and the wide glow are, `lamp` the light in the space around. */
+  flush(near: number, far: number, lamp: Rgb, lamps: Float32Array) {
     const { gl } = this;
-    const [a, b, c, d, sharp] = this.targets as [Target, Target, Target, Target, Target];
+    const [a, b, c, d, air, sharp] = this.targets as [Target, Target, Target, Target, Target, Target];
     this.strip(this.glow, a, true);
     this.strip(this.lines, sharp, false);
 
@@ -235,18 +266,26 @@ export class Renderer {
     this.soften(a, c, true, 5);
     this.soften(c, d, false, 5);
 
+    // So soft that a small picture of it is enough, and far quicker.
+    gl.bindFramebuffer(gl.FRAMEBUFFER, air.buffer);
+    gl.useProgram(this.air.handle);
+    gl.uniform1f(this.air.at("aspect"), this.width / this.height);
+    gl.uniform3fv(this.air.at("lamps"), lamps);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.width, this.height);
     gl.useProgram(this.final.handle);
-    ([["near", a], ["far", d], ["lines", sharp]] as const).forEach(([name, target], unit) => {
+    ([["near", a], ["far", d], ["lines", sharp], ["air", air]] as const).forEach(([name, target], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, target.texture);
       gl.uniform1i(this.final.at(name), unit);
     });
     gl.uniform2f(this.final.at("strength"), near, far);
+    gl.uniform3f(this.final.at("lamp"), ...lamp);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // A texture can't stay bound here while the next frame draws into it.
-    for (let unit = 2; unit >= 0; unit -= 1) {
+    for (let unit = 3; unit >= 0; unit -= 1) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, null);
     }

@@ -1,12 +1,10 @@
-/* One dark, smooth desk seen from straight above, under one soft lamp at the top left.
-   Four materials and no more: satin graphite, black glass, flat card, tinted plastic.
-   Every shadow falls down and to the right; the higher a thing is, the further its shadow.
-   Archivo is everything a factory printed. The handwriting is the only other face. */
+/* The page, the same for every tape but for its one colour.
+   Archivo is everything a factory printed. The handwriting is only on the cassette's label. */
 :root {
   color-scheme: dark;
   font-family: "Archivo Variable", system-ui, sans-serif;
   color: #f0eee9;
-  background: #070708;
+  background: #050506;
 }
 
 * {
@@ -21,8 +19,7 @@ body {
   overscroll-behavior: none;
 }
 
-button,
-input {
+button {
   font: inherit;
   color: inherit;
 }
@@ -40,27 +37,24 @@ button {
   outline-offset: 3px;
 }
 
-.scene {
-  --hand: "Covered By Your Grace", "Segoe Print", cursive;
-  /* The player is 52 of these wide, so everything scales as one piece. */
-  --em: min(11.6px, 89svh / 61, 100vw / 96);
-  --column: calc(33 * var(--em));
-  --space: calc(4.6 * var(--em));
-
-  --graphite: #232427;
-  --graphite-lit: #2d2e32;
-  --glass-black: #0a0a0c;
-  --card: #e5dfd1;
-  --ink: #243059;
-  --white: #f0eee9;
-
+/* Layers, from the bottom: YouTube, the dark (-1), the light and then the songs (1), the tape and its
+   spindles (2), the head (3), the cassette (4) and the controls (5). Sizes come from layout.ts. */
+.page {
   position: fixed;
   inset: 0;
+  overflow: clip; /* not hidden, which focus can still scroll */
   isolation: isolate;
+  background: #050506;
 }
 
-/* Layers, from the bottom: YouTube, the desk, the wave (1), the lamp (2), the player (3), a cassette
-   on the move (4) and the cards it slides out from (5). */
+/* The dark behind it all, which also covers YouTube. */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--light) 5%, #060608);
+}
 
 /* Sound only. Removing it from the page would stop the music. */
 .youtube {
@@ -72,20 +66,14 @@ button {
   pointer-events: none;
 }
 
-.scene::before {
-  content: "";
+.wave {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: #070708;
-}
-
-.wave {
-  position: fixed;
-  inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .wave[hidden] {
@@ -99,227 +87,282 @@ button {
   vector-effect: non-scaling-stroke;
 }
 
-.lamp-light {
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- The tape on its way ---- */
+.line {
   position: absolute;
   inset: 0;
   z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(75% 95% at 36% 10%, rgb(255 232 205 / 0.1), rgb(255 232 205 / 0.035) 45%, transparent 78%);
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.6));
 }
 
-.layout {
-  position: absolute; /* without a layer of its own, so its parts can lie between the others */
-  inset: 0;
-  display: grid;
-  grid-template-columns: var(--column) calc(52 * var(--em));
-  column-gap: var(--space);
-  place-content: center;
+.line path[pathLength],
+.shine {
+  fill: none;
 }
 
-/* ---- The tapes: a stack of cards, the one in the player showing its songs ---- */
-.cases {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  border-radius: 7px;
-  box-shadow: 10px 16px 34px rgb(0 0 0 / 0.55);
+.ribbon {
+  stroke: #30231d;
+  stroke-width: var(--ribbon, 15px);
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.case {
-  --strip: calc(4.2 * var(--em));
-  --tucked: 18px; /* the part of a card that lies under the next one */
-  position: relative;
-  flex: 0 0 calc(var(--strip) + var(--tucked));
-  min-height: 0;
-  overflow: hidden;
-  color: var(--ink);
-  background: var(--card);
-  border-radius: 7px 7px 0 0;
-  box-shadow: 0 -4px 10px rgb(0 0 0 / 0.28);
-  transition:
-    flex-grow 0.62s cubic-bezier(0.6, 0, 0.2, 1),
-    filter 0.25s,
-    box-shadow 0.25s,
-    translate 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+.ribbon-lit,
+.shine {
+  stroke-width: calc(var(--ribbon, 15px) * 0.73);
 }
 
-.case + .case {
-  margin-top: calc(-1 * var(--tucked));
+.shine {
+  stroke: rgb(255 226 200 / 0.045);
+  transition: opacity 0.2s 0.5s;
 }
 
-.case:last-child {
-  flex-basis: var(--strip);
-  border-radius: 7px;
+.page:not([data-kind="wide"]) {
+  --ribbon: 9px;
 }
 
-/* Closed cases rest in shade; the open one has the light. */
-.case:not(.case-open) {
-  filter: brightness(0.62) saturate(0.85);
+/* Wound back in before the cassette moves. */
+.line-in .ribbon {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s 0.28s cubic-bezier(0.5, 0, 0.6, 1);
 }
 
-.case-open {
-  flex-grow: 1;
+.line-in .shine {
+  opacity: 0;
+  transition: opacity 0.1s;
 }
 
-.case::before {
+.roller {
+  animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+.spool {
+  fill: var(--plastic);
+}
+
+.spool-hole {
+  fill: #0c0c0e;
+}
+
+.head {
+  position: absolute;
+  z-index: 3;
+  width: 40px;
+  height: 74px;
+  translate: -8px -50%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8b8d93, #e4e5e8 30%, #a6a8ad 62%, #595b61);
+  box-shadow:
+    0 0 0 1px #000,
+    8px 12px 22px rgb(0 0 0 / 0.7);
+}
+
+.head::before,
+.head::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(0.8 * var(--em));
-  background: var(--stripe);
+  left: 14px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #46484d;
+  box-shadow: inset 1px 1px 2px #000;
 }
 
-.strip {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: var(--strip);
-  padding: 0 calc(1.7 * var(--em)) 0 calc(2.5 * var(--em));
-  font-family: var(--hand);
-  font-size: calc(2.5 * var(--em));
-  text-align: left;
+.head::before {
+  top: 7px;
 }
 
-.strip span {
-  flex: 1;
-  white-space: nowrap;
+.head::after {
+  bottom: 7px;
 }
 
-.strip small {
-  font-size: calc(1.65 * var(--em));
-  opacity: 0.6;
-}
-
-.strip:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -5px;
-  border-radius: 7px;
-}
-
-/* It rises out of the stack towards you; what was tucked under the next card comes into view. */
-@media (hover: hover) {
-  .case:not(.case-open):hover {
-    translate: 0 -8px;
-    filter: brightness(0.92);
-    box-shadow: 0 -8px 18px rgb(0 0 0 / 0.42);
-  }
-}
-
-.card {
+.head i {
   position: absolute;
-  inset: var(--strip) 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: calc(1 * var(--em));
-  padding: calc(0.3 * var(--em)) calc(1.7 * var(--em)) calc(1 * var(--em) + var(--tucked)) calc(2.5 * var(--em));
-  font-family: var(--hand);
+  inset: 27px 0;
+  background: linear-gradient(90deg, #2a2b2e, var(--light));
 }
 
-.card ol {
-  flex: 1;
-  min-height: 0;
-  container-type: size; /* the lines share whatever height there is, so a whole side always fits */
-  margin: 0;
+.page:not([data-kind="wide"]) .head {
+  scale: 0.6;
+}
+
+/* ---- The songs still to come ---- */
+.hung {
+  position: absolute;
+  inset: 0;
   padding: 0;
   list-style: none;
-  animation: written 0.5s both;
+  z-index: 1; /* after the wave, so above it, and under the tape and its spindles */
+  pointer-events: none;
 }
 
-@keyframes written {
-  from {
-    opacity: 0;
-  }
+.hung li {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
-.card li {
-  --row: min(calc(3.15 * var(--em)), calc(100cqh / var(--lines)));
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
-  height: var(--row);
-  margin: 0 calc(-0.6 * var(--em));
-  padding: 0 calc(0.6 * var(--em));
-  overflow: hidden;
-  font-size: min(calc(2.1 * var(--em)), calc(76cqh / var(--lines)));
-  line-height: 1;
-  white-space: nowrap;
+/* The thread it hangs by. */
+.hung li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: calc(var(--drop) + 6px);
+  background: rgb(243 240 230 / 0.3);
 }
 
-.card li span,
-.card li small {
-  padding-block: 0.15em;
+.hung li > div {
+  position: absolute;
+  top: var(--drop);
+  width: var(--w);
+  translate: -50% 0;
+}
+
+.hung span,
+.hung small {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.card li small {
-  flex: 1 0 26%;
-  font-size: 0.82em;
-  text-align: right;
-  opacity: 0.55;
+.hung small {
+  white-space: nowrap;
 }
 
-.card li[aria-current="true"] {
-  background: color-mix(in srgb, var(--stripe) 32%, transparent);
+/* At most this many lines of title. */
+.hung span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.paper {
+  height: 66px;
+  padding: 11px 10px 0;
+  color: #1b1b1e;
+  background: linear-gradient(var(--stripe) 5px, #f3f0e6 5px);
   border-radius: 3px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
 }
 
-/* ---- The player ---- */
-.machine {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: calc(1.3 * var(--em));
-  height: max-content;
-  padding: calc(1.7 * var(--em)) calc(1.9 * var(--em)) calc(1.9 * var(--em));
-  border-radius: calc(1.8 * var(--em));
-  background: linear-gradient(150deg, var(--graphite-lit), var(--graphite) 45%, #1c1d1f);
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.11),
-    inset -1px -1px 0 rgb(0 0 0 / 0.4),
-    18px 28px 54px rgb(0 0 0 / 0.65),
-    3px 5px 10px rgb(0 0 0 / 0.5);
+.paper span {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
-.machine h1 {
-  padding: 0 calc(0.4 * var(--em));
-  font-size: calc(1.6 * var(--em));
-  font-weight: 700;
-  font-stretch: 118%;
-  color: var(--white);
+.paper small {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.2;
+  opacity: 0.68;
 }
 
-.door {
-  position: relative;
-  z-index: 1; /* a cassette in the air passes over the display and buttons */
-  border-radius: calc(1.1 * var(--em));
-  background: var(--glass-black);
-  box-shadow: inset 2px 3px 10px #000;
-  perspective: calc(185 * var(--em));
+/* On phones there is only room for the words. */
+.page.page:not([data-kind="wide"]) .hung li::before,
+.page.page:not([data-kind="wide"]) .hung li::after {
+  display: none;
 }
 
-.well {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: calc(3 * var(--em)) 0;
+.flag {
+  overflow: hidden;
+  padding: 5px 8px;
+  font: 600 12.5px/1.15 "Archivo Variable", sans-serif;
+  color: #1b1b1e;
+  background: #f3f0e6;
+  border-radius: 3px;
+  box-shadow: 0 4px 9px rgb(0 0 0 / 0.45);
 }
 
-/* The spindles are fixed in the well, under the cassette. */
+.flag span,
+.flag small {
+  display: block;
+  white-space: nowrap;
+}
+
+.flag small {
+  font-size: 0.88em;
+  opacity: 0.72;
+}
+
+.page.page[data-kind="tall"] .flag {
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--h);
+  padding-block: 0;
+  translate: none;
+  font-size: clamp(11.5px, calc(var(--h) * 0.42), 17px);
+  border-right: 5px solid var(--stripe);
+}
+
+.page[data-kind="tall"] .flag span {
+  flex: 1;
+}
+
+.page[data-kind="tall"] .flag small {
+  flex: 0 1 auto;
+  max-width: 42%;
+}
+
+/* ---- The cassette ---- */
+.deck {
+  position: absolute;
+  z-index: 4;
+  rotate: -3deg;
+}
+
+/* The spindles stay when the cassette goes. */
 .spindles {
   position: absolute;
-  top: calc(3 * var(--em));
-  left: 50%;
-  width: calc(42 * var(--em));
-  translate: -50% 0;
+  inset: 0;
+  width: 100%;
 }
 
 .slot {
   position: relative;
-  width: calc(42 * var(--em));
   perspective: calc(110 * var(--em));
+}
+
+.slot.swap-out {
+  animation: sink 0.5s 0.68s cubic-bezier(0.6, 0, 0.9, 0.5) both;
+}
+
+.slot.swap-in {
+  animation: rise 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(70vh) rotate(6deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(70vh) rotate(-8deg);
+  }
 }
 
 .cassette {
@@ -343,342 +386,52 @@ button {
 
 .turn {
   border-radius: calc(1.1 * var(--em));
-  box-shadow: 4px 7px 14px rgb(0 0 0 / 0.7);
-}
-
-/* The door: a solid frame around a smoked window, hinged along its top. */
-.lid {
-  --thick: calc(1.7 * var(--em));
-  --frame: calc(2 * var(--em));
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  transform-style: preserve-3d;
-  transform-origin: 50% 0 calc(-0.5 * var(--thick));
-  transition: transform 0.44s cubic-bezier(0.45, 0, 0.25, 1);
-}
-
-/* It swings past upright, so its inside shows while the tape goes in or out. */
-.lid-up {
-  transform: rotateX(105deg);
-  transition: transform 0.4s cubic-bezier(0.25, 0.7, 0.3, 1.18);
-}
-
-.lid i {
-  position: absolute;
-  inset: 0;
-}
-
-.lid-front,
-.lid-inside {
-  border: var(--frame) solid #393a3f;
-  border-radius: calc(1.1 * var(--em));
-}
-
-.lid-front {
-  border-color: #414248 #34353a #2e2f33 #3b3c41;
-  box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.55),
-    inset 2px 3px 6px rgb(0 0 0 / 0.45),
-    0 0 0 1px rgb(0 0 0 / 0.7);
-}
-
-/* A bright edge where the lamp catches the frame, inside and out. */
-.lid-front::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--frame));
-  border-radius: calc(1.1 * var(--em));
-  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.22);
-}
-
-/* The tab you lift it by. */
-.lid-front::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: calc(-1.42 * var(--em));
-  width: calc(7 * var(--em));
-  height: calc(0.84 * var(--em));
-  translate: -50% 0;
-  border-radius: 99px;
-  background: #1d1e21;
-  box-shadow:
-    inset 1px 2px 3px rgb(0 0 0 / 0.8),
-    0 1px 0 rgb(255 255 255 / 0.14);
-}
-
-.lid-inside {
-  transform: translateZ(calc(-1 * var(--thick)));
-  border-color: #2a2b2f #303136 #393a3f #2b2c30;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-}
-
-.lid-window {
-  margin: calc(var(--frame) - 2px);
-  border-radius: 3px;
-  transform: translateZ(calc(-0.5 * var(--thick)));
-  background: linear-gradient(118deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 33%, transparent 33.3% 72%, rgb(255 255 255 / 0.04));
-  transition: background-color 0.3s;
-}
-
-.lid-up .lid-window {
-  background-color: rgb(120 126 140 / 0.16);
-}
-
-.lid .lid-lip {
-  top: 100%;
-  bottom: auto;
-  left: calc(0.7 * var(--em));
-  right: calc(0.7 * var(--em));
-  height: var(--thick);
-  background: linear-gradient(#4c4d54, #37383d);
-  transform-origin: 50% 0;
-  transform: rotateX(-90deg);
-}
-
-.lid .lid-side {
-  top: calc(0.7 * var(--em));
-  bottom: calc(0.7 * var(--em));
-  width: var(--thick);
-  background: #26272a;
-  transform-origin: 0 50%;
-  transform: rotateY(90deg);
-}
-
-.lid .lid-left {
-  left: 0;
-  right: auto;
-}
-
-.lid .lid-right {
-  left: 100%;
-  right: auto;
-}
-
-.hinge {
-  position: absolute;
-  z-index: 7;
-  top: calc(-0.62 * var(--em));
-  left: 13%;
-  width: calc(6 * var(--em));
-  height: calc(1.15 * var(--em));
-  border-radius: 99px;
-  background: linear-gradient(#5b5c63, #35363b 45%, #1b1c1f);
-  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.6);
-}
-
-.hinge:last-child {
-  left: auto;
-  right: 13%;
-}
-
-/* A fluorescent display behind smoked glass. */
-.screen {
-  position: relative;
-  padding: calc(1.25 * var(--em)) calc(1.6 * var(--em));
-  border-radius: calc(1.1 * var(--em));
-  background: linear-gradient(#050b0c, #081213);
-  box-shadow:
-    inset 2px 3px 8px #000,
-    0 1px 0 rgb(255 255 255 / 0.08);
-}
-
-.screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.06) 32%, transparent 32.3%);
-  pointer-events: none;
-}
-
-.screen canvas {
-  display: block;
-  width: 100%;
-  height: max(48px, calc(4.6 * var(--em)));
-}
-
-.spoken {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.keys {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
-  gap: 2px;
-  padding: 2px;
-  border-radius: calc(1.1 * var(--em));
-  background: #0d0d0f;
-}
-
-.key {
-  display: grid;
-  place-items: center;
-  height: max(44px, calc(5.2 * var(--em)));
-  color: var(--white);
-  background: linear-gradient(#36373b, #2c2d31);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    box-shadow 0.1s;
-}
-
-.key:first-child {
-  border-radius: calc(1 * var(--em)) 4px 4px calc(1 * var(--em));
-}
-
-.key:nth-child(2) {
-  border-radius: 4px;
-}
-
-.key:last-child {
-  border-radius: 4px calc(1 * var(--em)) calc(1 * var(--em)) 4px;
-}
-
-.symbol {
-  width: calc(2.4 * var(--em));
-  min-width: 21px;
-}
-
-.key[data-down="true"] {
-  color: #141416;
-  background: color-mix(in srgb, var(--stripe) 88%, #fff);
-  box-shadow: inset 0 3px 7px rgb(0 0 0 / 0.35);
-}
-
-.key:active {
-  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.6);
-}
-
-@media (hover: hover) {
-  .key:not([data-down="true"]):hover {
-    background: linear-gradient(#3f4045, #34353a);
-  }
-}
-
-.key[aria-busy="true"] .symbol {
-  animation: waiting 0.5s 0.3s ease-in-out infinite alternate;
-}
-
-@keyframes waiting {
-  to {
-    opacity: 0.3;
-  }
-}
-
-.volume {
-  display: flex;
-  align-items: center;
-  gap: calc(1 * var(--em));
-  padding: 0 calc(0.5 * var(--em));
-  color: #96949a;
-}
-
-.volume svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-
-.volume input {
-  appearance: none;
-  flex: 1;
-  min-width: 0;
-  height: 24px;
-  background: none;
-  cursor: pointer;
-}
-
-.volume input::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #b9b6b0 var(--at), #0d0d0f var(--at));
-}
-
-.volume input::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #b9b6b0 var(--at), #0d0d0f var(--at));
-}
-
-.volume input::-webkit-slider-thumb {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow: 1px 2px 4px rgb(0 0 0 / 0.6);
-}
-
-.volume input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--white);
-}
-
-.traveller {
-  position: fixed;
-  z-index: 4;
-  border-radius: calc(1.1 * var(--em));
-  will-change: transform;
+  box-shadow: 14px 26px 34px rgb(0 0 0 / 0.7);
 }
 
 /* ---- Turning over ----
    The cassette is a solid: 100 x 64 x 12 mm. It turns about its own middle, so either side ends up
-   exactly where the other was. First the door swings clear (up to 20%), and only then does the
-   cassette rise, in front of it. It lands at 84%, when the player makes its clunk (see player.ts). */
-.well-open {
-  animation: in-front 1.7s step-end both;
-}
-
-.well-open .lift,
-.well-open .turn {
+   exactly where the other was. First the tape winds back in (up to 30%), and only then does the
+   cassette rise. It lands at 84%, when the player makes its clunk (see player.ts). */
+.deck-open .lift,
+.deck-open .turn {
   transform-style: preserve-3d;
 }
 
 /* Nearly always: up a little, half a turn, and back down. */
-.well-open .lift {
-  animation: lift-calm 1.7s both;
+.deck-open .lift {
+  animation: lift-calm 1.7s 0.35s both;
 }
 
-.well-open .turn {
+.deck-open .turn {
   box-shadow: none;
   transform-origin: 50% 50% calc(-0.5 * var(--deep));
-  animation: turn-calm 1.7s both;
+  animation: turn-calm 1.7s 0.35s both;
 }
 
 /* Once in a while it tumbles through the air instead. */
-.well-tumble .lift {
+.deck-tumble .lift {
   animation-name: lift-clear;
 }
 
-.well-tumble .turn {
+.deck-tumble .turn {
   animation-name: tumble-clear;
 }
 
 /* Its shadow stays in the well, and softens as the cassette rises. */
-.well-open::before {
+.deck-open::before {
   content: "";
   position: absolute;
   width: calc(42 * var(--em));
   height: calc(26.7 * var(--em));
   border-radius: calc(1.1 * var(--em));
   background: #000;
-  animation: ground 1.7s both;
+  filter: blur(calc(2.2 * var(--em)));
+  animation: ground 1.7s 0.35s both;
 }
 
 /* Each face shows from its own side only. Otherwise the far hub's teeth show through the near one. */
-.well-open .face {
+.deck-open .face {
   backface-visibility: hidden;
 }
 
@@ -764,12 +517,12 @@ button {
 
 @keyframes lift-calm {
   0%,
-  18% {
+  29% {
     transform: none;
     animation-timing-function: cubic-bezier(0.35, 0, 0.35, 1);
   }
-  42%,
-  58% {
+  49%,
+  63% {
     transform: translateZ(calc(9 * var(--em)));
     animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1);
   }
@@ -781,32 +534,23 @@ button {
 
 @keyframes turn-calm {
   0%,
-  22% {
+  33% {
     transform: rotateY(0deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  78%,
+  80%,
   100% {
     transform: rotateY(180deg);
   }
 }
 
-@keyframes in-front {
-  0% {
-    z-index: 5;
-  }
-  19% {
-    z-index: 8;
-  }
-}
-
 @keyframes lift-clear {
   0%,
-  20% {
+  29% {
     transform: none;
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.35, 1);
   }
-  52% {
+  56% {
     transform: translate3d(0, calc(4 * var(--em)), calc(24 * var(--em)));
     animation-timing-function: cubic-bezier(0.65, 0, 0.9, 0.45);
   }
@@ -827,11 +571,11 @@ button {
 /* It clears the well before it starts to turn, and is level again before it drops in. */
 @keyframes tumble-clear {
   0%,
-  25% {
+  32% {
     transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     animation-timing-function: cubic-bezier(0.4, 0.1, 0.5, 0.9);
   }
-  52% {
+  56% {
     transform: rotateX(-180deg) rotateY(78deg) rotateZ(8deg);
     animation-timing-function: cubic-bezier(0.4, 0.1, 0.5, 1);
   }
@@ -857,87 +601,125 @@ button {
   }
 }
 
-/* Phones held upright: the player on top, and the cards in a stack below it. Tapping the tape
-   that's playing pulls the stack up to show its songs. */
-.behind-cases {
-  display: none;
+/* ---- The controls: no panel, the dots glow straight on the dark ---- */
+.desk {
+  position: absolute;
+  z-index: 5;
+  bottom: 4.5vh;
+  left: 4vw;
+  display: grid;
+  gap: 1.6vh;
+  width: 43vw;
 }
 
-@media (orientation: portrait) and (max-width: 760px) {
-  .scene {
-    --card-em: clamp(8.6px, 1.28svh, 11px);
-    --stack: calc(25.2 * var(--card-em)); /* six cards */
-    --edge: max(12px, env(safe-area-inset-bottom));
-    --top: max(12px, env(safe-area-inset-top));
-    --em: min((100vw - 24px) / 52, (100svh - var(--stack) - var(--edge) - var(--top) - 142px) / 46);
-  }
+.screen {
+  position: relative;
+}
 
-  .layout {
-    grid-template-columns: calc(52 * var(--em));
-    align-content: center;
-    padding: var(--top) 0 calc(var(--stack) + var(--edge) + 14px);
-  }
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: 10vh;
+}
 
-  .cases {
-    --em: var(--card-em);
-    position: absolute;
-    inset: auto 12px var(--edge);
-    height: var(--stack);
-    transition: height 0.45s cubic-bezier(0.5, 0, 0.2, 1);
-  }
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -10px;
+}
 
-  .cases-raised {
-    height: min(100svh - var(--edge) - var(--top) - 40px, var(--stack) + 33 * var(--card-em));
-  }
+.key {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 48px;
+}
 
-  .behind-cases {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    background: rgb(0 0 0 / 0.45);
-  }
+.symbol {
+  width: 30px;
+}
 
-  .screen canvas {
-    height: max(40px, calc(4.6 * var(--em)));
+.key[data-down="true"] {
+  color: color-mix(in srgb, var(--light) 60%, #fff);
+}
+
+.key[aria-busy="true"] .symbol {
+  animation: waiting 0.5s 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes waiting {
+  to {
+    opacity: 0.3;
   }
 }
 
-/* Phones on their side: cards, door and controls next to each other. */
-@media (max-height: 540px) and (orientation: landscape) {
-  .scene {
-    --em: min((100svh - 24px) / 37, (100vw - 250px) / 85);
-    --column: 200px;
-    --space: 16px;
-  }
+.tabs {
+  display: flex;
+  gap: 10px;
+}
 
-  .layout {
-    grid-template-columns: var(--column) calc(85 * var(--em));
-    align-items: center;
-  }
+.tabs button {
+  flex: 1 1 auto;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: rgb(243 240 230 / 0.68);
+  border-top: 3px solid color-mix(in srgb, var(--stripe) 60%, transparent);
+  transition: color 0.2s, border-color 0.2s;
+}
 
-  .cases {
-    --em: clamp(7px, 2.2svh, 9px);
-    height: calc(100svh - 24px);
-  }
+.tabs button[aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--stripe);
+  border-top-width: 6px;
+  cursor: default;
+}
 
-  .machine {
-    grid-template: 1fr auto auto 1fr / calc(48.2 * var(--em)) minmax(0, 1fr);
-    column-gap: calc(2 * var(--em));
-    padding: calc(1.9 * var(--em));
+@media (hover: hover) {
+  .tabs button:hover {
+    color: #fff;
+    border-color: var(--stripe);
   }
+}
 
-  .machine h1 {
-    align-self: start;
-  }
+/* Phones held upright: the controls take the foot of the screen. */
+.page[data-kind="tall"] .desk {
+  right: 14px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 14px;
+  gap: 9px;
+  width: auto;
+}
 
-  .door {
-    grid-area: 1 / 1 / 5 / 2;
-  }
+.page[data-kind="tall"] .screen canvas {
+  height: 42px;
+}
 
-  .screen canvas {
-    height: 40px;
-  }
+.page:not([data-kind="wide"]) .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page[data-kind="short"] .desk {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: max(4vw, env(safe-area-inset-left));
+  gap: 5px;
+  width: 47vw;
+}
+
+.page[data-kind="short"] .screen canvas {
+  height: 36px;
+}
+
+.page[data-kind="short"] .key {
+  height: 42px;
+}
+
+.page[data-kind="short"] .tabs button {
+  height: 31px;
 }
 
 @media (prefers-reduced-motion: reduce) {

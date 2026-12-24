@@ -71,6 +71,17 @@ it("starts silent, then plays, follows the time and moves on when a song ends", 
   expect(calls.at(-1)).toBe(`load ${player.state.song!.video}`);
 });
 
+it("opens with the tape coming in, and can already be played meanwhile", async () => {
+  vi.stubGlobal("window", { ...window, matchMedia: () => ({ matches: false }) });
+  const { player } = await open();
+  expect(player.state).toMatchObject({ opening: true, changing: false });
+  youtube(5);
+  player.toggle();
+  expect(calls.at(-1)).toBe("play");
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(player.state).toMatchObject({ opening: false, playing: true });
+});
+
 it("tries the backup, skips what won't play, and stops after five in a row", async () => {
   const { player } = await open();
   player.toggle();
@@ -114,15 +125,14 @@ it("follows a media key that pauses and resumes YouTube", async () => {
   expect(player.state.playing).toBe(true);
 });
 
-it("remembers the tape, song, place and volume", async () => {
+it("remembers the tape, song and place", async () => {
   const { player, SWAP_MS } = await open();
   player.insert("roadtrip");
   await vi.advanceTimersByTimeAsync(SWAP_MS);
   player.seek(61);
-  player.setVolume(35);
   const { song } = player.state;
   const again = (await open()).player;
-  expect(again.state).toMatchObject({ seconds: 61, volume: 35, playing: false });
+  expect(again.state).toMatchObject({ seconds: 61, playing: false });
   expect(again.state.tape.id).toBe("roadtrip");
   expect(again.state.song!.id).toBe(song!.id);
 });

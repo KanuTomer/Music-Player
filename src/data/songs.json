@@ -7,7 +7,8 @@
    "seconds": 288,
    "bpm": 90.5,
    "video": "aG7RAc4IVJk",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "0nxOpJ3zHKAvrWtx8l7XQ8",
@@ -35,7 +36,8 @@
    "bpm": 107.4,
    "video": "H_ych_InyAI",
    "backup": "TukykwouUW0",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "1Pr2b8WV0rFkSAjrnzUeDc",
@@ -44,7 +46,8 @@
    "seconds": 317,
    "bpm": 109.9,
    "video": "qghw6Z3aXZE",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "0kCzcpTLcdi6ClEI2x28hb",
@@ -63,7 +66,8 @@
    "bpm": 0,
    "video": "GeSnpAM3QWc",
    "backup": "gIsnb1TKYjE",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "5Sg1W0xLdgaLP0OLJIApHJ",
@@ -73,7 +77,8 @@
    "bpm": 0,
    "video": "5wbKOtCflj4",
    "backup": "mIkdTbn0KLU",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "0GPmmIuXTWyLlwdFGlsLfU",
@@ -83,7 +88,8 @@
    "bpm": 0,
    "video": "L-fwypGoeDI",
    "backup": "BZ8_c-aFOVg",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "0wgHxBwNQJM1ZFuszBh4RH",
@@ -92,7 +98,8 @@
    "seconds": 305,
    "bpm": 0,
    "video": "Ffbg0a2x3Aw",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "7FapX1px1HQt88qhXKt3Qv",
@@ -112,7 +119,8 @@
    "bpm": 0,
    "video": "SSP7feDwMe4",
    "backup": "y74sMCMdn_U",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "7fectUUMiPjZijOJIJaN3S",
@@ -122,7 +130,8 @@
    "bpm": 0,
    "video": "5oqxZ-uktbE",
    "backup": "BkPOl4TrAPo",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "4snkRUtDPTDBi6FIbXdr0d",
@@ -132,7 +141,8 @@
    "bpm": 0,
    "video": "iiFTHE0HTn8",
    "backup": "-geZsYj8fXY",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "1zLP0BzKDOeQ26AtQ6UBjm",
@@ -141,7 +151,8 @@
    "seconds": 336,
    "bpm": 0,
    "video": "ClJRozzkMvA",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "6KV1hs63ZMepQf1VGhqjG2",
@@ -150,7 +161,8 @@
    "seconds": 270,
    "bpm": 0,
    "video": "1ytNf6dU2LY",
-   "backup": "l3vWbGr-EUk"
+   "backup": "l3vWbGr-EUk",
+   "beats": true
   },
   {
    "id": "1SoPOB7wsqbR9wDPU1KapO",
@@ -160,7 +172,8 @@
    "bpm": 0,
    "video": "SYVdxVofiOQ",
    "backup": "tZ7_ufLazwM",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "2s0FJXPiCMV5xOM3u8hN4K",
@@ -168,7 +181,8 @@
    "artist": "The Boo Radleys",
    "seconds": 237,
    "bpm": 0,
-   "video": "8ebfueW1CvA"
+   "video": "8ebfueW1CvA",
+   "beats": true
   },
   {
    "id": "12tPbLUPhZ8d6PQplefSq7",
@@ -177,7 +191,8 @@
    "seconds": 284,
    "bpm": 0,
    "video": "0q3JBRu2hcE",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "40ABtf917Ghhi2tkQDNOdn",
@@ -186,7 +201,8 @@
    "seconds": 536,
    "bpm": 0,
    "video": "Vgm1Ao5P46s",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "17djDdG4A6RaonAObaffsH",
@@ -196,7 +212,8 @@
    "bpm": 136,
    "video": "ZadttCQennw",
    "backup": "LxyYPlv4RVs",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "7lZIMb2AD7T09fZlqOQJ0q",
@@ -206,7 +223,8 @@
    "bpm": 0,
    "video": "3kgVKRgaN1s",
    "backup": "VpoOjoiYcWY",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "4TJVYq699BO7PagAjXxYhJ",
@@ -215,7 +233,8 @@
    "seconds": 418,
    "bpm": 109.5,
    "video": "gmFMnYM_D4w",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "2KylN9C0wNbzLgZNTG9oiU",
@@ -224,7 +243,8 @@
    "seconds": 252,
    "bpm": 128.9,
    "video": "hcOhXThqh_0",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "4rbKtilX985FyoAnHrzCdH",
@@ -234,7 +254,8 @@
    "bpm": 0,
    "video": "ZGWaBJc1UrY",
    "backup": "LLUjte-z0ss",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "03vkICPhl5N7CFmasxCERG",
@@ -244,7 +265,8 @@
    "bpm": 0,
    "video": "Gie-PtXj7vI",
    "backup": "f4zM49AcfLg",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "6XjtDlPHhX1kasBwZ2bgjw",
@@ -254,7 +276,8 @@
    "bpm": 0,
    "video": "LiCH61aWN7g",
    "backup": "_uU5DU7P83E",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "466AJPxaIUvU13wQ40g2YQ",
@@ -263,7 +286,8 @@
    "seconds": 212,
    "bpm": 0,
    "video": "f9GDzEg1Hcg",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "7nq6qpHhCJ3pNOa3KHi8fe",
@@ -273,7 +297,8 @@
    "bpm": 72,
    "video": "Vnq_dan219c",
    "backup": "sLzuiGElcaA",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "28aNrjNWT7Fuo7p9ejLjCV",
@@ -283,7 +308,8 @@
    "bpm": 0,
    "video": "J3Mzhi6Ffes",
    "backup": "-y776KDg30s",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "23C1OkjQczcLoSBpa559KR",
@@ -293,7 +319,8 @@
    "bpm": 0,
    "video": "OwIj55eLxFc",
    "backup": "my2dMsEsuqs",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "2fSr052PTkwoi6S2QUaotw",
@@ -302,7 +329,8 @@
    "seconds": 378,
    "bpm": 0,
    "video": "Sv4OSlUun3c",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "2KqKu9seZepmo9uKo6VyD8",
@@ -311,7 +339,8 @@
    "seconds": 301,
    "bpm": 0,
    "video": "W53MirBGTAU",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "2aBIeTeX0QL6RS6TzFisrN",
@@ -321,7 +350,8 @@
    "bpm": 0,
    "video": "FCMwmVLWKLA",
    "backup": "_4FjWtH83Ho",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "6GVxEUCVEbRSjV9YcTCaCq",
@@ -331,7 +361,8 @@
    "bpm": 0,
    "video": "OboG6heGIuY",
    "backup": "bIH3QYUIuEM",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "4o5CBnaJJlgUEoGWJVTnVI",
@@ -340,7 +371,8 @@
    "seconds": 365,
    "bpm": 0,
    "video": "RE8pOLm9v1E",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "62xgZndm9gNlh8fJEfio6F",
@@ -350,7 +382,8 @@
    "bpm": 0,
    "video": "XYpLQk0VDq4",
    "backup": "hazYYBSdTeI",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "7I5TgzRBPcnUafTJaZFbfy",
@@ -360,7 +393,8 @@
    "bpm": 0,
    "video": "9869DezEfzI",
    "backup": "NhGoZLudKyk",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "6fRLrrBdeLToeH30d2aCfA",
@@ -369,7 +403,8 @@
    "seconds": 237,
    "bpm": 0,
    "video": "BOQl3ijKQ10",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "5RBVJV7ZAE6xkpvciuJiKe",
@@ -379,7 +414,8 @@
    "bpm": 0,
    "video": "LLUjte-z0ss",
    "backup": "ZGWaBJc1UrY",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "5A0FrDpLzG03YI9rmTiug5",
@@ -398,7 +434,8 @@
    "seconds": 150,
    "bpm": 0,
    "video": "V4RQsPECTdM",
-   "backup": "8O9P5Us_eVo"
+   "backup": "8O9P5Us_eVo",
+   "beats": true
   },
   {
    "id": "5dAxeuDkIkpa6wZpMOuG9i",
@@ -408,7 +445,8 @@
    "bpm": 75.9,
    "video": "yg2YLYtQSXU",
    "backup": "HamwWdFI8Rg",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "4KcH1ZRV2W1q7Flq0QqC76",
@@ -417,7 +455,8 @@
    "seconds": 134,
    "bpm": 88.3,
    "video": "skdE0KAFCEA",
-   "backup": "8nYXTsbwsxA"
+   "backup": "8nYXTsbwsxA",
+   "beats": true
   },
   {
    "id": "61MZN0yyMWSEwrLPUUGfgJ",
@@ -426,7 +465,8 @@
    "seconds": 170,
    "bpm": 0,
    "video": "y3TQnMtUYwU",
-   "backup": "yCW7Aw8ugOI"
+   "backup": "yCW7Aw8ugOI",
+   "beats": true
   },
   {
    "id": "6L89mwZXSOwYl76YXfX13s",
@@ -443,7 +483,8 @@
    "artist": "Nirvana",
    "seconds": 170,
    "bpm": 0,
-   "video": "JtWaCViY_tc"
+   "video": "JtWaCViY_tc",
+   "beats": true
   },
   {
    "id": "59WN2psjkt1tyaxjspN8fp",
@@ -452,7 +493,8 @@
    "seconds": 314,
    "bpm": 128.8,
    "video": "2o9aoL0NWpw",
-   "backup": "bWXazVhlyxQ"
+   "backup": "bWXazVhlyxQ",
+   "beats": true
   },
   {
    "id": "2nLtzopw4rPReszdYBJU6h",
@@ -480,7 +522,8 @@
    "seconds": 200,
    "bpm": 0,
    "video": "HmvPh-55ZPA",
-   "backup": "I6kfin-UeAQ"
+   "backup": "I6kfin-UeAQ",
+   "beats": true
   },
   {
    "id": "3gVXAW2pduBl7tzjAGUVRb",
@@ -508,7 +551,8 @@
    "seconds": 233,
    "bpm": 0,
    "video": "IGyO6Anmuxk",
-   "backup": "P-L_5HedJbw"
+   "backup": "P-L_5HedJbw",
+   "beats": true
   },
   {
    "id": "6HvUYS1xDfTCGWoeVrv3XS",
@@ -517,7 +561,8 @@
    "seconds": 165,
    "bpm": 0,
    "video": "xoLE2yEvuPM",
-   "backup": "sT0g16_LQaQ"
+   "backup": "sT0g16_LQaQ",
+   "beats": true
   },
   {
    "id": "3z5ggGtcs4t8pizW521gW9",
@@ -525,7 +570,8 @@
    "artist": "L7",
    "seconds": 235,
    "bpm": 116,
-   "video": "g-UOTOqtU0M"
+   "video": "g-UOTOqtU0M",
+   "beats": true
   },
   {
    "id": "11LmqTE2naFULdEP94AUBa",
@@ -543,7 +589,8 @@
    "seconds": 224,
    "bpm": 0,
    "video": "P0bHAyGhxE8",
-   "backup": "1o-wiosXJB8"
+   "backup": "1o-wiosXJB8",
+   "beats": true
   },
   {
    "id": "0Tw60ETiprzweU3AYHuTdq",
@@ -570,7 +617,8 @@
    "seconds": 250,
    "bpm": 0,
    "video": "SB3wAJjJP6c",
-   "backup": "2MRdtXWcgIw"
+   "backup": "2MRdtXWcgIw",
+   "beats": true
   },
   {
    "id": "1fJFuvU2ldmeAm5nFIHcPP",
@@ -589,7 +637,8 @@
    "seconds": 121,
    "bpm": 129.9,
    "video": "SQrKCytWbj8",
-   "backup": "Bz4l9_bzfZM"
+   "backup": "Bz4l9_bzfZM",
+   "beats": true
   },
   {
    "id": "1MQTmpYOZ6fcMQc56Hdo7T",
@@ -597,7 +646,8 @@
    "artist": "Rage Against The Machine",
    "seconds": 206,
    "bpm": 0,
-   "video": "JbyaPmv5Gc0"
+   "video": "JbyaPmv5Gc0",
+   "beats": true
   },
   {
    "id": "2PN0JeaGtkHrlcmwZFWzBM",
@@ -615,7 +665,8 @@
    "artist": "Green Day",
    "seconds": 134,
    "bpm": 0,
-   "video": "kCTx0PUMTkY"
+   "video": "kCTx0PUMTkY",
+   "beats": true
   },
   {
    "id": "0vGCxnTwYZFtOAW3oz28kd",
@@ -624,7 +675,8 @@
    "seconds": 92,
    "bpm": 0,
    "video": "ynmHLMIOXIg",
-   "backup": "MXcjg9o9HJ8"
+   "backup": "MXcjg9o9HJ8",
+   "beats": true
   },
   {
    "id": "0MsrWnxQZxPAcov7c74sSo",
@@ -641,7 +693,8 @@
    "seconds": 172,
    "bpm": 0,
    "video": "IiuPFwt1Nm8",
-   "backup": "e-RPEr_WXpM"
+   "backup": "e-RPEr_WXpM",
+   "beats": true
   },
   {
    "id": "7ERZgMLgpVhrp2D6JYy02t",
@@ -650,7 +703,8 @@
    "seconds": 183,
    "bpm": 0,
    "video": "HfLk4o6ybCU",
-   "backup": "Jrxxto5dNQo"
+   "backup": "Jrxxto5dNQo",
+   "beats": true
   },
   {
    "id": "2xIlEsioAFODKpsVgVNrrQ",
@@ -666,7 +720,8 @@
    "artist": "Pixies",
    "seconds": 236,
    "bpm": 0,
-   "video": "BdR-XpNNwDM"
+   "video": "BdR-XpNNwDM",
+   "beats": true
   },
   {
    "id": "1awOrbCnB720JvXYCY2Lmg",
@@ -675,7 +730,8 @@
    "seconds": 181,
    "bpm": 0,
    "video": "anVauyMv-nE",
-   "backup": "QhiP3F3tIE4"
+   "backup": "QhiP3F3tIE4",
+   "beats": true
   },
   {
    "id": "4LJhJ6DQS7NwE7UKtvcM52",
@@ -684,7 +740,8 @@
    "seconds": 148,
    "bpm": 0,
    "video": "BsnddlzfV3A",
-   "backup": "K7l5ZeVVoCA"
+   "backup": "K7l5ZeVVoCA",
+   "beats": true
   },
   {
    "id": "5UWwZ5lm5PKu6eKsHAGxOk",
@@ -722,7 +779,8 @@
    "seconds": 214,
    "bpm": 0,
    "video": "-YQ8IbVIwPM",
-   "backup": "MFmhftOjiA8"
+   "backup": "MFmhftOjiA8",
+   "beats": true
   },
   {
    "id": "4IvZLDtwBHmBmwgDIUbuwa",
@@ -784,7 +842,8 @@
    "seconds": 280,
    "bpm": 0,
    "video": "PZUS6M64o50",
-   "backup": "iR5RY7pnMGI"
+   "backup": "iR5RY7pnMGI",
+   "beats": true
   },
   {
    "id": "3LRJbFT9rKoKv4aW7PuBJC",
@@ -802,7 +861,8 @@
    "artist": "The Offspring",
    "seconds": 178,
    "bpm": 0,
-   "video": "weqK155M_4o"
+   "video": "weqK155M_4o",
+   "beats": true
   },
   {
    "id": "5YBVDvTSSSiqv7KZDeUlXA",
@@ -810,7 +870,8 @@
    "artist": "Rage Against The Machine",
    "seconds": 274,
    "bpm": 0,
-   "video": "nof3EZ2IAk0"
+   "video": "nof3EZ2IAk0",
+   "beats": true
   },
   {
    "id": "1Ic9pKxGSJGM0LKeqf6lGe",
@@ -854,7 +915,8 @@
    "artist": "Neck Deep",
    "seconds": 177,
    "bpm": 0,
-   "video": "XTrcG0ZvCSE"
+   "video": "XTrcG0ZvCSE",
+   "beats": true
   },
   {
    "id": "3wcT7Bndd1w4dVsKhEXcEm",
@@ -862,7 +924,8 @@
    "artist": "Neck Deep",
    "seconds": 193,
    "bpm": 0,
-   "video": "LS0dWGSWvD4"
+   "video": "LS0dWGSWvD4",
+   "beats": true
   },
   {
    "id": "2V79FEzhEyawL1xshT42B5",
@@ -880,7 +943,8 @@
    "seconds": 219,
    "bpm": 0,
    "video": "A3du2DGwtuI",
-   "backup": "lROGjLQQHAg"
+   "backup": "lROGjLQQHAg",
+   "beats": true
   },
   {
    "id": "6GtX0jaNL8IjVQfrDBx81z",
@@ -994,7 +1058,8 @@
    "seconds": 181,
    "bpm": 0,
    "video": "eEORxpfQMTA",
-   "backup": "QY5zKMkYINs"
+   "backup": "QY5zKMkYINs",
+   "beats": true
   },
   {
    "id": "0pwObEOHolQZSldJ2q1wpy",
@@ -1013,7 +1078,8 @@
    "seconds": 255,
    "bpm": 0,
    "video": "cj8St8BscwE",
-   "backup": "wVnRfJzHkYo"
+   "backup": "wVnRfJzHkYo",
+   "beats": true
   },
   {
    "id": "37gG4GPeTRPKKdXYx3zTRC",
@@ -1088,7 +1154,8 @@
    "seconds": 236,
    "bpm": 0,
    "video": "ZP657058PbQ",
-   "backup": "jBfygUiS50g"
+   "backup": "jBfygUiS50g",
+   "beats": true
   },
   {
    "id": "3SS7UkDyeCPKJ7ld24QbFP",
@@ -1097,7 +1164,8 @@
    "seconds": 245,
    "bpm": 0,
    "video": "_XFFNwyvgcY",
-   "backup": "Q_XDAE58e9o"
+   "backup": "Q_XDAE58e9o",
+   "beats": true
   },
   {
    "id": "429IbFR4yp2J81CeTwF5iY",
@@ -1105,7 +1173,8 @@
    "artist": "Jimmy Eat World",
    "seconds": 220,
    "bpm": 0,
-   "video": "J7y0AG4PHJc"
+   "video": "J7y0AG4PHJc",
+   "beats": true
   },
   {
    "id": "2HY0xuuAqkGAlocHJ2Plu3",
@@ -1114,7 +1183,8 @@
    "seconds": 229,
    "bpm": 0,
    "video": "iNgEgi9WUzQ",
-   "backup": "VVtD4qMy5Hc"
+   "backup": "VVtD4qMy5Hc",
+   "beats": true
   },
   {
    "id": "4pImG3RdbaGfanzQOTFgyr",
@@ -1123,7 +1193,8 @@
    "seconds": 220,
    "bpm": 0,
    "video": "RH-dnsXgaIM",
-   "backup": "QfcLcDBII78"
+   "backup": "QfcLcDBII78",
+   "beats": true
   },
   {
    "id": "37mcskMYPUoi0ZlqAPBByr",
@@ -1131,7 +1202,8 @@
    "artist": "Hundred Reasons",
    "seconds": 211,
    "bpm": 0,
-   "video": "PvAL_EBxKPc"
+   "video": "PvAL_EBxKPc",
+   "beats": true
   }
  ],
  "alt": [
@@ -1150,7 +1222,8 @@
    "artist": "The Cranberries",
    "seconds": 272,
    "bpm": 0,
-   "video": "SezuFrHm8f0"
+   "video": "SezuFrHm8f0",
+   "beats": true
   },
   {
    "id": "57iDDD9N9tTWe75x6qhStw",
@@ -1167,7 +1240,8 @@
    "artist": "The Strokes",
    "seconds": 194,
    "bpm": 104,
-   "video": "phDGgIvwAmw"
+   "video": "phDGgIvwAmw",
+   "beats": true
   },
   {
    "id": "1v2zyAJrChw5JnfafSkwkJ",
@@ -1185,7 +1259,8 @@
    "artist": "The Strokes",
    "seconds": 184,
    "bpm": 0,
-   "video": "2u4ZlLpY7_Y"
+   "video": "2u4ZlLpY7_Y",
+   "beats": true
   },
   {
    "id": "6lQE6LF3MU63Z6VyhPxaV3",
@@ -1214,7 +1289,8 @@
    "seconds": 257,
    "bpm": 0,
    "video": "7fv84nPfTH0",
-   "backup": "7qFfFVSerQo"
+   "backup": "7qFfFVSerQo",
+   "beats": true
   },
   {
    "id": "5OQsiBsky2k2kDKy2bX2eT",
@@ -1241,7 +1317,8 @@
    "seconds": 212,
    "bpm": 0,
    "video": "JlFFdhXYwxo",
-   "backup": "cnxsIQ_XDoU"
+   "backup": "cnxsIQ_XDoU",
+   "beats": true
   },
   {
    "id": "10nyNJ6zNy2YVYLrcwLccB",
@@ -1267,7 +1344,8 @@
    "artist": "Gorillaz",
    "seconds": 234,
    "bpm": 120.4,
-   "video": "p00v9ZFhWJM"
+   "video": "p00v9ZFhWJM",
+   "beats": true
   },
   {
    "id": "7mEGddVRDdESAibWOnbXoA",
@@ -1275,7 +1353,8 @@
    "artist": "The Cure",
    "seconds": 312,
    "bpm": 0,
-   "video": "_-yuWLN4g-o"
+   "video": "_-yuWLN4g-o",
+   "beats": true
   },
   {
    "id": "61JDaStnXY3vbaEjliB5WA",
@@ -1283,7 +1362,8 @@
    "artist": "Blur",
    "seconds": 299,
    "bpm": 0,
-   "video": "_tsv8tipQUs"
+   "video": "_tsv8tipQUs",
+   "beats": true
   },
   {
    "id": "5rTIpPWeO0IL4HWlGWrz5G",
@@ -1292,7 +1372,8 @@
    "seconds": 170,
    "bpm": 82.6,
    "video": "khyduwR1Uyw",
-   "backup": "30w8DyEJ__0"
+   "backup": "30w8DyEJ__0",
+   "beats": true
   },
   {
    "id": "1Ic9pKxGSJGM0LKeqf6lGe",
@@ -1319,7 +1400,8 @@
    "artist": "Arcade Fire",
    "seconds": 315,
    "bpm": 0,
-   "video": "D1r9_zdygpw"
+   "video": "D1r9_zdygpw",
+   "beats": true
   },
   {
    "id": "04uR2cdkgiaLIzebPcs25m",
@@ -1327,7 +1409,8 @@
    "artist": "Grizzly Bear",
    "seconds": 246,
    "bpm": 79.9,
-   "video": "QSNVMVNKS7k"
+   "video": "QSNVMVNKS7k",
+   "beats": true
   },
   {
    "id": "0YJ9FWWHn9EfnN0lHwbzvV",
@@ -1345,7 +1428,8 @@
    "seconds": 300,
    "bpm": 0,
    "video": "HgMAwBZ2M3w",
-   "backup": "cfOa1a8hYP8"
+   "backup": "cfOa1a8hYP8",
+   "beats": true
   },
   {
    "id": "3DpuYpzkvUWXbmzCm6pfzR",
@@ -1354,7 +1438,8 @@
    "seconds": 221,
    "bpm": 0,
    "video": "qIm0fsMo0Rg",
-   "backup": "yI2oS2hoL0k"
+   "backup": "yI2oS2hoL0k",
+   "beats": true
   },
   {
    "id": "6LgJvl0Xdtc73RJ1mmpotq",
@@ -1363,7 +1448,8 @@
    "seconds": 387,
    "bpm": 0,
    "video": "DExBeFCx3mQ",
-   "backup": "Lt8AfIeJOxw"
+   "backup": "Lt8AfIeJOxw",
+   "beats": true
   },
   {
    "id": "2kRFrWaLWiKq48YYVdGcm8",
@@ -1407,7 +1493,8 @@
    "seconds": 156,
    "bpm": 0,
    "video": "4KLVnmChtIE",
-   "backup": "latEhwt1uis"
+   "backup": "latEhwt1uis",
+   "beats": true
   },
   {
    "id": "5fbQCQt91LsVgXusFS0CCD",
@@ -1452,7 +1539,8 @@
    "artist": "Arctic Monkeys",
    "seconds": 331,
    "bpm": 0,
-   "video": "zMupng6KQeE"
+   "video": "zMupng6KQeE",
+   "beats": true
   },
   {
    "id": "75WFyYrXPMAWyN6jOBB7IC",
@@ -1471,7 +1559,8 @@
    "seconds": 301,
    "bpm": 0,
    "video": "ykYMLQqD2kY",
-   "backup": "2uOyfqVuonQ"
+   "backup": "2uOyfqVuonQ",
+   "beats": true
   },
   {
    "id": "0WZZJ0mDKIkLfL0710ssZt",
@@ -1594,7 +1683,8 @@
    "seconds": 239,
    "bpm": 0,
    "video": "ZirJSfvc-Mk",
-   "backup": "IxAqJ7c0zm0"
+   "backup": "IxAqJ7c0zm0",
+   "beats": true
   },
   {
    "id": "6cnw3JOLMgBYA2PLydO8mU",
@@ -1603,7 +1693,8 @@
    "seconds": 262,
    "bpm": 0,
    "video": "OK2Mi5U5dcE",
-   "backup": "-u6DvRyyKGU"
+   "backup": "-u6DvRyyKGU",
+   "beats": true
   },
   {
    "id": "1VcIbyyDX8j0GNxSlsRFeJ",
@@ -1612,7 +1703,8 @@
    "seconds": 184,
    "bpm": 0,
    "video": "NF_JMkZpuLg",
-   "backup": "4TwC5PKL1Ow"
+   "backup": "4TwC5PKL1Ow",
+   "beats": true
   },
   {
    "id": "1dyTcli07c77mtQK3ahUZR",
@@ -1647,7 +1739,8 @@
    "artist": "Blur",
    "seconds": 291,
    "bpm": 0,
-   "video": "LCp77Yf54_k"
+   "video": "LCp77Yf54_k",
+   "beats": true
   },
   {
    "id": "6Hmj7SrLRbreLVfVS7mV1S",
@@ -1675,7 +1768,8 @@
    "seconds": 176,
    "bpm": 0,
    "video": "kSC_IoD-Bxw",
-   "backup": "zZmCDDeD-ks"
+   "backup": "zZmCDDeD-ks",
+   "beats": true
   },
   {
    "id": "6pb5BBnIM5IM7R1cqag6rE",
@@ -1703,7 +1797,8 @@
    "seconds": 215,
    "bpm": 0,
    "video": "_1RYVmLFaK8",
-   "backup": "mGgMZpGYiy8"
+   "backup": "mGgMZpGYiy8",
+   "beats": true
   },
   {
    "id": "0hDQV9X1Da5JrwhK8gu86p",
@@ -1711,7 +1806,8 @@
    "artist": "Yeah Yeah Yeahs",
    "seconds": 220,
    "bpm": 0,
-   "video": "UKRo86ccTtY"
+   "video": "UKRo86ccTtY",
+   "beats": true
   },
   {
    "id": "3KANrKOFYyAxfjQJHkgBdb",
@@ -1720,7 +1816,8 @@
    "seconds": 234,
    "bpm": 0,
    "video": "dy3O9N479i8",
-   "backup": "Dp4m2v4q_bg"
+   "backup": "Dp4m2v4q_bg",
+   "beats": true
   },
   {
    "id": "2fXKyAyPrEa24c6PJyqznF",
@@ -1729,7 +1826,8 @@
    "seconds": 352,
    "bpm": 0,
    "video": "TZOdKdxP8Wk",
-   "backup": "t7HNUVCv_X0"
+   "backup": "t7HNUVCv_X0",
+   "beats": true
   },
   {
    "id": "1kAZE1Wtwg8sd7lCyLUweb",
@@ -1737,7 +1835,8 @@
    "artist": "Arcade Fire",
    "seconds": 313,
    "bpm": 0,
-   "video": "306cL4zf5GA"
+   "video": "306cL4zf5GA",
+   "beats": true
   },
   {
    "id": "003vvx7Niy0yvhvHt4a68B",
@@ -1780,7 +1879,8 @@
    "artist": "Joy Division",
    "seconds": 173,
    "bpm": 0,
-   "video": "y2dOn5L1jPU"
+   "video": "y2dOn5L1jPU",
+   "beats": true
   },
   {
    "id": "7k42ztYdHyKWrKrENxwjkV",
@@ -1808,7 +1908,8 @@
    "seconds": 181,
    "bpm": 0,
    "video": "l3kg5lTswA0",
-   "backup": "aJg4OJxp-co"
+   "backup": "aJg4OJxp-co",
+   "beats": true
   },
   {
    "id": "7zPxIh1c3kJaNwmjdZ3GQX",
@@ -1835,7 +1936,8 @@
    "seconds": 209,
    "bpm": 0,
    "video": "ktxc0JmzqRk",
-   "backup": "jb1SkDjaXk8"
+   "backup": "jb1SkDjaXk8",
+   "beats": true
   },
   {
    "id": "1SKPmfSYaPsETbRHaiA18G",
@@ -1844,7 +1946,8 @@
    "seconds": 237,
    "bpm": 0,
    "video": "0LuignGmX_0",
-   "backup": "Oextk-If8HQ"
+   "backup": "Oextk-If8HQ",
+   "beats": true
   },
   {
    "id": "5ikdUUm6JbnEVnp35c7dvy",
@@ -1927,7 +2030,8 @@
    "seconds": 288,
    "bpm": 90.5,
    "video": "aG7RAc4IVJk",
-   "levels": true
+   "levels": true,
+   "beats": true
   },
   {
    "id": "37pKTyMwalomKCZjxTc2QZ",
@@ -1989,7 +2093,8 @@
    "artist": "Stereolab",
    "seconds": 354,
    "bpm": 0,
-   "video": "wUewmrKKYYk"
+   "video": "wUewmrKKYYk",
+   "beats": true
   },
   {
    "id": "7uv632EkfwYhXoqf8rhYrg",
@@ -1998,7 +2103,8 @@
    "seconds": 380,
    "bpm": 0,
    "video": "66A_3uwuZ_I",
-   "backup": "HLrqNhgdiC0"
+   "backup": "HLrqNhgdiC0",
+   "beats": true
   },
   {
    "id": "2EEinN4Zk8MUv4OQuLsTBj",
@@ -2018,7 +2124,8 @@
    "bpm": 0,
    "video": "9869DezEfzI",
    "backup": "NhGoZLudKyk",
-   "levels": true
+   "levels": true,
+   "beats": true
   }
  ],
  "rock": [
@@ -2029,7 +2136,8 @@
    "seconds": 251,
    "bpm": 0,
    "video": "mM3Vmn4pdog",
-   "backup": "PIFUWHvSixw"
+   "backup": "PIFUWHvSixw",
+   "beats": true
   },
   {
    "id": "3QZ7uX97s82HFYSmQUAN1D",
@@ -2076,7 +2184,8 @@
    "artist": "Eagles",
    "seconds": 391,
    "bpm": 73.6,
-   "video": "BciS5krYL80"
+   "video": "BciS5krYL80",
+   "beats": true
   },
   {
    "id": "1hlveB9M6ijHZRbzZ2teyh",
@@ -2084,7 +2193,8 @@
    "artist": "Twisted Sister",
    "seconds": 220,
    "bpm": 0,
-   "video": "orsonBB3Lf4"
+   "video": "orsonBB3Lf4",
+   "beats": true
   },
   {
    "id": "2PzU4IB8Dr6mxV3lHuaG34",
@@ -2093,7 +2203,8 @@
    "seconds": 223,
    "bpm": 0,
    "video": "eUpb-ALfUzc",
-   "backup": "ySppDOLmiSQ"
+   "backup": "ySppDOLmiSQ",
+   "beats": true
   },
   {
    "id": "0GONea6G2XdnHWjNZd6zt3",
@@ -2101,7 +2212,8 @@
    "artist": "Bryan Adams",
    "seconds": 216,
    "bpm": 0,
-   "video": "9f06QZCVUHg"
+   "video": "9f06QZCVUHg",
+   "beats": true
   },
   {
    "id": "1QEEqeFIZktqIpPI4jSVSF",
@@ -2109,7 +2221,8 @@
    "artist": "Boston",
    "seconds": 285,
    "bpm": 108.7,
-   "video": "ufQUxoidxkM"
+   "video": "ufQUxoidxkM",
+   "beats": true
   },
   {
    "id": "63T7DJ1AFDD6Bn8VzG6JE8",
@@ -2163,7 +2276,8 @@
    "seconds": 181,
    "bpm": 0,
    "video": "3xZzGtDW2p4",
-   "backup": "hHc7bR6y06M"
+   "backup": "hHc7bR6y06M",
+   "beats": true
   },
   {
    "id": "23IJ5wLRhEZ9DOuia5mPiZ",
@@ -2171,7 +2285,8 @@
    "artist": "The Who",
    "seconds": 382,
    "bpm": 0,
-   "video": "LYb_nqU_43w"
+   "video": "LYb_nqU_43w",
+   "beats": true
   },
   {
    "id": "5EWPGh7jbTNO2wakv8LjUI",
@@ -2180,7 +2295,8 @@
    "seconds": 547,
    "bpm": 0,
    "video": "MQNRKX8GwPo",
-   "backup": "IGLVMBTIAPE"
+   "backup": "IGLVMBTIAPE",
+   "beats": true
   },
   {
    "id": "05RgAMGypEvqhNs5hPCbMS",
@@ -2189,7 +2305,8 @@
    "seconds": 210,
    "bpm": 0,
    "video": "YRFKU6QvBJY",
-   "backup": "2wHU5ocfFsA"
+   "backup": "2wHU5ocfFsA",
+   "beats": true
   },
   {
    "id": "6ToM0uwxtPKo9CMpbPGYvM",
@@ -2207,7 +2324,8 @@
    "seconds": 274,
    "bpm": 99.3,
    "video": "15aa3WIHk5M",
-   "backup": "82cJgPXU-ik"
+   "backup": "82cJgPXU-ik",
+   "beats": true
   },
   {
    "id": "6Vjk8MNXpQpi0F4BefdTyq",
@@ -2236,7 +2354,8 @@
    "seconds": 340,
    "bpm": 0,
    "video": "xODK_OwxpHM",
-   "backup": "MRI4UmRyXU4"
+   "backup": "MRI4UmRyXU4",
+   "beats": true
   },
   {
    "id": "0vJYFKg9z1IvZiQUyX19cD",
@@ -2281,7 +2400,8 @@
    "seconds": 168,
    "bpm": 0,
    "video": "lsZG7n7ries",
-   "backup": "2u-n__lHhWU"
+   "backup": "2u-n__lHhWU",
+   "beats": true
   },
   {
    "id": "63OFKbMaZSDZ4wtesuuq6f",
@@ -2319,7 +2439,8 @@
    "seconds": 318,
    "bpm": 0,
    "video": "5PgdZDXg0z0",
-   "backup": "tRNpjt29n6Y"
+   "backup": "tRNpjt29n6Y",
+   "beats": true
   },
   {
    "id": "0UvCh63URrLFcPkKt99hHd",
@@ -2386,7 +2507,8 @@
    "seconds": 205,
    "bpm": 0,
    "video": "Qtu22x9NHEs",
-   "backup": "JWQEmqPNfac"
+   "backup": "JWQEmqPNfac",
+   "beats": true
   },
   {
    "id": "0pNeVovbiZHkulpGeOx1Gj",
@@ -2434,7 +2556,8 @@
    "seconds": 324,
    "bpm": 0,
    "video": "A6-_w-hj7S4",
-   "backup": "x7ZZZxjhL3k"
+   "backup": "x7ZZZxjhL3k",
+   "beats": true
   },
   {
    "id": "2aoo2jlRnM3A0NyLQqMN2f",
@@ -2470,7 +2593,8 @@
    "artist": "Jimi Hendrix",
    "seconds": 171,
    "bpm": 0,
-   "video": "cbG7HEEPE1o"
+   "video": "cbG7HEEPE1o",
+   "beats": true
   },
   {
    "id": "389QX9Q1eUOEZ19vtzzI9O",
@@ -2479,7 +2603,8 @@
    "seconds": 285,
    "bpm": 0,
    "video": "bI8P6ZSHSvE",
-   "backup": "YFDg-pgE0Hk"
+   "backup": "YFDg-pgE0Hk",
+   "beats": true
   },
   {
    "id": "4MLBqAEzNN89o2M9h92Z26",
@@ -2581,7 +2706,8 @@
    "seconds": 205,
    "bpm": 0,
    "video": "6MbqzDm1uCo",
-   "backup": "AFckPkukF7g"
+   "backup": "AFckPkukF7g",
+   "beats": true
   },
   {
    "id": "4u2dUchYraxM1SFBHuE32o",
@@ -2590,7 +2716,8 @@
    "seconds": 147,
    "bpm": 0,
    "video": "EXT4aM7Py1I",
-   "backup": "Lr8uz46Hk2Q"
+   "backup": "Lr8uz46Hk2Q",
+   "beats": true
   },
   {
    "id": "4u9f8hqstB7iITDJNzKhQx",
@@ -2599,7 +2726,8 @@
    "seconds": 199,
    "bpm": 0,
    "video": "MgJ9K7cPRKk",
-   "backup": "fRipFYoji2A"
+   "backup": "fRipFYoji2A",
+   "beats": true
   },
   {
    "id": "5cHnoalJPx909Umw8EoroV",
@@ -2608,7 +2736,8 @@
    "seconds": 283,
    "bpm": 0,
    "video": "0jRafVKRg18",
-   "backup": "i2Owouevngg"
+   "backup": "i2Owouevngg",
+   "beats": true
   },
   {
    "id": "1fDsrQ23eTAVFElUMaf38X",
@@ -2636,7 +2765,8 @@
    "seconds": 193,
    "bpm": 0,
    "video": "Cpcye9GhCRc",
-   "backup": "CHxfOZH8cew"
+   "backup": "CHxfOZH8cew",
+   "beats": true
   },
   {
    "id": "0vI64OhYqTo6KYswDlx0yT",
@@ -2645,7 +2775,8 @@
    "seconds": 371,
    "bpm": 0,
    "video": "IQMvqGqsZHg",
-   "backup": "wbOTkDn49qI"
+   "backup": "wbOTkDn49qI",
+   "beats": true
   },
   {
    "id": "1aV8FeJiQpZXFY35rLNNu0",
@@ -2654,7 +2785,8 @@
    "seconds": 131,
    "bpm": 0,
    "video": "dfFrKks87OA",
-   "backup": "3ZajTkMu9kc"
+   "backup": "3ZajTkMu9kc",
+   "beats": true
   },
   {
    "id": "6IAVxNFi1W88UhDeyvOsdo",
@@ -2662,7 +2794,8 @@
    "artist": "Queen",
    "seconds": 256,
    "bpm": 0,
-   "video": "w3ay-dSVjZU"
+   "video": "w3ay-dSVjZU",
+   "beats": true
   },
   {
    "id": "4mn2kNTqiGLwaUR8JdhJ1l",
@@ -2671,7 +2804,8 @@
    "seconds": 270,
    "bpm": 0,
    "video": "RxDZFgBCHk4",
-   "backup": "PqW4GCmQSt4"
+   "backup": "PqW4GCmQSt4",
+   "beats": true
   },
   {
    "id": "0hqjsgWRfMBf2s8xsvRq1M",
@@ -2709,7 +2843,8 @@
    "seconds": 124,
    "bpm": 0,
    "video": "RhY1x8CpWeI",
-   "backup": "t0nzZ8-kIf0"
+   "backup": "t0nzZ8-kIf0",
+   "beats": true
   },
   {
    "id": "1PEgOBCi6NmX7soehc3IOk",
@@ -2748,7 +2883,8 @@
    "seconds": 703,
    "bpm": 0,
    "video": "BXqPNlng6uI",
-   "backup": "KFfch6-D_60"
+   "backup": "KFfch6-D_60",
+   "beats": true
   },
   {
    "id": "1gnP3cx9uzFAVll8OfBcqz",
@@ -2767,7 +2903,8 @@
    "seconds": 372,
    "bpm": 0,
    "video": "syNLBJ_Lq9E",
-   "backup": "ZAigkYd0ipE"
+   "backup": "ZAigkYd0ipE",
+   "beats": true
   },
   {
    "id": "7vDL10t1MWPh5TTqaa8cY3",
@@ -2776,7 +2913,8 @@
    "seconds": 272,
    "bpm": 0,
    "video": "P2tCd1uGRLE",
-   "backup": "guheEmG1j9E"
+   "backup": "guheEmG1j9E",
+   "beats": true
   },
   {
    "id": "2ClyE7EHo64kkl0HKwdL3i",
@@ -2831,7 +2969,8 @@
    "seconds": 199,
    "bpm": 0,
    "video": "B3oCB9RdiB4",
-   "backup": "T9Re0X-8p5o"
+   "backup": "T9Re0X-8p5o",
+   "beats": true
   },
   {
    "id": "5xUz3xvyPPrNfnBrh9IOZa",
@@ -2840,7 +2979,8 @@
    "seconds": 337,
    "bpm": 0,
    "video": "Bq8Xa09zyu4",
-   "backup": "lE-cts4_3iU"
+   "backup": "lE-cts4_3iU",
+   "beats": true
   },
   {
    "id": "2Cdvbe2G4hZsnhNMKyGrie",
@@ -2848,7 +2988,8 @@
    "artist": "Joan Jett & the Blackhearts",
    "seconds": 175,
    "bpm": 0,
-   "video": "8-hM3bTmV48"
+   "video": "8-hM3bTmV48",
+   "beats": true
   },
   {
    "id": "2K2M0TcglCRLLpFOzKeFZA",
@@ -2856,7 +2997,8 @@
    "artist": "Cream",
    "seconds": 250,
    "bpm": 0,
-   "video": "f3y8jf01UY8"
+   "video": "f3y8jf01UY8",
+   "beats": true
   },
   {
    "id": "5MMnwYs0hIxkENRsbkWJ2G",
@@ -2882,7 +3024,8 @@
    "seconds": 222,
    "bpm": 0,
    "video": "O6yeLNNVa4A",
-   "backup": "bsrQa_bagZs"
+   "backup": "bsrQa_bagZs",
+   "beats": true
   },
   {
    "id": "0qdQUeKVyevrbKhAo0ibxS",
@@ -2901,7 +3044,8 @@
    "seconds": 254,
    "bpm": 100.7,
    "video": "aBKEt3MhNMM",
-   "backup": "t365MuktYQs"
+   "backup": "t365MuktYQs",
+   "beats": true
   },
   {
    "id": "6C4LXC9UFH1IKiHYOp0BiJ",
@@ -2929,7 +3073,8 @@
    "seconds": 301,
    "bpm": 108,
    "video": "IzaXlq1Pdmk",
-   "backup": "-gsDBuHwqbM"
+   "backup": "-gsDBuHwqbM",
+   "beats": true
   },
   {
    "id": "4vO9dmzNRqDhFY3jD1a3P7",
@@ -2938,7 +3083,8 @@
    "seconds": 151,
    "bpm": 139.6,
    "video": "VbP4qf8PjfI",
-   "backup": "khjaSIz5tQo"
+   "backup": "khjaSIz5tQo",
+   "beats": true
   },
   {
    "id": "6q3URBXG6Tr9pMU0bOlvrc",
@@ -2947,7 +3093,8 @@
    "seconds": 186,
    "bpm": 73.8,
    "video": "ZkBA6nQUMcA",
-   "backup": "Jk_OJhx3d2U"
+   "backup": "Jk_OJhx3d2U",
+   "beats": true
   },
   {
    "id": "2EC9IJj7g0mN1Q5VrZkiYY",
@@ -2956,7 +3103,8 @@
    "seconds": 275,
    "bpm": 126.1,
    "video": "8jxhpOYNcDY",
-   "backup": "DJxCsVcZL2I"
+   "backup": "DJxCsVcZL2I",
+   "beats": true
   },
   {
    "id": "4DMKwE2E2iYDKY01C335Uw",
@@ -2965,7 +3113,8 @@
    "seconds": 323,
    "bpm": 126.9,
    "video": "tz6u9suVNlY",
-   "backup": "P5ZJui3aPoQ"
+   "backup": "P5ZJui3aPoQ",
+   "beats": true
   },
   {
    "id": "2Dsy7Ls7OuvG1fpjrKI5AE",
@@ -2982,7 +3131,8 @@
    "artist": "David Bowie",
    "seconds": 371,
    "bpm": 112.3,
-   "video": "YLp2cW7ICCU"
+   "video": "YLp2cW7ICCU",
+   "beats": true
   },
   {
    "id": "7pu8AhGUxHZSCWTkQ2eb5M",
@@ -2990,7 +3140,8 @@
    "artist": "Joan Jett & the Blackhearts",
    "seconds": 169,
    "bpm": 102.3,
-   "video": "LfCm57XdpO0"
+   "video": "LfCm57XdpO0",
+   "beats": true
   },
   {
    "id": "1zSzJAosfqJugLx7mZl5xt",
@@ -2999,7 +3150,8 @@
    "seconds": 208,
    "bpm": 88.8,
    "video": "QQqCV7W3kBw",
-   "backup": "ODRGLFQ-QcY"
+   "backup": "ODRGLFQ-QcY",
+   "beats": true
   },
   {
    "id": "2loweLvzkHJTe7sbbw1nO8",
@@ -3007,7 +3159,8 @@
    "artist": "Pink Floyd",
    "seconds": 248,
    "bpm": 114.4,
-   "video": "97Xfdx77NRI"
+   "video": "97Xfdx77NRI",
+   "beats": true
   },
   {
    "id": "52vA3CYKZqZVdQnzRrdZt6",
@@ -3015,7 +3168,8 @@
    "artist": "Bob Dylan",
    "seconds": 197,
    "bpm": 86.2,
-   "video": "90WD_ats6eE"
+   "video": "90WD_ats6eE",
+   "beats": true
   },
   {
    "id": "3UrDYCWfY6fTsiA63NNL27",
@@ -3032,7 +3186,8 @@
    "artist": "Bob Dylan",
    "seconds": 150,
    "bpm": 139.4,
-   "video": "z4R5crZylQ0"
+   "video": "z4R5crZylQ0",
+   "beats": true
   },
   {
    "id": "2ccUQnjjNWT0rsNnsBpsCA",
@@ -3056,7 +3211,8 @@
    "artist": "AC/DC",
    "seconds": 313,
    "bpm": 104.6,
-   "video": "GL56LY6fE0E"
+   "video": "GL56LY6fE0E",
+   "beats": true
   },
   {
    "id": "0kcEK7YuNNfE7jiTnXS1cm",
@@ -3065,7 +3221,8 @@
    "seconds": 303,
    "bpm": 71.6,
    "video": "GjbWxRM9H2U",
-   "backup": "SAMYGzwUTK4"
+   "backup": "SAMYGzwUTK4",
+   "beats": true
   },
   {
    "id": "6MOEQCtAWNSCmvg3SFKF5y",
@@ -3074,7 +3231,8 @@
    "seconds": 294,
    "bpm": 100.2,
    "video": "x-YI50fGMMg",
-   "backup": "GU35oCHGhJ0"
+   "backup": "GU35oCHGhJ0",
+   "beats": true
   },
   {
    "id": "3G0EALIIp5DAeIERxXBHmo",
@@ -3092,7 +3250,8 @@
    "seconds": 199,
    "bpm": 139.5,
    "video": "k4M53xndqiU",
-   "backup": "RAkOm7XLoQQ"
+   "backup": "RAkOm7XLoQQ",
+   "beats": true
   }
  ],
  "study": [
@@ -3102,7 +3261,8 @@
    "artist": "Home",
    "seconds": 272,
    "bpm": 0,
-   "video": "aqBFBQm7dcQ"
+   "video": "aqBFBQm7dcQ",
+   "beats": true
   },
   {
    "id": "2xbIB8namqQMtWw6FZ26VB",
@@ -3110,7 +3270,8 @@
    "artist": "Home",
    "seconds": 233,
    "bpm": 0,
-   "video": "_UToYshQtqM"
+   "video": "_UToYshQtqM",
+   "beats": true
   },
   {
    "id": "2vIk75cdCouH41VerW8Pj6",
@@ -3118,7 +3279,8 @@
    "artist": "Home",
    "seconds": 175,
    "bpm": 0,
-   "video": "bKLTrC5v6Hs"
+   "video": "bKLTrC5v6Hs",
+   "beats": true
   },
   {
    "id": "2MMUGOqJXwSWEY9yGYl8D2",
@@ -3127,7 +3289,8 @@
    "seconds": 269,
    "bpm": 0,
    "video": "OlLUtndzw7A",
-   "backup": "3lWE1nt6Cbc"
+   "backup": "3lWE1nt6Cbc",
+   "beats": true
   },
   {
    "id": "3tjwjBfPO1pyjhnrI0J5Nq",
@@ -3136,7 +3299,8 @@
    "seconds": 213,
    "bpm": 0,
    "video": "hFye8QW9piM",
-   "backup": "j4Jyev7iTlE"
+   "backup": "j4Jyev7iTlE",
+   "beats": true
   },
   {
    "id": "0YBS6C6lgMzcQKB8IT3WXB",
@@ -3145,7 +3309,8 @@
    "seconds": 288,
    "bpm": 100.8,
    "video": "WTWMyhRzPpA",
-   "backup": "K5jqz2X56A0"
+   "backup": "K5jqz2X56A0",
+   "beats": true
   },
   {
    "id": "7fNG4dLjvfNFrRLXDtt3EO",
@@ -3162,7 +3327,8 @@
    "seconds": 293,
    "bpm": 0,
    "video": "31CBwcTYm-w",
-   "backup": "HkLNYieXIUc"
+   "backup": "HkLNYieXIUc",
+   "beats": true
   },
   {
    "id": "5hSEdbmADd7DvnLvxyFbVk",
@@ -3171,7 +3337,8 @@
    "seconds": 251,
    "bpm": 70.7,
    "video": "ld8dTz7u5QQ",
-   "backup": "Ko2IEpr0AXI"
+   "backup": "Ko2IEpr0AXI",
+   "beats": true
   },
   {
    "id": "6cDy9WJaTKCiOfjkFOlHcS",
@@ -3188,7 +3355,8 @@
    "artist": "Home",
    "seconds": 234,
    "bpm": 0,
-   "video": "OP-TDzJEdQE"
+   "video": "OP-TDzJEdQE",
+   "beats": true
   },
   {
    "id": "0jFu49JoTilj0ffjsOvLnX",
@@ -3197,7 +3365,8 @@
    "seconds": 370,
    "bpm": 0,
    "video": "2gQA29Uou9Y",
-   "backup": "kUN3RHQaEy4"
+   "backup": "kUN3RHQaEy4",
+   "beats": true
   },
   {
    "id": "5hVucwpSuVoM1dwO3t4llE",
@@ -3206,7 +3375,8 @@
    "seconds": 217,
    "bpm": 0,
    "video": "RI2y_nk6F3Q",
-   "backup": "3Ax6jTZlu_g"
+   "backup": "3Ax6jTZlu_g",
+   "beats": true
   },
   {
    "id": "65r94rVdiMwqXyQFEr3tqT",
@@ -3214,7 +3384,8 @@
    "artist": "Home",
    "seconds": 213,
    "bpm": 85,
-   "video": "_8Gyye3NQRs"
+   "video": "_8Gyye3NQRs",
+   "beats": true
   },
   {
    "id": "6XeZna9NRNjUZDVHg3zB7v",
@@ -3231,7 +3402,8 @@
    "artist": "Home",
    "seconds": 213,
    "bpm": 0,
-   "video": "4ok58SJ1S9Q"
+   "video": "4ok58SJ1S9Q",
+   "beats": true
   },
   {
    "id": "3AGID0j8i6txgFuAAGLUvx",
@@ -3239,7 +3411,8 @@
    "artist": "Home",
    "seconds": 240,
    "bpm": 0,
-   "video": "OSx9Jouf0eA"
+   "video": "OSx9Jouf0eA",
+   "beats": true
   },
   {
    "id": "6xw5MhprxsbnXINmOjEzuT",
@@ -3247,7 +3420,8 @@
    "artist": "Home",
    "seconds": 207,
    "bpm": 0,
-   "video": "Nr7kXi9ipuA"
+   "video": "Nr7kXi9ipuA",
+   "beats": true
   },
   {
    "id": "56sRjLQIRWnYAx5EO8QU9l",
@@ -3264,7 +3438,8 @@
    "artist": "65daysofstatic",
    "seconds": 441,
    "bpm": 0,
-   "video": "I-1S8PjY8wE"
+   "video": "I-1S8PjY8wE",
+   "beats": true
   },
   {
    "id": "2XV5CUyw7gPVi18d718D4f",
@@ -3272,7 +3447,8 @@
    "artist": "Mort Garson",
    "seconds": 201,
    "bpm": 88.5,
-   "video": "LkesIsPGlSU"
+   "video": "LkesIsPGlSU",
+   "beats": true
   },
   {
    "id": "420ElyiJd7bA3Q1rHWOHVY",
@@ -3288,7 +3464,8 @@
    "artist": "Kyle Dixon & Michael Stein",
    "seconds": 158,
    "bpm": 120.4,
-   "video": "Ha2OcL_0gtM"
+   "video": "Ha2OcL_0gtM",
+   "beats": true
   },
   {
    "id": "5xbuJuQsTVheVZvX2AJVIv",
@@ -3296,7 +3473,8 @@
    "artist": "Max Richter, Daniel Hope, Konzerthaus Kammerorchester Berlin, Andre de Ridder",
    "seconds": 152,
    "bpm": 0,
-   "video": "XOx528b0FII"
+   "video": "XOx528b0FII",
+   "beats": true
   },
   {
    "id": "5Hf2h59YLInKlic7ooWZVd",
@@ -3313,7 +3491,8 @@
    "artist": "The Alan Parsons Project",
    "seconds": 115,
    "bpm": 0,
-   "video": "UywKZcH_Wk0"
+   "video": "UywKZcH_Wk0",
+   "beats": true
   },
   {
    "id": "3WJOYgES7c9xWRsG4J7PU7",
@@ -3330,7 +3509,8 @@
    "artist": "Toby Fox",
    "seconds": 142,
    "bpm": 130,
-   "video": "fduyBqxhXKs"
+   "video": "fduyBqxhXKs",
+   "beats": true
   },
   {
    "id": "34Fk9qZrHGHYvpD1bX71TK",
@@ -3362,7 +3542,8 @@
    "artist": "Kevin MacLeod",
    "seconds": 217,
    "bpm": 0,
-   "video": "fhX6MyNEErY"
+   "video": "fhX6MyNEErY",
+   "beats": true
   },
   {
    "id": "1hSIqbC8ziL0CmqyIQU7c9",
@@ -3379,7 +3560,8 @@
    "artist": "Daniel Pemberton",
    "seconds": 301,
    "bpm": 0,
-   "video": "Eo7Dw0wbHgA"
+   "video": "Eo7Dw0wbHgA",
+   "beats": true
   },
   {
    "id": "0Ba3YgCizrNLrz0tZouATe",
@@ -3406,7 +3588,8 @@
    "seconds": 274,
    "bpm": 0,
    "video": "LeILSPhyExw",
-   "backup": "_sTwNN8uAGc"
+   "backup": "_sTwNN8uAGc",
+   "beats": true
   },
   {
    "id": "75Ml44CCprAbusMbPZuHEr",
@@ -3414,7 +3597,8 @@
    "artist": "Aphex Twin",
    "seconds": 231,
    "bpm": 0,
-   "video": "nsLVeV7nu14"
+   "video": "nsLVeV7nu14",
+   "beats": true
   },
   {
    "id": "0Rr5Lw09CzqcchhsH0Pmhs",
@@ -3422,7 +3606,8 @@
    "artist": "Pat Metheny Group",
    "seconds": 338,
    "bpm": 0,
-   "video": "Tb6h7rjRAYs"
+   "video": "Tb6h7rjRAYs",
+   "beats": true
   },
   {
    "id": "10ZgUdYwSX4MNhgDPTIIyN",
@@ -3439,7 +3624,8 @@
    "seconds": 234,
    "bpm": 0,
    "video": "Xat7IDu6UPI",
-   "backup": "Alm8_P8OmRM"
+   "backup": "Alm8_P8OmRM",
+   "beats": true
   },
   {
    "id": "5FNRvk1Sdnsu9DtjogRfJv",
@@ -3448,7 +3634,8 @@
    "seconds": 266,
    "bpm": 0,
    "video": "QZWSV7Oj2RI",
-   "backup": "4nHUywHrtUI"
+   "backup": "4nHUywHrtUI",
+   "beats": true
   },
   {
    "id": "6QFBegIoqh97oYMc82VsRb",
@@ -3456,7 +3643,8 @@
    "artist": "Moby",
    "seconds": 345,
    "bpm": 0,
-   "video": "ITU6fVtbhLg"
+   "video": "ITU6fVtbhLg",
+   "beats": true
   },
   {
    "id": "3grYCR6mxXdCrhWv6WmFis",
@@ -3481,7 +3669,8 @@
    "artist": "Aphex Twin",
    "seconds": 311,
    "bpm": 0,
-   "video": "ulj5UJ5GHvE"
+   "video": "ulj5UJ5GHvE",
+   "beats": true
   },
   {
    "id": "797AyTQcqoQgqWQ1Qz184Y",
@@ -3527,7 +3716,8 @@
    "artist": "Uncle Kracker",
    "seconds": 256,
    "bpm": 76,
-   "video": "A69BertdSt4"
+   "video": "A69BertdSt4",
+   "beats": true
   },
   {
    "id": "7DD7eSuYSC5xk2ArU62esN",
@@ -3612,7 +3802,8 @@
    "artist": "Joan Jett & the Blackhearts",
    "seconds": 175,
    "bpm": 0,
-   "video": "8-hM3bTmV48"
+   "video": "8-hM3bTmV48",
+   "beats": true
   },
   {
    "id": "7CZiDzGVjUssMSOXrDNYHL",
@@ -3639,7 +3830,8 @@
    "artist": "Bob Dylan",
    "seconds": 150,
    "bpm": 0,
-   "video": "z4R5crZylQ0"
+   "video": "z4R5crZylQ0",
+   "beats": true
   },
   {
    "id": "6kotXaSQaGYxE62hVpdHWu",
@@ -3703,7 +3895,8 @@
    "artist": "Queen",
    "seconds": 258,
    "bpm": 0,
-   "video": "5CLpG1uspBQ"
+   "video": "5CLpG1uspBQ",
+   "beats": true
   },
   {
    "id": "3N25RDKNufh7Sz8v7fwtUP",
@@ -3712,7 +3905,8 @@
    "seconds": 227,
    "bpm": 0,
    "video": "1kn11cnqqFw",
-   "backup": "LpXWyp6JF-k"
+   "backup": "LpXWyp6JF-k",
+   "beats": true
   },
   {
    "id": "18AXbzPzBS8Y3AkgSxzJPb",
@@ -3739,7 +3933,8 @@
    "seconds": 295,
    "bpm": 92.8,
    "video": "QAo_Ycocl1E",
-   "backup": "1yLNtddTIN8"
+   "backup": "1yLNtddTIN8",
+   "beats": true
   },
   {
    "id": "4S1VYqwfkLit9mKVY3MXoo",
@@ -3778,7 +3973,8 @@
    "seconds": 233,
    "bpm": 0,
    "video": "AT_0zXw2rRo",
-   "backup": "TMSlTQmDLx4"
+   "backup": "TMSlTQmDLx4",
+   "beats": true
   },
   {
    "id": "0ikz6tENMONtK6qGkOrU3c",
@@ -3805,7 +4001,8 @@
    "artist": "Chris de Burgh",
    "seconds": 256,
    "bpm": 0,
-   "video": "9HMDUtirtJM"
+   "video": "9HMDUtirtJM",
+   "beats": true
   },
   {
    "id": "5zA8vzDGqPl2AzZkEYQGKh",
@@ -3814,7 +4011,8 @@
    "seconds": 198,
    "bpm": 0,
    "video": "H6M0EulApMM",
-   "backup": "hCuMWrfXG4E"
+   "backup": "hCuMWrfXG4E",
+   "beats": true
   },
   {
    "id": "1JSTJqkT5qHq8MDJnJbRE1",
@@ -3822,7 +4020,8 @@
    "artist": "The Police",
    "seconds": 254,
    "bpm": 0,
-   "video": "-SaUrDhp034"
+   "video": "-SaUrDhp034",
+   "beats": true
   },
   {
    "id": "3plZG4ZdlqxIIZUSfieVO7",
@@ -3849,7 +4048,8 @@
    "artist": "Stevie Wonder",
    "seconds": 223,
    "bpm": 0,
-   "video": "1esf0efHbjM"
+   "video": "1esf0efHbjM",
+   "beats": true
   },
   {
    "id": "0lzNXoZINVBLHWNIxKxWOo",
@@ -3867,7 +4067,8 @@
    "seconds": 297,
    "bpm": 0,
    "video": "IJ8i49EqgYI",
-   "backup": "JpscHOoGIqQ"
+   "backup": "JpscHOoGIqQ",
+   "beats": true
   },
   {
    "id": "56NkIxSZZiMpFP5ZNSxtnT",
@@ -3875,7 +4076,8 @@
    "artist": "The Strokes",
    "seconds": 184,
    "bpm": 0,
-   "video": "2u4ZlLpY7_Y"
+   "video": "2u4ZlLpY7_Y",
+   "beats": true
   },
   {
    "id": "1FvDJ9KGxcqwv1utyPL3JZ",
@@ -3930,7 +4132,8 @@
    "seconds": 245,
    "bpm": 0,
    "video": "nCFTL4IO6t4",
-   "backup": "129kuDCQtHs"
+   "backup": "129kuDCQtHs",
+   "beats": true
   },
   {
    "id": "5ZBeML7Lf3FMEVviTyvi8l",
@@ -3939,7 +4142,8 @@
    "seconds": 155,
    "bpm": 0,
    "video": "2RicaUqd9Hg",
-   "backup": "EDtBq6FnlCY"
+   "backup": "EDtBq6FnlCY",
+   "beats": true
   },
   {
    "id": "0GONea6G2XdnHWjNZd6zt3",
@@ -3947,7 +4151,8 @@
    "artist": "Bryan Adams",
    "seconds": 216,
    "bpm": 0,
-   "video": "9f06QZCVUHg"
+   "video": "9f06QZCVUHg",
+   "beats": true
   },
   {
    "id": "1Eb90nmqTrxylKFhcUzW8P",
@@ -3993,7 +4198,8 @@
    "seconds": 204,
    "bpm": 0,
    "video": "GmK5_lnQUbE",
-   "backup": "5JfU4PKgmJc"
+   "backup": "5JfU4PKgmJc",
+   "beats": true
   },
   {
    "id": "1gFNm7cXfG1vSMcxPpSxec",
@@ -4002,7 +4208,8 @@
    "seconds": 189,
    "bpm": 0,
    "video": "9x5WY_jmsko",
-   "backup": "vYEY5Jmz3pU"
+   "backup": "vYEY5Jmz3pU",
+   "beats": true
   },
   {
    "id": "2LawezPeJhN4AWuSB0GtAU",
@@ -4089,7 +4296,8 @@
    "seconds": 178,
    "bpm": 0,
    "video": "lvlPoBduEe4",
-   "backup": "5eAQa4MOGkE"
+   "backup": "5eAQa4MOGkE",
+   "beats": true
   },
   {
    "id": "5DH7nDryMhpixm4G4B7RP9",
@@ -4106,7 +4314,8 @@
    "seconds": 266,
    "bpm": 0,
    "video": "ftdZ363R9kQ",
-   "backup": "aNAPi_KwDPE"
+   "backup": "aNAPi_KwDPE",
+   "beats": true
   },
   {
    "id": "5PntSbMHC1ud6Vvl8x56qd",
@@ -4134,7 +4343,8 @@
    "seconds": 246,
    "bpm": 0,
    "video": "U7KSibTZ3is",
-   "backup": "hSq4B_zHqPM"
+   "backup": "hSq4B_zHqPM",
+   "beats": true
   },
   {
    "id": "5S9Os6xwdncvFEhj0RJRHv",
@@ -4143,7 +4353,8 @@
    "seconds": 271,
    "bpm": 0,
    "video": "weBEzyWvb_4",
-   "backup": "MNgJBIx-hK8"
+   "backup": "MNgJBIx-hK8",
+   "beats": true
   },
   {
    "id": "4vziJcnB2Qyi9o4nIRUeN7",
@@ -4170,7 +4381,8 @@
    "seconds": 225,
    "bpm": 0,
    "video": "Y8WbQqRS7W0",
-   "backup": "LVlDSzbrH5M"
+   "backup": "LVlDSzbrH5M",
+   "beats": true
   },
   {
    "id": "4hupcimlg3UBbW1kAQ6vrT",
@@ -4189,7 +4401,8 @@
    "seconds": 449,
    "bpm": 0,
    "video": "iOEJHNZpeck",
-   "backup": "R1MBI2tSHe0"
+   "backup": "R1MBI2tSHe0",
+   "beats": true
   },
   {
    "id": "3Dy4REq8O09IlgiwuHQ3sk",
@@ -4197,7 +4410,8 @@
    "artist": "ABBA",
    "seconds": 169,
    "bpm": 0,
-   "video": "9y-8ZiAJiQo"
+   "video": "9y-8ZiAJiQo",
+   "beats": true
   },
   {
    "id": "35wVRTJlUu2kDkqXFegOKt",
@@ -4205,7 +4419,8 @@
    "artist": "The Cars",
    "seconds": 185,
    "bpm": 0,
-   "video": "SCObya1t8p8"
+   "video": "SCObya1t8p8",
+   "beats": true
   },
   {
    "id": "3mZqm07Ut1A5hMBupyH5W5",
@@ -4213,7 +4428,8 @@
    "artist": "Elton John",
    "seconds": 281,
    "bpm": 0,
-   "video": "BdEe5SpdIuo"
+   "video": "BdEe5SpdIuo",
+   "beats": true
   },
   {
    "id": "6JNJERZGJwDVgkmbohBw7u",
@@ -4230,7 +4446,8 @@
    "seconds": 234,
    "bpm": 0,
    "video": "wIiVp3poe2c",
-   "backup": "VBWGqXgZytw"
+   "backup": "VBWGqXgZytw",
+   "beats": true
   },
   {
    "id": "2vDcRA0BNOHHrvDQU3uH0A",
@@ -4305,7 +4522,8 @@
    "seconds": 292,
    "bpm": 0,
    "video": "lhg9bYNLvOg",
-   "backup": "v2AC41dglnM"
+   "backup": "v2AC41dglnM",
+   "beats": true
   }
  ]
 }
