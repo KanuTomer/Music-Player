@@ -16,6 +16,7 @@ const GLYPHS =
 const FONT = GLYPHS.split(" ").map((glyph) => glyph.match(/../g)!.map((column) => parseInt(column, 16)));
 
 const ROWS = 16; // two lines of seven, two dots apart
+const LINE = 7;
 const LOWER = 9; // where the second line starts
 const COLUMNS_A_SECOND = 15;
 const HOLD = 2.2; // seconds a long line rests before it runs
@@ -34,10 +35,39 @@ export function toColumns(text: string) {
   return columns;
 }
 
-type Line = { columns: number[]; since: number; before: number[]; seen: number[] };
+/** Whether the display has shapes for most of a text, or it's in another script. */
+export function isLatin(text: string) {
+  const letters = text.normalize("NFC").match(/\p{L}/gu) ?? [];
+  return letters.filter((letter) => /^[a-z]/i.test(letter.normalize("NFD"))).length >= letters.length * 0.6;
+}
 
-function write(line: Line, text: string, delay: number) {
-  Object.assign(line, { columns: toColumns(text), since: performance.now() + delay, before: [...line.seen] });
+/** Any script, as high as both lines together, in the letters this computer has for it. */
+function drawColumns(text: string) {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d", { willReadFrequently: true })!;
+  let size = 17;
+  let box: TextMetrics;
+  do {
+    context.font = `400 ${(size -= 1)}px system-ui, sans-serif`;
+    box = context.measureText(text);
+  } while (size > 9 && box.actualBoundingBoxAscent + box.actualBoundingBoxDescent > ROWS);
+  canvas.width = Math.max(1, Math.min(4000, Math.ceil(box.width)));
+  canvas.height = ROWS;
+  context.font = `400 ${size}px system-ui, sans-serif`; // a new size of canvas forgets it
+  context.fillStyle = "#fff";
+  context.fillText(text, 0, Math.round((ROWS + box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2));
+  const { data, width } = context.getImageData(0, 0, canvas.width, ROWS);
+  return Array.from({ length: width }, (_, x) => {
+    let bits = 0;
+    for (let row = 0; row < ROWS; row += 1) if (data[(row * width + x) * 4 + 3]! > 110) bits |= 1 << row;
+    return bits;
+  });
+}
+
+type Line = { columns: number[]; rows: number; since: number; before: number[]; seen: number[] };
+
+function write(line: Line, columns: number[], rows: number, delay: number) {
+  Object.assign(line, { columns, rows, since: performance.now() + delay, before: [...line.seen] });
 }
 
 /** `light` is the tape's: the deeper colour for the top of the meter, the paler for everything else. */
@@ -49,12 +79,15 @@ export function Display({ light }: { light: readonly [string, string] }) {
   const title = song?.title ?? "No songs yet";
   const under = notice || (song?.artist ?? "");
   // `before` is what stood there when the text changed, `seen` what stands there now.
-  const lines = useRef([0, 1].map((): Line => ({ columns: [], since: 0, before: [], seen: [] })));
+  const lines = useRef([0, 1].map((): Line => ({ columns: [], rows: LINE, since: 0, before: [], seen: [] })));
 
   // Blank while there is no tape in.
   const [upper, lower] = changing || opening ? ["", ""] : [title, under];
-  useEffect(() => write(lines.current[0]!, upper, 0), [upper]);
-  useEffect(() => write(lines.current[1]!, lower, CELL_MS * 3), [lower]);
+  // Another script needs the height of both lines, so there the artist follows the title.
+  const both = !notice && !(isLatin(upper) && isLatin(lower)) ? `${upper}   ${lower}` : "";
+  const [first, second] = both ? [both, ""] : [upper, lower];
+  useEffect(() => write(lines.current[0]!, both ? drawColumns(both) : toColumns(first), both ? ROWS : LINE, 0), [first, both]);
+  useEffect(() => write(lines.current[1]!, toColumns(second), both ? 0 : LINE, CELL_MS * 3), [second, both]);
 
   useEffect(() => {
     const element = canvas.current!;
@@ -109,19 +142,20 @@ export function Display({ light }: { light: readonly [string, string] }) {
       const off = new Path2D();
       const upper = new Path2D();
       const lit = [0, 1].map(() => Array.from({ length: SHADES }, () => new Path2D()));
-      if (glow.length !== room * 14) glow = new Float32Array(room * 14);
+      if (glow.length !== room * ROWS) glow = new Float32Array(room * ROWS);
       const dim = Math.exp(-seconds * 15);
       const hot = new Path2D();
       const faint = new Path2D();
       lines.current.forEach((text, line) => {
-        const { columns, since, before, seen } = text;
-        const y = top + (line ? LOWER : 0) * pitch;
+        const { columns, rows, since, before, seen } = text;
+        const from = line ? LOWER : 0;
+        const speed = rows > LINE ? COLUMNS_A_SECOND * 2 : COLUMNS_A_SECOND;
         const round = columns.length + GAP;
         const run = Math.max(0, (now - since) / 1000 - HOLD);
-        const cycle = round / COLUMNS_A_SECOND + HOLD;
+        const cycle = round / speed + HOLD;
         const loops = columns.length - 1 > room;
         // Where motion is unwelcome, the line changes a stretch at a time instead of running.
-        const moved = still.matches ? Math.ceil(run / 3) * (room - 12) : Math.min(round, Math.floor((run % cycle) * COLUMNS_A_SECOND));
+        const moved = still.matches ? Math.ceil(run / 3) * (room - 12) : Math.min(round, Math.floor((run % cycle) * speed));
         const shift = loops ? moved % round : 0;
         // A solid block runs along the line and leaves the new text behind it, a letter at a time.
         const front = still.matches ? Infinity : Math.floor((now - since) / CELL_MS) * CELL;
@@ -129,15 +163,15 @@ export function Display({ light }: { light: readonly [string, string] }) {
         seen.length = room;
         for (let x = 0; x < room; x += 1) {
           let bits = columns[loops ? (x + shift) % round : x] ?? 0;
-          if (x >= front && front < end) bits = x < front + CELL - 1 ? 127 : (before[x] ?? 0);
+          if (x >= front && front < end) bits = x < front + CELL - 1 ? (1 << rows) - 1 : (before[x] ?? 0);
           seen[x] = bits;
-          for (let row = 0; row < 7; row += 1) {
+          for (let row = 0; row < rows; row += 1) {
             // Dots light at once and take a moment to go out.
-            const at = (line * 7 + row) * room + x;
+            const at = (from + row) * room + x;
             glow[at] = bits & (1 << row) ? 1 : still.matches ? 0 : glow[at]! * dim;
             const shade = Math.max(0, Math.ceil(glow[at]! * SHADES - 0.35));
             made += shade;
-            (shade > 0 ? lit[line]![shade - 1]! : off).rect(x * pitch, y + row * pitch, dot, dot);
+            (shade > 0 ? lit[line]![shade - 1]! : off).rect(x * pitch, top + (from + row) * pitch, dot, dot);
           }
         }
       });

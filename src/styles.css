@@ -719,6 +719,7 @@ button {
   bottom: 4.5vh;
   left: 4vw;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* however long the tapes' names are */
   gap: 1.6vh;
   width: 43vw;
 }
@@ -738,7 +739,8 @@ button {
 }
 
 .keys,
-.tabs {
+.tabs,
+.panel {
   zoom: var(--size); /* larger on a big monitor */
 }
 
@@ -781,6 +783,12 @@ button {
 }
 
 .tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tabs > div {
   display: flex;
   gap: 10px;
 }
@@ -799,6 +807,18 @@ button {
   transition: color 0.2s;
 }
 
+/* Those a visitor added share a row, however long their names. */
+.tabs .added button {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.tabs span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .tabs button::before {
   content: "";
   position: absolute;
@@ -807,6 +827,186 @@ button {
   border-radius: 3px;
   background: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%), color-mix(in srgb, var(--stripe) 50%, transparent);
   transition: background 0.25s, box-shadow 0.25s;
+}
+
+/* Making or changing a tape, with the same thin bars and plain words. */
+.acts {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+
+.acts button {
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.acts i {
+  margin-right: 4px;
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: -2px;
+}
+
+.share {
+  min-width: 66px;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+  align-content: end;
+}
+
+.field {
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 0;
+  background: none;
+  font: 600 16px "Archivo Variable", system-ui, sans-serif; /* any smaller, and an iPhone zooms in on it */
+  color: #fff;
+  caret-color: var(--stripe);
+}
+
+.field:focus {
+  border-color: var(--stripe);
+  outline: none;
+}
+
+.field::placeholder {
+  color: rgb(255 255 255 / 0.62);
+}
+
+.hint,
+.asks p {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.hint {
+  min-height: 38px;
+}
+
+/* The tapes that were taken away look as they did, in a row that goes on to the side if it must. */
+.back {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 38px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.back p,
+.back button {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.back button {
+  position: relative;
+  height: 38px;
+  padding-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%), color-mix(in srgb, var(--stripe) 60%, transparent);
+}
+
+.hint[data-busy="true"] {
+  animation: waiting 0.6s ease-in-out infinite alternate;
+}
+
+.asks,
+.naming {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: end;
+  gap: 26px;
+}
+
+.asks > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.asks > div + div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.asks p {
+  grid-column: 1 / -1;
+}
+
+.asks button {
+  position: relative;
+  height: 38px;
+  padding-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: rgb(255 255 255 / 0.66);
+}
+
+.asks button::before,
+.colours button::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.24);
+}
+
+.asks button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.asks button[aria-pressed="true"]::before {
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12) 60%), var(--stripe);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--stripe) 60%, transparent);
+}
+
+.colours {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.colours button {
+  position: relative;
+  height: 38px;
+}
+
+.colours button::before {
+  inset: auto 0 0;
+  height: 12px;
+  background: linear-gradient(rgb(255 255 255 / 0.3), transparent 55%), color-mix(in srgb, var(--stripe) 70%, transparent);
+  transition: height 0.2s;
+}
+
+.colours button[aria-pressed="true"]::before {
+  height: 26px;
+  background: linear-gradient(rgb(255 255 255 / 0.55), transparent 50%), var(--stripe);
 }
 
 .tabs button[aria-pressed="true"] {
@@ -828,7 +1028,10 @@ button {
     background: linear-gradient(rgb(255 255 255 / 0.35), transparent 55%), color-mix(in srgb, var(--stripe) 85%, transparent);
   }
 
-  .key:hover {
+  .key:hover,
+  .acts button:hover,
+  .asks button:hover,
+  .back button:hover {
     color: #fff;
   }
 }
@@ -865,8 +1068,38 @@ button {
 }
 
 .page:not([data-kind="wide"]) .tabs {
-  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page:not([data-kind="wide"]) .tabs > div {
+  display: contents;
+}
+
+/* Always two rows. The six stay where they are, and the others go on to the side. */
+.page:not([data-kind="wide"]) .tabs[data-many="true"] {
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - 30px) / 3.35);
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* Room for the glow of the bars, which would be cut off. */
+  margin: -14px -14px 0;
+  padding: 14px 14px 0;
+}
+
+.page:not([data-kind="wide"]) .tabs[data-many="true"] button {
+  grid-area: var(--at);
+}
+
+/* Always as high as two rows of names, so that the keys stay where they are. */
+.page:not([data-kind="wide"]) :is(.panel, .tabs) {
+  align-content: end;
+  min-height: 86px;
+}
+
+/* Changing a tape needs the room of the two keys least missed. */
+.page:not([data-kind="wide"]) .desk[data-mode="edit"] .key:not([data-down]) {
+  display: none;
 }
 
 .page[data-kind="short"] .desk {
@@ -886,6 +1119,10 @@ button {
 
 .page[data-kind="short"] .tabs button {
   height: 31px;
+}
+
+.page[data-kind="short"] :is(.panel, .tabs) {
+  min-height: 72px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -295,3 +295,84 @@ it("starts a newly inserted tape on side A, even in the middle of a turn", async
   expect(player.state.tape.id).toBe("rock");
   expect(SWAP_MS).toBeLessThan(5000);
 });
+
+const LIST = "PLabcdefghijklmnop";
+const own = (count: number, seconds = 200) => Array.from({ length: count }, (_, index) => ({ video: `v${index}`, title: `Song ${index}`, artist: "Someone", seconds }));
+async function withAdded(count = 30, seconds = 200) {
+  store.set("sidetape.tapes", JSON.stringify([{ list: LIST, name: "Mine", loud: 1, mood: "day", colour: 5, songs: own(count, seconds) }]));
+  const opened = await open();
+  return { ...opened, tapes: await import("../src/data/added") };
+}
+
+it("plays an added tape, which is still there next time, at the same song", async () => {
+  const { player, SWAP_MS } = await withAdded();
+  player.insert(`yt-${LIST}`);
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  expect(player.state.tape.name).toBe("Mine");
+  player.next();
+  const { song } = player.state;
+  const { player: again } = await open();
+  expect(again.state).toMatchObject({ tape: { name: "Mine" }, song: { id: song!.id } });
+});
+
+it("changes the look and the lengths of the tape that's in without touching the song", async () => {
+  const { player, SWAP_MS, tapes } = await withAdded(30, 0);
+  player.insert(`yt-${LIST}`);
+  // Another look while the cassette is still on its way.
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  tapes.restyle(`yt-${LIST}`, { loud: 2 });
+  await vi.advanceTimersByTimeAsync(SWAP_MS / 2);
+  expect(player.state.tape.wave.form).toBe("surf");
+  const { song, list } = player.state;
+  const before = calls.length;
+  tapes.restyle(`yt-${LIST}`, { name: "Other", loud: 0 });
+  expect(player.state).toMatchObject({ tape: { name: "Other", wave: { form: "curtain" } }, song: { id: song!.id } });
+  tapes.put({ ...tapes.addedById(`yt-${LIST}`)!, songs: own(30, 600) });
+  expect(player.state.song!.seconds).toBe(600);
+  expect(player.state.list.map(({ id }) => id)).toEqual(list.slice(0, 3).map(({ id }) => id));
+  expect(calls.length).toBe(before);
+});
+
+it("keeps the song that's on when the playlist has changed, and plays all the new ones", async () => {
+  const { player, SWAP_MS, tapes } = await withAdded(5);
+  player.insert(`yt-${LIST}`);
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  const { song } = player.state;
+  tapes.put({ ...tapes.addedById(`yt-${LIST}`)!, songs: own(8) });
+  expect(player.state.song!.id).toBe(song!.id);
+  expect(new Set(player.state.list.map(({ id }) => id)).size).toBe(8);
+});
+
+it("removes a tape, also the one that's in", async () => {
+  const { player, SWAP_MS, tapes } = await withAdded();
+  player.insert(`yt-${LIST}`);
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  player.insert("");
+  tapes.remove(`yt-${LIST}`);
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  expect(player.state.tape.id).toBe("shoegaze");
+  player.next();
+  expect(store.get("sidetape")).not.toContain(LIST);
+  expect(store.get("sidetape.tapes")).toBe("[]");
+});
+
+it("takes away any of the six, also for the next visit, and puts it back", async () => {
+  const { player, SWAP_MS } = await open();
+  const tapes = await import("../src/data/added");
+  const ids = () => tapes.allTapes().map((tape) => tape.id);
+  player.insert("punk");
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  player.insert("rock");
+  tapes.remove("punk");
+  await vi.advanceTimersByTimeAsync(SWAP_MS);
+  expect(player.state.tape.id).toBe("rock");
+  expect(ids()).not.toContain("punk");
+  tapes.remove("shoegaze");
+  await open();
+  const again = await import("../src/data/added");
+  expect(again.allTapes().map((tape) => tape.id)).toEqual(["alt", "rock", "study", "roadtrip"]);
+  expect(again.tapeById("punk").id).toBe("alt");
+  again.putBack("punk");
+  expect(again.allTapes().map((tape) => tape.id)).toEqual(["punk", "alt", "rock", "study", "roadtrip"]);
+  expect(again.removedTapes().map((tape) => tape.id)).toEqual(["shoegaze"]);
+});
