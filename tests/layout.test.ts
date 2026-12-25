@@ -27,10 +27,15 @@ describe.each(SCREENS)("on a %i x %i screen", (w, h) => {
     expect(top).toBeGreaterThan(20);
     expect(left).toBeGreaterThan(0);
     expect(right).toBeLessThan(w);
-    expect(head.x).toBe(left);
     const half = kind === "wide" ? 39 : 24; // of the head
-    expect(head.y - half).toBeGreaterThanOrEqual(top + 2 * bend);
-    expect(head.y + half).toBeLessThanOrEqual(foot - bend * (kind === "wide" ? 1.76 : 1));
+    if (kind === "tall") {
+      expect(head.y).toBe(top);
+      expect(head.x - half).toBeGreaterThan(left + 2 * bend);
+    } else {
+      expect(head.x).toBe(left);
+      expect(head.y - half).toBeGreaterThanOrEqual(top + 2 * bend);
+      expect(head.y + half).toBeLessThanOrEqual(foot - bend * (kind === "wide" ? 1.76 : 1));
+    }
     expect(cassette.x).toBeGreaterThan(left);
     expect(cassette.x + cassette.width).toBeLessThan(w + 1);
     expect(cassette.y + cassette.width * SHAPE).toBeLessThan(kind === "tall" ? h - TALL_FOOT + 6 : h);
@@ -70,17 +75,22 @@ describe.each(SCREENS)("on a %i x %i screen", (w, h) => {
     expect(between(-60, -1, at(-1))).toBe("");
     expect(between(length + 1, length + 60, at(length + 1))).toBe("");
   });
-  it("finds room for every song of a full side, in order", () => {
+  it("finds room for every song of a full side, or the next few on a phone held upright, in order", () => {
     for (let count = 1; count <= 10; count += 1) {
       const waits = Array.from({ length: count }, (_, index) => 30 + index * 200);
       const places = hang(waits, layout, w);
-      expect(places).toHaveLength(count);
+      if (layout.kind === "tall") {
+        expect(places.length).toBeLessThanOrEqual(4);
+        expect(places.length).toBeGreaterThanOrEqual(Math.min(count, 2));
+      } else expect(places).toHaveLength(count);
       places.forEach((place, index) => {
         const before = places[index - 1];
         if (layout.kind === "tall") {
-          expect(place.height!).toBeGreaterThan(14);
-          expect(place.y + place.height!).toBeLessThan(layout.cassette.y);
-          if (before) expect(place.y).toBeGreaterThanOrEqual(before.y + before.height!);
+          expect(place.x - place.width / 2).toBeGreaterThan(layout.head.x + 24);
+          expect(place.x + place.width / 2).toBeLessThan(layout.right);
+          expect(place.y).toBeGreaterThan(layout.top + 2 * layout.bend);
+          expect(place.y + 38).toBeLessThan(layout.turns[0].flat[1]);
+          if (before) expect(place.y).toBeGreaterThan(before.y + 38);
         } else {
           expect(place.x - place.width / 2).toBeGreaterThan(layout.left);
           expect(place.x + place.width / 2).toBeLessThan(layout.right);
@@ -104,6 +114,10 @@ it("keeps the phone's layout for phones, and grows the controls only on a big mo
   expect([layOut(844, 390), layOut(932, 430)].map(({ kind }) => kind)).toEqual(["short", "short"]);
   expect([layOut(1366, 633), layOut(1463, 800)].map(({ kind, size }) => [kind, size])).toEqual([["wide", 1], ["wide", 1]]);
   expect(layOut(2560, 1300).size).toBeCloseTo(1.44, 1);
+});
+
+it("leaves the songs out where a page is too low for them", () => {
+  expect(hang([30, 200, 400], layOut(320, 440), 320)).toEqual([]);
 });
 
 it("hangs nothing after the last song", () => {

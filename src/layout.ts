@@ -10,7 +10,7 @@ export type Layout = {
   kind: Kind;
   h: number; // height of the page
   size: number; // how much larger the controls and cards are on a big monitor
-  /** The flat of the tape: up from the cassette, left across the top, down past the head and back. */
+  /** The flat of the tape: up from the cassette, left across the top, down on the left and back. */
   path: string;
   top: number;
   left: number;
@@ -19,7 +19,9 @@ export type Layout = {
   bend: number; // radius of its corners
   turns: [leaving: Turn, returning: Turn];
   rollers: Point[];
-  head: { x: number; y: number };
+  comes: Point; // where the songs come from
+  goes: Point; // and the spindle they go under on their way to the head
+  head: { x: number; y: number }; // on the left, or on a phone held upright at the top, so its light has the length of the page
   cassette: { x: number; y: number; width: number };
 };
 
@@ -71,8 +73,12 @@ export function layOut(w: number, h: number, ratio = 1): Layout {
   };
   const [out, into] = [place(EXIT, 0), place(4, ENTRY)];
   const foot = Math.round(into[1]);
-  // The head never so low that it meets the spindle in the corner.
-  const head = { x: left, y: kind === "wide" ? Math.min(Math.max(h * 0.42, top + 236), foot - bend * 1.8 - 44) : kind === "tall" ? foot - bend - 42 : h * 0.3 };
+  const head = {
+    // Never so low that it meets the spindle in the corner.
+    wide: { x: left, y: Math.min(Math.max(h * 0.42, top + 236), foot - bend * 1.8 - 44) },
+    tall: { x: w * 0.36, y: top },
+    short: { x: left, y: h * 0.3 },
+  }[kind];
 
   // Flat from a whole pixel of the screen on, so that no seam shows.
   const whole = (place: number) => Math.round(place * ratio) / ratio;
@@ -95,6 +101,8 @@ export function layOut(w: number, h: number, ratio = 1): Layout {
     head,
     cassette: { x, y, width },
     path: `M ${right} ${turns[0].flat[1]} V ${top + bend} ${corner} ${right - bend} ${top} H ${left + bend} ${corner} ${left} ${top + bend} V ${foot - bend} ${corner} ${left + bend} ${foot} H ${turns[1].flat[0]}`,
+    comes: kind === "tall" ? [right, turns[0].flat[1]] : [right - bend, top + bend],
+    goes: [kind === "tall" ? right - bend : left + bend, top + bend],
     rollers: [
       [right - bend, top + bend],
       [left + bend, top + bend],
@@ -106,22 +114,21 @@ export function layOut(w: number, h: number, ratio = 1): Layout {
 /** Height of the controls on a phone held upright. */
 export const TALL_FOOT = 242;
 
-export type Hung = { x: number; y: number; drop: number; width: number; height?: number };
+export type Hung = { x: number; y: number; drop: number; width: number };
 
 /**
  * Places the songs still to come. `waits` is how long until each starts, in seconds. Across the top
  * they are spaced by time. If the `most` a side ever has waiting don't fit in one row, every other one
- * hangs lower, and stays there as the side plays. On a phone held upright they are stuck to the side
- * of the tape instead, the next one first.
+ * hangs lower, and stays there as the side plays. On a phone held upright only the next few are on the
+ * page, stuck to the side of the tape, the next one first: the rest of it is for the wave.
  */
-export function hang(waits: number[], { kind, h, size, top, left, right, bend, cassette }: Layout, w: number, most = waits.length): Hung[] {
+export function hang(waits: number[], { kind, h, size, top, left, right, bend, turns }: Layout, w: number, most = waits.length): Hung[] {
   const count = waits.length;
   if (!count) return [];
   if (kind === "tall") {
-    const from = top + bend + 14;
-    const step = Math.min(58, (cassette.y - 16 - from) / count);
-    const width = Math.min(right - left - 40, 460);
-    return waits.map((_, index) => ({ x: right - 6 - width, y: from + index * step, drop: 0, width, height: step - 4 }));
+    const from = top + bend * 2 + 6;
+    const room = Math.max(0, Math.floor((turns[0].flat[1] - from) / 44));
+    return waits.slice(0, Math.min(4, room)).map((_, index) => ({ x: right - 72, y: from + index * 44, drop: 0, width: 136 }));
   }
   const width = kind === "short" ? 122 : size * Math.max(118, Math.min(158, w * 0.104));
   const from = left + bend + width / 2 + 34;

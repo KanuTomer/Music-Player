@@ -59,7 +59,11 @@ const bounce = (value: number, wall: number) => {
   return (round < 2 * wall ? round : 4 * wall - round) - wall;
 };
 
-/** Where the wave starts and the page it fills, in pixels. */
+/**
+ * Where the wave starts and the page it fills, in pixels, as if it ran from left to right. On a page
+ * that is taller than wide it runs down, so there the two are exchanged: `x` and `width` are measured
+ * from the top, `y` and `height` from the left.
+ */
 export type Stage = {
   x: number; // the far side of the head
   y: number;

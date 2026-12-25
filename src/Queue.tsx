@@ -1,20 +1,20 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Song } from "./data/tapes";
 import { onFrame } from "./frames";
-import { hang, type Hung, type Layout } from "./layout";
+import { hang, type Layout } from "./layout";
 
-type Props = { songs: Song[]; /** Seconds until each starts. */ waits: number[]; /** How many there are when the side begins. */ most: number; layout: Layout; w: number; away: boolean; };
+type Props = { songs: Song[]; /** Seconds until each starts. */ waits: number[]; /** How many there are when the side begins. */ most: number; layout: Layout; w: number; away: boolean };
 
-/** What moves about a card: its place, how far down it hangs, its height, and how much of it there is. */
-const PARTS = ["x", "y", "drop", "height", "here"] as const;
+/** What moves about a card: its place, how far down it hangs, and how much of it there is. */
+const PARTS = ["x", "y", "drop", "here"] as const;
 type Place = Record<(typeof PARTS)[number], number>;
 type Card = { song: Song; goal: Place; now: Place; speed: Place; from: number; leaving: boolean };
 
-const still = (): Place => ({ x: 0, y: 0, drop: 0, height: 0, here: 0 });
+const still = (): Place => ({ x: 0, y: 0, drop: 0, here: 0 });
 const RUN_ON_MS = 280; // the tape starts to run on to its end this long after a change begins
 const RUN_OUT_MS = 180; // and the new one takes this long to get to the first spindle
 const PULL = 10; // how briskly they move
-const CARD = 66; // height of a card on a desk, as in styles.css; a slip on a phone held sideways is 38
+const CARD = 66; // height of a card on a desk, as in styles.css; a slip on a phone is 38
 const SLIP = 38;
 
 /**
@@ -22,11 +22,12 @@ const SLIP = 38;
  * head and the rest move up behind it, and when the tape runs out or comes to its end they go with it. At
  * either end they go under the spindle there, small enough to be hidden by it.
  */
-export function Queue({ songs, waits, most, layout, w, away }: Props) {
+export function Queue({ songs: coming, waits, most, layout, w, away }: Props) {
   const cards = useRef(new Map<string, Card>());
   const elements = useRef(new Map<string, HTMLLIElement>());
   const [, refresh] = useState(0);
   const places = useMemo(() => hang(waits, layout, w, most), [waits, layout, w, most]);
+  const songs = coming.slice(0, places.length);
   const width = places[0]?.width ?? 150;
   // Four fifths of the spindle, which is 26 across the middle of a bend of 34.
   const tiny = (((layout.bend * 52) / 34) * 0.8) / width;
@@ -38,16 +39,12 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
   const shown = [...songs, ...[...cards.current.values()].filter((card) => !ids.has(card.song.id)).map((card) => card.song)];
 
   useLayoutEffect(() => {
-    const { kind, left, right, bend, top, size } = layout;
+    const { kind, comes, goes, size } = layout;
     const all = cards.current;
     const now = performance.now();
     const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /** In the middle of the spindle at `x`. */
-    const into = (x: number, { height }: Place): Place => {
-      if (kind === "tall") return { x: x - (width * tiny) / 2, y: top + bend - (height * tiny) / 2, drop: 0, height, here: 0 };
-      return { x, y: top + bend - ((kind === "wide" ? CARD * size : SLIP) * tiny) / 2, drop: 0, height, here: 0 };
-    };
-    const goalOf = ({ x, y, drop, height = 0 }: Hung): Place => ({ x, y, drop, height, here: 1 });
+    /** Out of sight, with its middle at this point. */
+    const into = ([x, y]: Layout["comes"]): Place => ({ x, y: y - ((kind === "wide" ? CARD * size : SLIP) * tiny) / 2, drop: 0, here: 0 });
     const fresh = !songs.some((song) => all.has(song.id) && !all.get(song.id)!.leaving);
     // On the first view, and after the window changes, everything is simply where it belongs.
     const jump = quiet || laidOut.current !== layout;
@@ -55,12 +52,12 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
     const again = fresh || (turning && !away); // all of them come out of the cassette
 
     songs.forEach((song, index) => {
-      const at = goalOf(places[index]!);
-      const goal = away ? into(left + bend, at) : at;
+      const { x, y, drop } = places[index]!;
+      const goal = away ? into(goes) : { x, y, drop, here: 1 };
       let card = all.get(song.id);
       if (!card || (again && !jump)) {
-        // A new side comes out of the cassette. One gone back to returns the way it left.
-        const start = jump ? goal : into(again ? right - bend : left + bend, at);
+        // It comes out of the cassette, and one gone back to returns the way it left.
+        const start = jump ? goal : into(again || index > 0 ? comes : goes);
         card = { song, goal, now: { ...start }, speed: still(), from: again && !jump ? now + RUN_OUT_MS : now, leaving: false };
         all.set(song.id, card);
       } else if (turning) card.from = now + (away ? RUN_ON_MS : RUN_OUT_MS);
@@ -76,7 +73,7 @@ export function Queue({ songs, waits, most, layout, w, away }: Props) {
         continue;
       }
       if (card.leaving) continue;
-      Object.assign(card, { leaving: true, from: now, goal: into(left + bend, card.now) });
+      Object.assign(card, { leaving: true, from: now, goal: into(goes) });
     }
     laidOut.current = layout;
     wasAway.current = away;
@@ -141,5 +138,4 @@ function draw(element: HTMLElement | undefined, { now }: Card, tiny: number) {
   // Solid until the spindle covers it.
   element.style.opacity = Math.min(1, here / 0.04).toFixed(3);
   element.style.setProperty("--drop", `${now.drop.toFixed(1)}px`);
-  element.style.setProperty("--h", `${now.height.toFixed(1)}px`);
 }

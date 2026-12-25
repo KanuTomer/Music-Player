@@ -22,8 +22,10 @@ const rgb = (hex: string): Rgb => {
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 type Props = {
-  x: number; // where it starts: the far side of the head
+  x: number; // the head
   y: number;
+  skip: number; // from there to its far side, where the wave starts
+  down: boolean; // it runs down the page instead of across
   colour: string; // of the tape, which tints even the dark
 };
 
@@ -73,7 +75,11 @@ export function Wave(props: Props) {
       density = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(PIXELS / (width * height))));
       renderer.resize(width, height, density);
     };
-    const stage = (): Stage => ({ x: where.current.x, y: where.current.y, reach: width * 0.38, width, height, scale: Math.min(1.25, Math.max(0.55, height / 900 || 1)) });
+    const stage = (): Stage => {
+      const { x, y, skip, down } = where.current;
+      const [long, wide] = down ? [height, width] : [width, height];
+      return { x: (down ? y : x) + skip, y: down ? x : y, reach: long * 0.38, width: long, height: wide, scale: Math.min(1.25, Math.max(0.55, wide / 900 || 1)) };
+    };
 
     const progress = (now: number) => {
       const away = player.state.changing || player.state.opening;
@@ -84,26 +90,28 @@ export function Wave(props: Props) {
       else out = Math.max(turned.from, 1 - (1 - Math.min(1, Math.max(0, passed - TAPE_OUT_MS) / WAVE_OUT_MS)) ** 2);
     };
     /** 1 where the wave has got to, 0 beyond its end. */
-    const reached = (along: number, { x }: Stage) => (out >= 1 ? 1 : ease((x + out * (width + TIP - x) - along) / TIP));
+    const reached = (along: number, { x, width: long }: Stage) => (out >= 1 ? 1 : ease((x + out * (long + TIP - x) - along) / TIP));
 
     // Two rows of lamps, above and below the middle of the wave, from the head to the edge of the
     // page. Each shines with the sound that moves the wave there, and more where lines gather. The
     // air holds on to light: it brightens at once, dims slowly and trails behind the lines.
     const shine = ({ wave }: Tape, seconds: number, at: Stage) => {
-      const gap = Math.max(1, (height / LINES) * motion.fan);
+      const { down } = where.current;
+      const gap = Math.max(1, (at.height / LINES) * motion.fan);
       const trail = 1 - Math.exp(-seconds * 7);
       for (let lamp = 0; lamp < LAMPS; lamp += 1) {
-        const along = at.x + ((width - at.x) * (Math.floor(lamp / 2) + 0.5) * 2) / LAMPS;
+        const along = at.x + ((at.width - at.x) * (Math.floor(lamp / 2) + 0.5) * 2) / LAMPS;
         const column = columnAt(along, at, wave, motion);
         const y = (line: number) => lineAt(line, column, at, wave.form, motion.fan);
         const line = Math.round((LINES - 1) * (lamp % 2 ? 0.66 : 0.34));
         const apart = Math.abs(y(line + 3) - y(line - 3)) / 6;
         const gathered = Math.min(2.2, Math.max(0.7, gap / Math.max(1, apart)));
-        const sound = reactive.pulse[Math.min(BANDS - 1, Math.floor((along / width) * BANDS))]!;
-        const bright = Math.min(1, 0.55 + (0.3 * width) / height) * gathered * (0.3 + 2.4 * sound) * column.open * reached(along, at);
+        const sound = reactive.pulse[Math.min(BANDS - 1, Math.floor((along / at.width) * BANDS))]!;
+        const bright = Math.min(1, 0.55 + (0.3 * at.width) / at.height) * gathered * (0.3 + 2.4 * sound) * column.open * reached(along, at);
         const slot = lamp * 3;
-        lamps[slot] = along / height;
-        lamps[slot + 1]! += (y(line) / height - lamps[slot + 1]!) * trail;
+        // Across the page and down it, both in heights of the page.
+        lamps[slot + (down ? 1 : 0)] = along / height;
+        lamps[slot + (down ? 0 : 1)]! += (y(line) / height - lamps[slot + (down ? 0 : 1)]!) * trail;
         lamps[slot + 2]! += (bright - lamps[slot + 2]!) * (1 - Math.exp(-seconds * (bright > lamps[slot + 2]! ? 16 : player.state.changing ? 6 : 2.6)));
       }
     };
@@ -112,16 +120,17 @@ export function Wave(props: Props) {
       const { wave } = tape;
       const flare = ease(reactive.energy * 1.7);
       const at = stage();
-      const columns = Array.from({ length: Math.ceil((width + PADDING - at.x) / STEP) + 1 }, (_, k) => columnAt(at.x + k * STEP, at, wave, motion));
+      const [along, across] = where.current.down ? [1, 0] : [0, 1]; // which of a point's two numbers is which
+      const columns = Array.from({ length: Math.ceil((at.width + PADDING - at.x) / STEP) + 1 }, (_, k) => columnAt(at.x + k * STEP, at, wave, motion));
       if (shade.length !== columns.length) [points, shade, glow] = [new Float32Array(columns.length * 2), new Float32Array(columns.length), new Float32Array(columns.length)];
       columns.forEach(({ open }, k) => {
         shade[k] = reached(at.x + k * STEP, at);
         // Where the lines still lie on top of each other, their light would add up to a flare.
         glow[k] = shade[k]! * (0.03 + 0.97 * open);
-        points[k * 2] = (at.x + k * STEP) * density;
+        points[k * 2 + along] = (at.x + k * STEP) * density;
       });
       for (let line = 0; line < LINES; line += 1) {
-        for (let k = 0; k < columns.length; k += 1) points[k * 2 + 1] = lineAt(line, columns[k]!, at, wave.form, motion.fan) * density;
+        for (let k = 0; k < columns.length; k += 1) points[k * 2 + across] = lineAt(line, columns[k]!, at, wave.form, motion.fan) * density;
         const [weight, focus] = look(line, wave.form);
         const colour = mix(light[0], light[1], line / (LINES - 1));
         // Blurred anyway, so every second point will do.
@@ -133,8 +142,8 @@ export function Wave(props: Props) {
       shine(tape, seconds, at);
       const dark = mix([0.0235, 0.0235, 0.0314], rgb(where.current.colour), 0.05);
       ground = ground ? mix(ground, dark, 1 - Math.exp(-seconds * 5)) : dark;
-      // On a low screen the lines lie closer together, and so would their light.
-      const strength = lit * Math.min(1, 0.35 + (0.65 * height) / 800);
+      // On a small screen the lines lie closer together, and so would their light.
+      const strength = lit * Math.min(1, 0.35 + (0.65 * at.height) / 800);
       renderer.flush((1.9 + 1.5 * flare) * strength, (0.9 + 1.7 * flare) * strength, mix([0, 0, 0], light[0], 0.16 + 0.4 * lit), ground, lamps);
     };
 
