@@ -82,7 +82,7 @@ export function App() {
   return (
     <div className="page" data-kind={kind} data-playing={playing && !changing} style={{ "--size": layout.size, "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
       <div ref={youtube} className="youtube" aria-hidden="true" inert />
-      <Wave x={head.x + (kind === "wide" ? 34 : 20)} y={head.y} colour={light[0]} />
+      <Wave x={head.x} y={head.y} skip={kind === "wide" ? 34 : 20} down={kind === "tall"} colour={light[0]} />
       <main>
         <h1 className="spoken">Sidetape</h1>
         <Line layout={layout} away={changing || opening} />

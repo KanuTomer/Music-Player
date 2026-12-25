@@ -10,7 +10,7 @@ A personal music player made of six cassettes, one for each of my playlists. Put
 - **Sides:** a side holds about 30 minutes, counting songs you skip. Then the cassette turns over by itself. About one time in ten it tumbles through the air instead.
 - **Order:** always shuffled. A tape plays every song once before any comes round again, also when you change tapes in between. The page remembers the tape, the side and your place in the song.
 - **Keys:** space plays and pauses, the left and right arrows move five seconds.
-- **Phones:** the page has a layout of its own, upright or sideways.
+- **Phones:** the page has a layout of its own, upright or sideways. Held upright, the wave runs down the whole screen, and only the next few songs are shown.
 
 There are no accounts, no database and no server: it's a static page. The sound comes from YouTube, so it needs a connection. On a computer the next song is fetched while one plays, so it starts without a wait.
 

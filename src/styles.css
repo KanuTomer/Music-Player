@@ -320,6 +320,11 @@ button {
 
 .page:not([data-kind="wide"]) .head {
   scale: 0.6;
+  transform-origin: 20px 50%; /* on the tape */
+}
+
+.page[data-kind="tall"] .head {
+  rotate: 90deg;
 }
 
 /* ---- The songs still to come ---- */
@@ -428,25 +433,9 @@ button {
   opacity: 0.82;
 }
 
+/* Stuck to the side of the tape. */
 .page[data-kind="tall"] .flag {
-  top: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: var(--h);
-  padding-block: 0;
-  translate: none;
-  font-size: clamp(11.5px, calc(var(--h) * 0.42), 17px);
-  border-right: 5px solid var(--stripe);
-}
-
-.page[data-kind="tall"] .flag span {
-  flex: 1;
-}
-
-.page[data-kind="tall"] .flag small {
-  flex: 0 1 auto;
-  max-width: 42%;
+  border-right: 4px solid var(--stripe);
 }
 
 /* ---- The cassette ---- */
