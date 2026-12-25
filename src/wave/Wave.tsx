@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { onFrame } from "../frames";
-import type { Tape } from "../data/tapes";
 import { TAPE_OUT_MS, WAVE_IN_MS, WAVE_OUT_MS, player } from "../player/player";
 import { loadTrack, type BeatTrack } from "./beats";
 import { BANDS, Reactive } from "./envelope";
@@ -66,7 +65,8 @@ export function Wave(props: Props) {
     let odd = false;
     let last = 0;
     let out = player.state.opening ? 0 : 1; // how far the wave has come out of the head: 0 not at all, 1 off the page
-    let turned = { away: player.state.opening, at: -9999, from: out }; // when it last had to go in or come out
+    let turned = { away: player.state.opening, at: -9999, from: out, wait: 0 }; // when it last had to go in or come out
+    let wave = player.state.tape.wave; // the one on the page, which goes in before another comes out
 
     const measure = () => {
       width = window.innerWidth;
@@ -82,12 +82,16 @@ export function Wave(props: Props) {
     };
 
     const progress = (now: number) => {
-      const away = player.state.changing || player.state.opening;
-      if (away !== turned.away) turned = { away, at: now, from: out };
+      const { changing, opening, tape } = player.state;
+      if (out <= 0 || tape.wave.form === wave.form) wave = tape.wave;
+      const moving = changing || opening;
+      const away = moving || wave !== tape.wave;
+      // A new tape first has to reach the head. The same one, with another wave, is there already.
+      if (away !== turned.away) turned = { away, at: now, from: out, wait: away ? 0 : turned.wait };
+      if (moving) turned.wait = TAPE_OUT_MS;
       const passed = now - turned.at;
       if (away) out = turned.from * (1 - ease(passed / WAVE_IN_MS));
-      // It waits for the new tape to reach the head.
-      else out = Math.max(turned.from, 1 - (1 - Math.min(1, Math.max(0, passed - TAPE_OUT_MS) / WAVE_OUT_MS)) ** 2);
+      else out = Math.max(turned.from, 1 - (1 - Math.min(1, Math.max(0, passed - turned.wait) / WAVE_OUT_MS)) ** 2);
     };
     /** 1 where the wave has got to, 0 beyond its end. */
     const reached = (along: number, { x, width: long }: Stage) => (out >= 1 ? 1 : ease((x + out * (long + TIP - x) - along) / TIP));
@@ -95,7 +99,7 @@ export function Wave(props: Props) {
     // Two rows of lamps, above and below the middle of the wave, from the head to the edge of the
     // page. Each shines with the sound that moves the wave there, and more where lines gather. The
     // air holds on to light: it brightens at once, dims slowly and trails behind the lines.
-    const shine = ({ wave }: Tape, seconds: number, at: Stage) => {
+    const shine = (seconds: number, at: Stage) => {
       const { down } = where.current;
       const gap = Math.max(1, (at.height / LINES) * motion.fan);
       const trail = 1 - Math.exp(-seconds * 7);
@@ -116,8 +120,7 @@ export function Wave(props: Props) {
       }
     };
 
-    const draw = (tape: Tape, seconds: number) => {
-      const { wave } = tape;
+    const draw = (seconds: number) => {
       const flare = ease(reactive.energy * 1.7);
       const at = stage();
       const [along, across] = where.current.down ? [1, 0] : [0, 1]; // which of a point's two numbers is which
@@ -139,7 +142,7 @@ export function Wave(props: Props) {
         const soft = density * (1.1 + focus * wave.blur * 2.4);
         renderer.lines.add(points, shade, 0.6 * density, soft, mix(pale, mix(colour, WHITE, 0.6 - 0.3 * focus), lit), (0.7 + 0.25 * lit) * weight * (1 - 0.4 * focus));
       }
-      shine(tape, seconds, at);
+      shine(seconds, at);
       const dark = mix([0.0235, 0.0235, 0.0314], rgb(where.current.colour), 0.05);
       ground = ground ? mix(ground, dark, 1 - Math.exp(-seconds * 5)) : dark;
       // On a small screen the lines lie closer together, and so would their light.
@@ -154,7 +157,6 @@ export function Wave(props: Props) {
       const seconds = Math.min(0.05, (now - last) / 1000);
       last = now;
       const { tape, song, playing, loading, changing } = player.state;
-      const { wave } = tape;
       const sounding = playing && !loading && !changing;
       const bpm = song?.bpm || tape.bpm;
 
@@ -189,27 +191,29 @@ export function Wave(props: Props) {
       // Lights up with the sound and goes out on pause. Between songs it stays as it is.
       if (!playing || sounding) lit += ((playing ? 1 : 0) - lit) * (1 - Math.exp(-seconds * (playing ? 5 : 3.5)));
 
-      light = [rgb(tape.light[0]), rgb(tape.light[1])];
-      draw(tape, seconds);
+      const fade = 1 - Math.exp(-seconds * 8);
+      light = [mix(light[0], rgb(tape.light[0]), fade), mix(light[1], rgb(tape.light[1]), fade)];
+      draw(seconds);
     };
 
     // One quiet frame, redrawn only when the tape or the play state changes.
     const hold = () => {
       const { tape, playing, changing } = player.state;
       out = changing ? 0 : 1;
-      turned = { away: changing, at: -9999, from: out };
+      turned = { away: changing, at: -9999, from: out, wait: 0 };
+      wave = tape.wave;
       motion.fan = changing ? 0 : playing ? 1 : 0.7;
       motion.stir = 1;
       reactive.pulse.fill(playing ? 0.3 : 0);
       reactive.energy = playing ? 0.3 : 0;
       light = [rgb(tape.light[0]), rgb(tape.light[1])];
       lit = playing ? 1 : 0;
-      draw(tape, 9);
+      draw(9);
     };
     let held = "";
     const unsubscribe = player.subscribe(() => {
       const { tape, playing, changing } = player.state;
-      const key = `${tape.id}${playing}${changing}`;
+      const key = `${tape.id}${tape.wave.form}${tape.light}${playing}${changing}`;
       if (still.matches && key !== held) hold();
       held = key;
     });

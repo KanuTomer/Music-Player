@@ -3,13 +3,15 @@
 // the other reel. The page is the same for every tape, in the one colour of that tape. What sets them
 // apart is that colour and the way each one's wave moves.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Acts, Panel, useAdding } from "./Adding";
 import { Deck } from "./Deck";
 import { Display } from "./Display";
 import { Line } from "./Line";
 import { Queue } from "./Queue";
 import { NextSymbol, PauseSymbol, PlaySymbol, PreviousSymbol } from "./icons";
 import { layOut } from "./layout";
-import { TAPES } from "./data/tapes";
+import { addedById, useTapes } from "./data/added";
+import type { Tape } from "./data/tapes";
 import { player, usePlayer } from "./player/player";
 import { useShown } from "./useShown";
 import { Wave } from "./wave/Wave";
@@ -20,7 +22,7 @@ function useKeys() {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const on = event.target as HTMLElement;
-      if (on.closest("button")) return; // reached with Tab: space presses that button
+      if (on.closest("button, input")) return; // reached with Tab: space presses that button
       if (event.key === " ") {
         if (!event.repeat) player.toggle();
       } else if (event.key === "ArrowRight") player.seek(player.state.seconds + 5);
@@ -53,7 +55,7 @@ function useSize() {
 }
 
 export function App() {
-  const { song, list, seconds, playing, loading, changing, opening } = usePlayer();
+  const { tape, song, list, seconds, playing, loading, changing, opening } = usePlayer();
   const { w, h, ratio } = useSize();
   const layout = useMemo(() => layOut(w, h, ratio), [w, h, ratio]);
   const { kind, head } = layout;
@@ -63,6 +65,7 @@ export function App() {
 
   useEffect(() => player.start(youtube.current!), []);
   useKeys();
+  const adding = useAdding(tape.id);
   useEffect(() => {
     document.title = song && playing ? `${song.title} by ${song.artist}` : "Sidetape";
   }, [song, playing]);
@@ -92,23 +95,43 @@ export function App() {
         <Queue songs={coming} waits={waits} most={list.length - 1} layout={layout} w={w} away={changing || opening} />
         <Deck shown={shown} at={layout.cassette} out={!changing && !opening} />
 
-        <section className="desk" aria-label="Controls">
+        <section className="desk" data-mode={adding.mode} aria-label="Controls">
           <Display light={light} />
           <div className="keys">
             <Key name="Previous" onPress={player.previous} symbol={PreviousSymbol} />
             <Key name={playing ? "Pause" : "Play"} down={playing} waiting={loading} onPress={player.toggle} symbol={playing ? PauseSymbol : PlaySymbol} />
             <Key name="Next" onPress={player.next} symbol={NextSymbol} />
+            <Acts adding={adding} id={id} still={!changing} />
           </div>
-          <nav className="tabs" aria-label="Tapes">
-            {TAPES.map((each) => (
-              <button key={each.id} type="button" style={{ "--stripe": each.shell.stripe } as CSSProperties} aria-pressed={each.id === id} onClick={() => player.insert(each.id)}>
-                {each.name}
-              </button>
-            ))}
-          </nav>
+          {adding.mode === "tapes" ? <Tabs id={id} /> : <Panel adding={adding} />}
         </section>
       </main>
     </div>
+  );
+}
+
+/** The six tapes, and those the visitor added in a row of their own. On phones there are two rows, which go on to the side. */
+function Tabs({ id }: { id: string }) {
+  const tapes = useTapes();
+  const row = useRef<HTMLElement>(null);
+  const added = tapes.filter((tape) => addedById(tape.id));
+  const six = tapes.filter((tape) => !added.includes(tape));
+  const half = Math.ceil(six.length / 2);
+  const tab = (tape: Tape, at: CSSProperties = {}) => (
+    <button key={tape.id} type="button" title={tape.name} style={{ "--stripe": tape.shell.stripe, ...at } as CSSProperties} aria-pressed={tape.id === id} onClick={() => player.insert(tape.id)}>
+      <span>{tape.name}</span>
+    </button>
+  );
+  // Where they don't all fit, it's the long names that give way. The one that's in is always in sight.
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (on) row.current!.scrollLeft = on.offsetLeft - (row.current!.clientWidth - on.offsetWidth) / 2;
+  }, [id]);
+  return (
+    <nav className="tabs" aria-label="Tapes" data-many={tapes.length > 6} ref={row}>
+      {six.length > 0 && <div>{six.map((tape, index) => tab(tape, { "--at": `${index < half ? 1 : 2} / ${(index % half) + 1}` } as CSSProperties))}</div>}
+      {added.length > 0 && <div className="added">{added.map((tape, index) => tab(tape, { flexShrink: Math.max(0.01, tape.name.length - 8) ** 2, "--at": `${(index % 2) + 1} / ${half + 1 + (index >> 1)}` } as CSSProperties))}</div>}
+    </nav>
   );
 }
 

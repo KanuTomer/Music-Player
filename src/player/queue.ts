@@ -4,7 +4,7 @@ type Random = () => number;
 
 const upTo = (size: number) => Array.from({ length: size }, (_, index) => index);
 
-function shuffled(songs: number[], random: Random) {
+export function shuffled<T>(songs: T[], random: Random = Math.random) {
   const order = [...songs];
   for (let i = order.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));

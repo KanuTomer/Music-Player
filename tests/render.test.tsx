@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { App } from "../src/App";
-import { toColumns } from "../src/Display";
+import { isLatin, toColumns } from "../src/Display";
 import { Cassette } from "../src/cassette/Cassette";
 import { TAPES } from "../src/data/tapes";
 
@@ -12,6 +12,10 @@ describe("display", () => {
     expect(toColumns("憂鬱")).toEqual([]);
     for (let code = 32; code < 96; code += 1) expect(toColumns(`A${String.fromCharCode(code)}A`).length).toBe(18);
   });
+});
+
+describe("scripts", () => {
+  it.each([["Café del Mar", true], ["Łódź 99", true], ["1999", true], ["BESTie (베스티)", true], ["गुज़ारिश", false], ["憂鬱", false], ["Чупа", false]])("%s", (text, latin) => expect(isLatin(text)).toBe(latin));
 });
 
 describe("page", () => {

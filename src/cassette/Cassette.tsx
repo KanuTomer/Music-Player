@@ -82,6 +82,9 @@ const Sheet = ({ tape: { shell } }: { tape: Tape }) => (
   </g>
 );
 
+/** The size a name is written in. One in a script with wide letters is written smaller, to fit the label. */
+const written = (name: string) => Math.min(62, 660 / [...name].reduce((wide, letter) => wide + (letter > "\u1100" ? 1 : 0.4), 0));
+
 /** What is written and moulded on a side, its screws, and the light on it. Seen from that side only. */
 function Ink({ tape, side }: { tape: Tape; side: "A" | "B" }) {
   return (
@@ -93,7 +96,7 @@ function Ink({ tape, side }: { tape: Tape; side: "A" | "B" }) {
       <text x="122" y="562" className="print" fontSize="74" fontWeight="800" textAnchor="middle" fill="#fff" fillOpacity="0.92">
         {side}
       </text>
-      <text x="186" y="531" fontFamily={HAND} fontSize="62" fill="#fff">
+      <text x="186" y="531" fontFamily={HAND} fontSize={written(tape.name)} fill="#fff">
         {tape.name}
       </text>
       <text x="186" y="580" fontFamily={HAND} fontSize="38" fill="#fff" fillOpacity="0.9">

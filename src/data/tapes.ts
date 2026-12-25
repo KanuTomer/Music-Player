@@ -1,6 +1,6 @@
 import songs from "./songs.json";
 
-export type TapeId = "shoegaze" | "punk" | "alt" | "rock" | "study" | "roadtrip";
+type OwnId = "shoegaze" | "punk" | "alt" | "rock" | "study" | "roadtrip";
 
 export type Song = {
   id: string;
@@ -40,7 +40,7 @@ type Shell = {
 };
 
 export type Tape = {
-  id: TapeId;
+  id: string;
   name: string;
   shell: Shell;
   light: readonly [string, string];
@@ -49,8 +49,9 @@ export type Tape = {
   songs: Song[];
 };
 
-const lists = songs as Record<TapeId, Song[]>;
+const lists = songs as Record<OwnId, Song[]>;
 
+/** The six that come with the site. Those a visitor adds are in added.ts. */
 export const TAPES: readonly Tape[] = [
   {
     id: "shoegaze",
@@ -107,5 +108,3 @@ export const TAPES: readonly Tape[] = [
     songs: lists.roadtrip,
   },
 ];
-
-export const tapeById = (id: string | undefined) => TAPES.find((tape) => tape.id === id) ?? TAPES[0]!;

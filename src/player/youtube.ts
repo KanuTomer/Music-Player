@@ -1,7 +1,9 @@
 // The part of YouTube's IFrame API this player uses.
-type Deck = {
+export type Deck = {
   loadVideoById(options: { videoId: string; startSeconds?: number }): void;
   cueVideoById(options: { videoId: string; startSeconds?: number }): void;
+  cuePlaylist(options: { listType: "playlist"; list: string }): void;
+  getPlaylist(): string[] | null;
   playVideo(): void;
   pauseVideo(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
@@ -13,7 +15,7 @@ type Deck = {
   getPlayerState(): number;
 };
 
-export type YouTubePlayer = Omit<Deck, "mute"> & {
+export type YouTubePlayer = Omit<Deck, "mute" | "cuePlaylist" | "getPlaylist"> & {
   /** Fetches a song in the background, so that loading it later starts it at once. */
   prepare(videoId: string): void;
 };
@@ -51,15 +53,18 @@ const STATES: Record<number, Parameters<YouTubeEvents["onState"]>[0]> = {
   5: "cued",
 };
 
-function loadApi(): Promise<YouTubeApi> {
-  return new Promise((resolve, reject) => {
-    if (window.YT?.Player) return resolve(window.YT);
+let loading: Promise<YouTubeApi> | undefined;
+
+/** Asked for once, however many players there will be. */
+export function loadApi(): Promise<YouTubeApi> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  return (loading ??= new Promise((resolve, reject) => {
     window.onYouTubeIframeAPIReady = () => resolve(window.YT!);
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
     script.onerror = () => reject(new Error("YouTube did not load"));
     document.head.append(script);
-  });
+  }));
 }
 
 const CHECK_MS = 2500; // a prepared song should be playing by then

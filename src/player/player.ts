@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { tapeById, type Song, type Tape, type TapeId } from "../data/tapes";
+import { allTapes, onTapes, tapeById } from "../data/added";
+import type { Song, Tape } from "../data/tapes";
 import { Clock } from "./clock";
 import { advance, afterFailure, comeBack, goBack, makeQueue, restoreQueue, sideOf, type Queue } from "./queue";
 import { playSound } from "./sounds";
@@ -25,10 +26,10 @@ type PlayerState = {
 };
 
 /** How far each of the other tapes has got, so that none starts over when it goes back in. */
-type Shelf = Partial<Record<TapeId, Queue>>;
+type Shelf = Partial<Record<string, Queue>>;
 
 type Saved = Partial<{
-  tape: TapeId;
+  tape: string;
   song: string;
   seconds: number;
   side: Side;
@@ -84,7 +85,7 @@ class Player {
   private reloaded = false;
   private started = false;
   private blocked = false; // YouTube didn't load at all
-  private wanted: TapeId | undefined; // chosen while the player was busy with a tape
+  private wanted: string | undefined; // chosen while the player was busy with a tape
   state: PlayerState;
 
   constructor() {
@@ -111,6 +112,27 @@ class Player {
       duration: song?.seconds ?? 0,
       notice: "",
     };
+    onTapes(() => this.refit());
+  }
+
+  /** The tapes have changed: another look, lengths that weren't known yet, or other songs. */
+  private refit() {
+    const { tape: old, song, used, arriving } = this.state;
+    const all = allTapes();
+    for (const id of Object.keys(this.shelf)) if (!all.some((tape) => tape.id === id)) delete this.shelf[id];
+    if (arriving) this.set({ arriving: all.find((tape) => tape.id === arriving.id) ?? arriving });
+    const tape = all.find((each) => each.id === old.id);
+    if (!tape || tape === old) return; // one that is gone plays on until another goes in
+    const same = tape.songs.length === old.songs.length && tape.songs.every((each, index) => each.id === old.songs[index]!.id);
+    if (!same) {
+      // The song that's on goes on, if it is still there, and everything else is shuffled anew.
+      const at = tape.songs.findIndex((each) => each.id === song?.id);
+      this.queue = makeQueue(tape.songs.length, at >= 0 ? at : undefined);
+      this.set({ tape, list: this.listFor(tape, this.queue, used) });
+      if (at < 0 && !this.state.changing) this.show(this.queue);
+      return;
+    }
+    this.set({ tape, song: tape.songs.find((each) => each.id === song?.id) ?? song, list: this.listFor(tape, this.queue, used) });
   }
 
   subscribe = (listener: () => void) => {
@@ -336,8 +358,8 @@ class Player {
     this.save();
   };
 
-  /** Changes tapes. One chosen while another is still moving goes in next. */
-  insert = (id: TapeId) => {
+  /** Changes tapes. One chosen while another is still moving goes in next. The songs of a `fresh` one are shuffled already. */
+  insert = (id: string, fresh = false) => {
     const { changing } = this.state;
     if (changing) {
       this.wanted = id;
@@ -353,10 +375,12 @@ class Player {
       playSound("tape");
       window.setTimeout(() => {
         this.failures = 0;
-        this.shelf[this.state.tape.id] = this.queue;
+        const tape = tapeById(id); // it may have got another look on its way in
+        const old = this.state.tape.id;
+        if (allTapes().some((each) => each.id === old)) this.shelf[old] = this.queue;
         this.set({ tape, changing: false, arriving: null, side: "A", used: 0 });
         const left = restoreQueue(this.shelf[tape.id], tape.songs.length);
-        this.show(left ? comeBack(left) : makeQueue(tape.songs.length));
+        this.show(left ? comeBack(left) : fresh ? { order: tape.songs.map((_, index) => index), at: 0 } : makeQueue(tape.songs.length));
         this.changeToWanted();
       }, SWAP_MS - landing);
     }, landing);
