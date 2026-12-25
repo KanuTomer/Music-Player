@@ -69,8 +69,8 @@ export function Wave(props: Props) {
     let wave = player.state.tape.wave; // the one on the page, which goes in before another comes out
 
     const measure = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = element.clientWidth || window.innerWidth;
+      height = element.clientHeight || window.innerHeight;
       // Glowing lines don't need every pixel of a very sharp screen, and pixels are what costs.
       density = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(PIXELS / (width * height))));
       renderer.resize(width, height, density);
@@ -238,7 +238,7 @@ export function Wave(props: Props) {
     measure();
     run();
     const observer = new ResizeObserver(remeasure);
-    observer.observe(document.documentElement);
+    observer.observe(element);
     still.addEventListener("change", run);
     element.addEventListener("webglcontextlost", lost);
     return () => {
