@@ -106,6 +106,20 @@ button {
   display: none;
 }
 
+main {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* after the wave, so above it */
+}
+
+/* When a phone's keyboard comes up, all of it moves up as far, so the controls stand on the keyboard
+   with the cassette over them. Not YouTube, which may stop when it's out of sight. */
+main,
+.wave {
+  translate: 0 calc(-1 * var(--keyboard, 0px));
+  transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
 .wave-still path {
   fill: none;
   stroke: #c9c9d2;
@@ -1123,6 +1137,31 @@ button {
 
 .page[data-kind="short"] :is(.panel, .tabs) {
   min-height: 72px;
+}
+
+/* On its side, a phone has room for little more than the keyboard: only the field, the words under it
+   and the way out. */
+.page[data-kind="short"][data-typing="true"] .desk {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+}
+
+.page[data-kind="short"][data-typing="true"] .screen {
+  grid-column: 1 / -1;
+}
+
+.page[data-kind="short"][data-typing="true"] .panel {
+  grid-area: 2 / 1;
+  min-height: 0;
+}
+
+.page[data-kind="short"][data-typing="true"] .keys {
+  grid-area: 2 / 2;
+  align-self: start;
+}
+
+.page[data-kind="short"][data-typing="true"] :is(.key, .asks, .acts button:not(:last-child)) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

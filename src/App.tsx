@@ -47,16 +47,44 @@ function useSize() {
   const read = () => (typeof window === "undefined" ? { w: 1440, h: 860, ratio: 1 } : { w: window.innerWidth, h: window.innerHeight, ratio: window.devicePixelRatio });
   const [size, setSize] = useState(read);
   useLayoutEffect(() => {
-    const update = () => setSize(read());
+    // In some browsers a phone's keyboard makes the window lower. The page stays as it is, and moves up.
+    const typing = () => document.activeElement instanceof HTMLInputElement && window.matchMedia("(pointer: coarse)").matches;
+    const update = () =>
+      setSize((was) => {
+        const now = read();
+        return now.w === was.w && now.h < was.h && typing() ? was : now;
+      });
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
   return size;
 }
 
+/** How much of the foot of a page `h` high is under a phone's keyboard. */
+function useKeyboard(h: number) {
+  const [under, setUnder] = useState(0);
+  useLayoutEffect(() => {
+    const seen = window.visualViewport;
+    if (!seen) return;
+    const update = () => {
+      const hidden = Math.round(h - seen.offsetTop - seen.height);
+      setUnder(seen.scale > 1.01 || hidden < 40 ? 0 : hidden); // not when it's only been zoomed in on
+    };
+    update();
+    seen.addEventListener("resize", update);
+    seen.addEventListener("scroll", update);
+    return () => {
+      seen.removeEventListener("resize", update);
+      seen.removeEventListener("scroll", update);
+    };
+  }, [h]);
+  return under;
+}
+
 export function App() {
   const { tape, song, list, seconds, playing, loading, changing, opening } = usePlayer();
   const { w, h, ratio } = useSize();
+  const keyboard = useKeyboard(h);
   const layout = useMemo(() => layOut(w, h, ratio), [w, h, ratio]);
   const { kind, head } = layout;
   const shown = useShown();
@@ -83,7 +111,7 @@ export function App() {
   }, [list, song, tick]);
 
   return (
-    <div className="page" data-kind={kind} data-playing={playing && !changing} style={{ "--size": layout.size, "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
+    <div className="page" data-kind={kind} data-playing={playing && !changing} data-typing={keyboard > 120} style={{ height: h, "--keyboard": `${keyboard}px`, "--size": layout.size, "--light": light[0], "--stripe": shell.stripe, "--plastic": shell.plastic } as CSSProperties}>
       <div ref={youtube} className="youtube" aria-hidden="true" inert />
       <Wave x={head.x} y={head.y} skip={kind === "wide" ? 34 : 20} down={kind === "tall"} colour={light[0]} />
       <main>
