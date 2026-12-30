@@ -162,7 +162,8 @@
    "bpm": 0,
    "video": "1ytNf6dU2LY",
    "backup": "l3vWbGr-EUk",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1SoPOB7wsqbR9wDPU1KapO",
@@ -182,7 +183,8 @@
    "seconds": 237,
    "bpm": 0,
    "video": "8ebfueW1CvA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "12tPbLUPhZ8d6PQplefSq7",
@@ -436,7 +438,8 @@
    "bpm": 0,
    "video": "V4RQsPECTdM",
    "backup": "8O9P5Us_eVo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5dAxeuDkIkpa6wZpMOuG9i",
@@ -457,7 +460,8 @@
    "bpm": 88.3,
    "video": "skdE0KAFCEA",
    "backup": "8nYXTsbwsxA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "61MZN0yyMWSEwrLPUUGfgJ",
@@ -467,7 +471,8 @@
    "bpm": 0,
    "video": "y3TQnMtUYwU",
    "backup": "yCW7Aw8ugOI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6L89mwZXSOwYl76YXfX13s",
@@ -485,7 +490,8 @@
    "seconds": 170,
    "bpm": 0,
    "video": "JtWaCViY_tc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "59WN2psjkt1tyaxjspN8fp",
@@ -495,7 +501,8 @@
    "bpm": 128.8,
    "video": "2o9aoL0NWpw",
    "backup": "bWXazVhlyxQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2nLtzopw4rPReszdYBJU6h",
@@ -524,7 +531,8 @@
    "bpm": 0,
    "video": "HmvPh-55ZPA",
    "backup": "I6kfin-UeAQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3gVXAW2pduBl7tzjAGUVRb",
@@ -553,7 +561,8 @@
    "bpm": 0,
    "video": "IGyO6Anmuxk",
    "backup": "P-L_5HedJbw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6HvUYS1xDfTCGWoeVrv3XS",
@@ -563,7 +572,8 @@
    "bpm": 0,
    "video": "xoLE2yEvuPM",
    "backup": "sT0g16_LQaQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3z5ggGtcs4t8pizW521gW9",
@@ -572,7 +582,8 @@
    "seconds": 235,
    "bpm": 116,
    "video": "g-UOTOqtU0M",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "11LmqTE2naFULdEP94AUBa",
@@ -591,7 +602,8 @@
    "bpm": 0,
    "video": "P0bHAyGhxE8",
    "backup": "1o-wiosXJB8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0Tw60ETiprzweU3AYHuTdq",
@@ -600,7 +612,8 @@
    "seconds": 190,
    "bpm": 128,
    "video": "S3li9I2J2AU",
-   "backup": "DQz3So_p62Y"
+   "backup": "DQz3So_p62Y",
+   "levels": true
   },
   {
    "id": "7wCmS9TTVUcIhRalDYFgPy",
@@ -619,7 +632,8 @@
    "bpm": 0,
    "video": "SB3wAJjJP6c",
    "backup": "2MRdtXWcgIw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1fJFuvU2ldmeAm5nFIHcPP",
@@ -639,7 +653,8 @@
    "bpm": 129.9,
    "video": "SQrKCytWbj8",
    "backup": "Bz4l9_bzfZM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1MQTmpYOZ6fcMQc56Hdo7T",
@@ -648,7 +663,8 @@
    "seconds": 206,
    "bpm": 0,
    "video": "JbyaPmv5Gc0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2PN0JeaGtkHrlcmwZFWzBM",
@@ -667,7 +683,8 @@
    "seconds": 134,
    "bpm": 0,
    "video": "kCTx0PUMTkY",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0vGCxnTwYZFtOAW3oz28kd",
@@ -677,7 +694,8 @@
    "bpm": 0,
    "video": "ynmHLMIOXIg",
    "backup": "MXcjg9o9HJ8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0MsrWnxQZxPAcov7c74sSo",
@@ -685,7 +703,8 @@
    "artist": "Green Day",
    "seconds": 493,
    "bpm": 0,
-   "video": "J0xe5DcnYSA"
+   "video": "J0xe5DcnYSA",
+   "levels": true
   },
   {
    "id": "2ydUT1pFhuLDnouelIv4WH",
@@ -695,7 +714,8 @@
    "bpm": 0,
    "video": "IiuPFwt1Nm8",
    "backup": "e-RPEr_WXpM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7ERZgMLgpVhrp2D6JYy02t",
@@ -705,7 +725,8 @@
    "bpm": 0,
    "video": "HfLk4o6ybCU",
    "backup": "Jrxxto5dNQo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2xIlEsioAFODKpsVgVNrrQ",
@@ -713,7 +734,8 @@
    "artist": "Nirvana",
    "seconds": 194,
    "bpm": 0,
-   "video": "g6U3VKOfdj0"
+   "video": "g6U3VKOfdj0",
+   "levels": true
   },
   {
    "id": "5G2g1EbEtFSMkMbAnhl7FV",
@@ -722,7 +744,8 @@
    "seconds": 236,
    "bpm": 0,
    "video": "BdR-XpNNwDM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1awOrbCnB720JvXYCY2Lmg",
@@ -732,7 +755,8 @@
    "bpm": 0,
    "video": "anVauyMv-nE",
    "backup": "QhiP3F3tIE4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4LJhJ6DQS7NwE7UKtvcM52",
@@ -742,7 +766,8 @@
    "bpm": 0,
    "video": "BsnddlzfV3A",
    "backup": "K7l5ZeVVoCA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5UWwZ5lm5PKu6eKsHAGxOk",
@@ -781,7 +806,8 @@
    "bpm": 0,
    "video": "-YQ8IbVIwPM",
    "backup": "MFmhftOjiA8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4IvZLDtwBHmBmwgDIUbuwa",
@@ -789,7 +815,8 @@
    "artist": "Pixies",
    "seconds": 201,
    "bpm": 0,
-   "video": "XYrOmT72xZk"
+   "video": "XYrOmT72xZk",
+   "levels": true
   },
   {
    "id": "7x8dCjCr0x6x2lXKujYD34",
@@ -807,7 +834,8 @@
    "artist": "Foo Fighters",
    "seconds": 260,
    "bpm": 0,
-   "video": "V_DI4mhrY64"
+   "video": "V_DI4mhrY64",
+   "levels": true
   },
   {
    "id": "6tsojOQ5wHaIjKqIryLZK6",
@@ -815,7 +843,8 @@
    "artist": "Foo Fighters",
    "seconds": 263,
    "bpm": 0,
-   "video": "h4xezsBzR3I"
+   "video": "h4xezsBzR3I",
+   "levels": true
   },
   {
    "id": "1L94M3KIu7QluZe63g64rv",
@@ -844,7 +873,8 @@
    "bpm": 0,
    "video": "PZUS6M64o50",
    "backup": "iR5RY7pnMGI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3LRJbFT9rKoKv4aW7PuBJC",
@@ -863,7 +893,8 @@
    "seconds": 178,
    "bpm": 0,
    "video": "weqK155M_4o",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5YBVDvTSSSiqv7KZDeUlXA",
@@ -872,7 +903,8 @@
    "seconds": 274,
    "bpm": 0,
    "video": "nof3EZ2IAk0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1Ic9pKxGSJGM0LKeqf6lGe",
@@ -899,7 +931,8 @@
    "seconds": 319,
    "bpm": 0,
    "video": "9kIv6vVRKpw",
-   "backup": "3mbBbFH9fAg"
+   "backup": "3mbBbFH9fAg",
+   "levels": true
   },
   {
    "id": "5cy5IStIn7OSHDEIgXeDyq",
@@ -917,7 +950,8 @@
    "seconds": 177,
    "bpm": 0,
    "video": "XTrcG0ZvCSE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3wcT7Bndd1w4dVsKhEXcEm",
@@ -926,7 +960,8 @@
    "seconds": 193,
    "bpm": 0,
    "video": "LS0dWGSWvD4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2V79FEzhEyawL1xshT42B5",
@@ -935,7 +970,8 @@
    "seconds": 199,
    "bpm": 0,
    "video": "TFA3Ab4zCsQ",
-   "backup": "c5seLqCz4-8"
+   "backup": "c5seLqCz4-8",
+   "levels": true
   },
   {
    "id": "4oVdhvxZrKQTM9ZsUIZa3S",
@@ -945,7 +981,8 @@
    "bpm": 0,
    "video": "A3du2DGwtuI",
    "backup": "lROGjLQQHAg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6GtX0jaNL8IjVQfrDBx81z",
@@ -954,7 +991,8 @@
    "seconds": 258,
    "bpm": 0,
    "video": "xCmA1uC0r9A",
-   "backup": "8-r-V0uK4u0"
+   "backup": "8-r-V0uK4u0",
+   "levels": true
   },
   {
    "id": "1nLnpLXvl68RZCSjfkyiaa",
@@ -982,7 +1020,8 @@
    "artist": "Nirvana",
    "seconds": 136,
    "bpm": 0,
-   "video": "21JfDpX8ulg"
+   "video": "21JfDpX8ulg",
+   "levels": true
   },
   {
    "id": "1HNE2PX70ztbEl6MLxrpNL",
@@ -1060,7 +1099,8 @@
    "bpm": 0,
    "video": "eEORxpfQMTA",
    "backup": "QY5zKMkYINs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0pwObEOHolQZSldJ2q1wpy",
@@ -1080,7 +1120,8 @@
    "bpm": 0,
    "video": "cj8St8BscwE",
    "backup": "wVnRfJzHkYo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "37gG4GPeTRPKKdXYx3zTRC",
@@ -1127,7 +1168,8 @@
    "seconds": 183,
    "bpm": 0,
    "video": "pl0qSJ9sdLI",
-   "backup": "97Mj6pXYMd8"
+   "backup": "97Mj6pXYMd8",
+   "levels": true
   },
   {
    "id": "717oSBYrcR8awQgUsmyE32",
@@ -1156,7 +1198,8 @@
    "bpm": 0,
    "video": "ZP657058PbQ",
    "backup": "jBfygUiS50g",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3SS7UkDyeCPKJ7ld24QbFP",
@@ -1166,7 +1209,8 @@
    "bpm": 0,
    "video": "_XFFNwyvgcY",
    "backup": "Q_XDAE58e9o",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "429IbFR4yp2J81CeTwF5iY",
@@ -1175,7 +1219,8 @@
    "seconds": 220,
    "bpm": 0,
    "video": "J7y0AG4PHJc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2HY0xuuAqkGAlocHJ2Plu3",
@@ -1185,7 +1230,8 @@
    "bpm": 0,
    "video": "iNgEgi9WUzQ",
    "backup": "VVtD4qMy5Hc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4pImG3RdbaGfanzQOTFgyr",
@@ -1195,7 +1241,8 @@
    "bpm": 0,
    "video": "RH-dnsXgaIM",
    "backup": "QfcLcDBII78",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "37mcskMYPUoi0ZlqAPBByr",
@@ -1204,7 +1251,8 @@
    "seconds": 211,
    "bpm": 0,
    "video": "PvAL_EBxKPc",
-   "beats": true
+   "beats": true,
+   "levels": true
   }
  ],
  "alt": [
@@ -1215,7 +1263,8 @@
    "seconds": 275,
    "bpm": 0,
    "video": "PXDlU0YDQ6U",
-   "backup": "G6Kspj3OO0s"
+   "backup": "G6Kspj3OO0s",
+   "levels": true
   },
   {
    "id": "4JGKZS7h4Qa16gOU3oNETV",
@@ -1224,7 +1273,8 @@
    "seconds": 272,
    "bpm": 0,
    "video": "SezuFrHm8f0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "57iDDD9N9tTWe75x6qhStw",
@@ -1242,7 +1292,8 @@
    "seconds": 194,
    "bpm": 104,
    "video": "phDGgIvwAmw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1v2zyAJrChw5JnfafSkwkJ",
@@ -1261,7 +1312,8 @@
    "seconds": 184,
    "bpm": 0,
    "video": "2u4ZlLpY7_Y",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6lQE6LF3MU63Z6VyhPxaV3",
@@ -1291,7 +1343,8 @@
    "bpm": 0,
    "video": "7fv84nPfTH0",
    "backup": "7qFfFVSerQo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5OQsiBsky2k2kDKy2bX2eT",
@@ -1309,7 +1362,8 @@
    "seconds": 239,
    "bpm": 0,
    "video": "9RfVp-GhKfs",
-   "backup": "XFkzRNyygfk"
+   "backup": "XFkzRNyygfk",
+   "levels": true
   },
   {
    "id": "4NnWuGQujzWUEg0uZokO5M",
@@ -1319,7 +1373,8 @@
    "bpm": 0,
    "video": "JlFFdhXYwxo",
    "backup": "cnxsIQ_XDoU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "10nyNJ6zNy2YVYLrcwLccB",
@@ -1328,7 +1383,8 @@
    "seconds": 229,
    "bpm": 0,
    "video": "LBt60dfwEBY",
-   "backup": "7374CZQoS2Y"
+   "backup": "7374CZQoS2Y",
+   "levels": true
   },
   {
    "id": "5eSllZgRWCIJsDTAqFRwQw",
@@ -1346,7 +1402,8 @@
    "seconds": 234,
    "bpm": 120.4,
    "video": "p00v9ZFhWJM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7mEGddVRDdESAibWOnbXoA",
@@ -1355,7 +1412,8 @@
    "seconds": 312,
    "bpm": 0,
    "video": "_-yuWLN4g-o",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "61JDaStnXY3vbaEjliB5WA",
@@ -1364,7 +1422,8 @@
    "seconds": 299,
    "bpm": 0,
    "video": "_tsv8tipQUs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5rTIpPWeO0IL4HWlGWrz5G",
@@ -1374,7 +1433,8 @@
    "bpm": 82.6,
    "video": "khyduwR1Uyw",
    "backup": "30w8DyEJ__0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1Ic9pKxGSJGM0LKeqf6lGe",
@@ -1402,7 +1462,8 @@
    "seconds": 315,
    "bpm": 0,
    "video": "D1r9_zdygpw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "04uR2cdkgiaLIzebPcs25m",
@@ -1411,7 +1472,8 @@
    "seconds": 246,
    "bpm": 79.9,
    "video": "QSNVMVNKS7k",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0YJ9FWWHn9EfnN0lHwbzvV",
@@ -1430,7 +1492,8 @@
    "bpm": 0,
    "video": "HgMAwBZ2M3w",
    "backup": "cfOa1a8hYP8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3DpuYpzkvUWXbmzCm6pfzR",
@@ -1440,7 +1503,8 @@
    "bpm": 0,
    "video": "qIm0fsMo0Rg",
    "backup": "yI2oS2hoL0k",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6LgJvl0Xdtc73RJ1mmpotq",
@@ -1450,7 +1514,8 @@
    "bpm": 0,
    "video": "DExBeFCx3mQ",
    "backup": "Lt8AfIeJOxw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2kRFrWaLWiKq48YYVdGcm8",
@@ -1477,7 +1542,8 @@
    "artist": "Radiohead",
    "seconds": 318,
    "bpm": 76.6,
-   "video": "LUjGtyYEi90"
+   "video": "LUjGtyYEi90",
+   "levels": true
   },
   {
    "id": "73CKjW3vsUXRpy3NnX4H7F",
@@ -1485,7 +1551,8 @@
    "artist": "Radiohead",
    "seconds": 291,
    "bpm": 0,
-   "video": "6gDhsUWCHrg"
+   "video": "6gDhsUWCHrg",
+   "levels": true
   },
   {
    "id": "1QFh8OH1e78dGd3VyJZCAC",
@@ -1495,7 +1562,8 @@
    "bpm": 0,
    "video": "4KLVnmChtIE",
    "backup": "latEhwt1uis",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5fbQCQt91LsVgXusFS0CCD",
@@ -1541,7 +1609,8 @@
    "seconds": 331,
    "bpm": 0,
    "video": "zMupng6KQeE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "75WFyYrXPMAWyN6jOBB7IC",
@@ -1561,7 +1630,8 @@
    "bpm": 0,
    "video": "ykYMLQqD2kY",
    "backup": "2uOyfqVuonQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0WZZJ0mDKIkLfL0710ssZt",
@@ -1685,7 +1755,8 @@
    "bpm": 0,
    "video": "ZirJSfvc-Mk",
    "backup": "IxAqJ7c0zm0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6cnw3JOLMgBYA2PLydO8mU",
@@ -1695,7 +1766,8 @@
    "bpm": 0,
    "video": "OK2Mi5U5dcE",
    "backup": "-u6DvRyyKGU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1VcIbyyDX8j0GNxSlsRFeJ",
@@ -1705,7 +1777,8 @@
    "bpm": 0,
    "video": "NF_JMkZpuLg",
    "backup": "4TwC5PKL1Ow",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1dyTcli07c77mtQK3ahUZR",
@@ -1713,7 +1786,8 @@
    "artist": "Radiohead",
    "seconds": 235,
    "bpm": 0,
-   "video": "Qnk4jiWamm4"
+   "video": "Qnk4jiWamm4",
+   "levels": true
   },
   {
    "id": "758wEKVqfYopJIHYWdLVd4",
@@ -1741,7 +1815,8 @@
    "seconds": 291,
    "bpm": 0,
    "video": "LCp77Yf54_k",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6Hmj7SrLRbreLVfVS7mV1S",
@@ -1770,7 +1845,8 @@
    "bpm": 0,
    "video": "kSC_IoD-Bxw",
    "backup": "zZmCDDeD-ks",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6pb5BBnIM5IM7R1cqag6rE",
@@ -1799,7 +1875,8 @@
    "bpm": 0,
    "video": "_1RYVmLFaK8",
    "backup": "mGgMZpGYiy8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0hDQV9X1Da5JrwhK8gu86p",
@@ -1808,7 +1885,8 @@
    "seconds": 220,
    "bpm": 0,
    "video": "UKRo86ccTtY",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3KANrKOFYyAxfjQJHkgBdb",
@@ -1818,7 +1896,8 @@
    "bpm": 0,
    "video": "dy3O9N479i8",
    "backup": "Dp4m2v4q_bg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2fXKyAyPrEa24c6PJyqznF",
@@ -1828,7 +1907,8 @@
    "bpm": 0,
    "video": "TZOdKdxP8Wk",
    "backup": "t7HNUVCv_X0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1kAZE1Wtwg8sd7lCyLUweb",
@@ -1837,7 +1917,8 @@
    "seconds": 313,
    "bpm": 0,
    "video": "306cL4zf5GA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "003vvx7Niy0yvhvHt4a68B",
@@ -1872,7 +1953,8 @@
    "artist": "The Blam",
    "seconds": 173,
    "bpm": 0,
-   "video": "gra28YTFSas"
+   "video": "gra28YTFSas",
+   "levels": true
   },
   {
    "id": "49Zt8N0m0RLLFzCELwV7yG",
@@ -1881,7 +1963,8 @@
    "seconds": 173,
    "bpm": 0,
    "video": "y2dOn5L1jPU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7k42ztYdHyKWrKrENxwjkV",
@@ -1910,7 +1993,8 @@
    "bpm": 0,
    "video": "l3kg5lTswA0",
    "backup": "aJg4OJxp-co",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7zPxIh1c3kJaNwmjdZ3GQX",
@@ -1938,7 +2022,8 @@
    "bpm": 0,
    "video": "ktxc0JmzqRk",
    "backup": "jb1SkDjaXk8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1SKPmfSYaPsETbRHaiA18G",
@@ -1948,7 +2033,8 @@
    "bpm": 0,
    "video": "0LuignGmX_0",
    "backup": "Oextk-If8HQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5ikdUUm6JbnEVnp35c7dvy",
@@ -1976,7 +2062,8 @@
    "seconds": 197,
    "bpm": 0,
    "video": "liRMxUT8A2c",
-   "backup": "zgIfcF3WPA4"
+   "backup": "zgIfcF3WPA4",
+   "levels": true
   },
   {
    "id": "6JvEXmRh3l2acBzvqavgT9",
@@ -2086,7 +2173,8 @@
    "seconds": 210,
    "bpm": 0,
    "video": "nQCH5msMoeY",
-   "backup": "1ocDSbjWdBY"
+   "backup": "1ocDSbjWdBY",
+   "levels": true
   },
   {
    "id": "3kfU69RZCaELbZfSd0mwCY",
@@ -2095,7 +2183,8 @@
    "seconds": 354,
    "bpm": 0,
    "video": "wUewmrKKYYk",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7uv632EkfwYhXoqf8rhYrg",
@@ -2105,7 +2194,8 @@
    "bpm": 0,
    "video": "66A_3uwuZ_I",
    "backup": "HLrqNhgdiC0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2EEinN4Zk8MUv4OQuLsTBj",
@@ -2138,7 +2228,8 @@
    "bpm": 0,
    "video": "mM3Vmn4pdog",
    "backup": "PIFUWHvSixw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3QZ7uX97s82HFYSmQUAN1D",
@@ -2157,7 +2248,8 @@
    "seconds": 213,
    "bpm": 0,
    "video": "VRwn2DeXhLs",
-   "backup": "SGyOaCXr8Lw"
+   "backup": "SGyOaCXr8Lw",
+   "levels": true
   },
   {
    "id": "7DD7eSuYSC5xk2ArU62esN",
@@ -2186,7 +2278,8 @@
    "seconds": 391,
    "bpm": 73.6,
    "video": "BciS5krYL80",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1hlveB9M6ijHZRbzZ2teyh",
@@ -2195,7 +2288,8 @@
    "seconds": 220,
    "bpm": 0,
    "video": "orsonBB3Lf4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2PzU4IB8Dr6mxV3lHuaG34",
@@ -2205,7 +2299,8 @@
    "bpm": 0,
    "video": "eUpb-ALfUzc",
    "backup": "ySppDOLmiSQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0GONea6G2XdnHWjNZd6zt3",
@@ -2214,7 +2309,8 @@
    "seconds": 216,
    "bpm": 0,
    "video": "9f06QZCVUHg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1QEEqeFIZktqIpPI4jSVSF",
@@ -2223,7 +2319,8 @@
    "seconds": 285,
    "bpm": 108.7,
    "video": "ufQUxoidxkM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "63T7DJ1AFDD6Bn8VzG6JE8",
@@ -2232,7 +2329,8 @@
    "seconds": 202,
    "bpm": 0,
    "video": "170sceOWWXc",
-   "backup": "2zWUlVbtHHc"
+   "backup": "2zWUlVbtHHc",
+   "levels": true
   },
   {
    "id": "2LawezPeJhN4AWuSB0GtAU",
@@ -2240,7 +2338,8 @@
    "artist": "Creedence Clearwater Revival",
    "seconds": 160,
    "bpm": 0,
-   "video": "Xwy-3aI435o"
+   "video": "Xwy-3aI435o",
+   "levels": true
   },
   {
    "id": "3qiyyUfYe7CRYLucrPmulD",
@@ -2258,7 +2357,8 @@
    "seconds": 483,
    "bpm": 0,
    "video": "iXQUu5Dti4g",
-   "backup": "X791IzOwt3Q"
+   "backup": "X791IzOwt3Q",
+   "levels": true
   },
   {
    "id": "1Ud6moTC0KyXMq1Oxfien0",
@@ -2278,7 +2378,8 @@
    "bpm": 0,
    "video": "3xZzGtDW2p4",
    "backup": "hHc7bR6y06M",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "23IJ5wLRhEZ9DOuia5mPiZ",
@@ -2287,7 +2388,8 @@
    "seconds": 382,
    "bpm": 0,
    "video": "LYb_nqU_43w",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5EWPGh7jbTNO2wakv8LjUI",
@@ -2297,7 +2399,8 @@
    "bpm": 0,
    "video": "MQNRKX8GwPo",
    "backup": "IGLVMBTIAPE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "05RgAMGypEvqhNs5hPCbMS",
@@ -2307,7 +2410,8 @@
    "bpm": 0,
    "video": "YRFKU6QvBJY",
    "backup": "2wHU5ocfFsA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6ToM0uwxtPKo9CMpbPGYvM",
@@ -2326,7 +2430,8 @@
    "bpm": 99.3,
    "video": "15aa3WIHk5M",
    "backup": "82cJgPXU-ik",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6Vjk8MNXpQpi0F4BefdTyq",
@@ -2356,7 +2461,8 @@
    "bpm": 0,
    "video": "xODK_OwxpHM",
    "backup": "MRI4UmRyXU4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0vJYFKg9z1IvZiQUyX19cD",
@@ -2392,7 +2498,8 @@
    "artist": "Metallica",
    "seconds": 447,
    "bpm": 0,
-   "video": "tlO3lZhDukU"
+   "video": "tlO3lZhDukU",
+   "levels": true
   },
   {
    "id": "3tcaltthSz9s6awB6koVRo",
@@ -2402,7 +2509,8 @@
    "bpm": 0,
    "video": "lsZG7n7ries",
    "backup": "2u-n__lHhWU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "63OFKbMaZSDZ4wtesuuq6f",
@@ -2441,7 +2549,8 @@
    "bpm": 0,
    "video": "5PgdZDXg0z0",
    "backup": "tRNpjt29n6Y",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0UvCh63URrLFcPkKt99hHd",
@@ -2509,7 +2618,8 @@
    "bpm": 0,
    "video": "Qtu22x9NHEs",
    "backup": "JWQEmqPNfac",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0pNeVovbiZHkulpGeOx1Gj",
@@ -2558,7 +2668,8 @@
    "bpm": 0,
    "video": "A6-_w-hj7S4",
    "backup": "x7ZZZxjhL3k",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2aoo2jlRnM3A0NyLQqMN2f",
@@ -2566,7 +2677,8 @@
    "artist": "Jimi Hendrix",
    "seconds": 241,
    "bpm": 0,
-   "video": "wVLqFQ5QT7Y"
+   "video": "wVLqFQ5QT7Y",
+   "levels": true
   },
   {
    "id": "29b2b96jozyD9GPCkOrVLs",
@@ -2595,7 +2707,8 @@
    "seconds": 171,
    "bpm": 0,
    "video": "cbG7HEEPE1o",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "389QX9Q1eUOEZ19vtzzI9O",
@@ -2605,7 +2718,8 @@
    "bpm": 0,
    "video": "bI8P6ZSHSvE",
    "backup": "YFDg-pgE0Hk",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4MLBqAEzNN89o2M9h92Z26",
@@ -2624,7 +2738,8 @@
    "seconds": 296,
    "bpm": 0,
    "video": "wPBinohXHLc",
-   "backup": "ws2hOsgrLVA"
+   "backup": "ws2hOsgrLVA",
+   "levels": true
   },
   {
    "id": "5xYC2ZJJ9TMJL8BOl85O2R",
@@ -2642,7 +2757,8 @@
    "artist": "Buffalo Springfield",
    "seconds": 154,
    "bpm": 0,
-   "video": "1eD-8NTwP9I"
+   "video": "1eD-8NTwP9I",
+   "levels": true
   },
   {
    "id": "0aym2LBJBk9DAYuHHutrIl",
@@ -2708,7 +2824,8 @@
    "bpm": 0,
    "video": "6MbqzDm1uCo",
    "backup": "AFckPkukF7g",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4u2dUchYraxM1SFBHuE32o",
@@ -2718,7 +2835,8 @@
    "bpm": 0,
    "video": "EXT4aM7Py1I",
    "backup": "Lr8uz46Hk2Q",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4u9f8hqstB7iITDJNzKhQx",
@@ -2728,7 +2846,8 @@
    "bpm": 0,
    "video": "MgJ9K7cPRKk",
    "backup": "fRipFYoji2A",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5cHnoalJPx909Umw8EoroV",
@@ -2738,7 +2857,8 @@
    "bpm": 0,
    "video": "0jRafVKRg18",
    "backup": "i2Owouevngg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1fDsrQ23eTAVFElUMaf38X",
@@ -2747,7 +2867,8 @@
    "seconds": 517,
    "bpm": 0,
    "video": "iX_TFkut1PM",
-   "backup": "PRpiBpDy7MQ"
+   "backup": "PRpiBpDy7MQ",
+   "levels": true
   },
   {
    "id": "4vpeKl0vMGdAXpZiQB2Dtd",
@@ -2767,7 +2888,8 @@
    "bpm": 0,
    "video": "Cpcye9GhCRc",
    "backup": "CHxfOZH8cew",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0vI64OhYqTo6KYswDlx0yT",
@@ -2777,7 +2899,8 @@
    "bpm": 0,
    "video": "IQMvqGqsZHg",
    "backup": "wbOTkDn49qI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1aV8FeJiQpZXFY35rLNNu0",
@@ -2787,7 +2910,8 @@
    "bpm": 0,
    "video": "dfFrKks87OA",
    "backup": "3ZajTkMu9kc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6IAVxNFi1W88UhDeyvOsdo",
@@ -2796,7 +2920,8 @@
    "seconds": 256,
    "bpm": 0,
    "video": "w3ay-dSVjZU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4mn2kNTqiGLwaUR8JdhJ1l",
@@ -2806,7 +2931,8 @@
    "bpm": 0,
    "video": "RxDZFgBCHk4",
    "backup": "PqW4GCmQSt4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0hqjsgWRfMBf2s8xsvRq1M",
@@ -2845,7 +2971,8 @@
    "bpm": 0,
    "video": "RhY1x8CpWeI",
    "backup": "t0nzZ8-kIf0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1PEgOBCi6NmX7soehc3IOk",
@@ -2885,7 +3012,8 @@
    "bpm": 0,
    "video": "BXqPNlng6uI",
    "backup": "KFfch6-D_60",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1gnP3cx9uzFAVll8OfBcqz",
@@ -2905,7 +3033,8 @@
    "bpm": 0,
    "video": "syNLBJ_Lq9E",
    "backup": "ZAigkYd0ipE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7vDL10t1MWPh5TTqaa8cY3",
@@ -2915,7 +3044,8 @@
    "bpm": 0,
    "video": "P2tCd1uGRLE",
    "backup": "guheEmG1j9E",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2ClyE7EHo64kkl0HKwdL3i",
@@ -2952,7 +3082,8 @@
    "seconds": 203,
    "bpm": 0,
    "video": "a0T4nyB9k88",
-   "backup": "ySb1f9zWJkQ"
+   "backup": "ySb1f9zWJkQ",
+   "levels": true
   },
   {
    "id": "3RkQ3UwOyPqpIiIvGVewuU",
@@ -2961,7 +3092,8 @@
    "seconds": 327,
    "bpm": 0,
    "video": "m8tN2HgPH6I",
-   "backup": "oecX_1pqxk0"
+   "backup": "oecX_1pqxk0",
+   "levels": true
   },
   {
    "id": "3hXfw2gP25VxNwESNVJjqV",
@@ -2971,7 +3103,8 @@
    "bpm": 0,
    "video": "B3oCB9RdiB4",
    "backup": "T9Re0X-8p5o",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5xUz3xvyPPrNfnBrh9IOZa",
@@ -2981,7 +3114,8 @@
    "bpm": 0,
    "video": "Bq8Xa09zyu4",
    "backup": "lE-cts4_3iU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2Cdvbe2G4hZsnhNMKyGrie",
@@ -2990,7 +3124,8 @@
    "seconds": 175,
    "bpm": 0,
    "video": "8-hM3bTmV48",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2K2M0TcglCRLLpFOzKeFZA",
@@ -2999,7 +3134,8 @@
    "seconds": 250,
    "bpm": 0,
    "video": "f3y8jf01UY8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5MMnwYs0hIxkENRsbkWJ2G",
@@ -3008,7 +3144,8 @@
    "seconds": 341,
    "bpm": 0,
    "video": "1L3XxUxEb6U",
-   "backup": "qK7j_EERgT4"
+   "backup": "qK7j_EERgT4",
+   "levels": true
   },
   {
    "id": "0LoQuiekvzqx7n8flgEKzF",
@@ -3016,7 +3153,8 @@
    "artist": "T. Rex",
    "seconds": 263,
    "bpm": 0,
-   "video": "cp1m4B3HRhg"
+   "video": "cp1m4B3HRhg",
+   "levels": true
   },
   {
    "id": "2udGjDmpK1dH9VGyw7nrei",
@@ -3026,7 +3164,8 @@
    "bpm": 0,
    "video": "O6yeLNNVa4A",
    "backup": "bsrQa_bagZs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0qdQUeKVyevrbKhAo0ibxS",
@@ -3046,7 +3185,8 @@
    "bpm": 100.7,
    "video": "aBKEt3MhNMM",
    "backup": "t365MuktYQs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6C4LXC9UFH1IKiHYOp0BiJ",
@@ -3055,7 +3195,8 @@
    "seconds": 279,
    "bpm": 0,
    "video": "d8FYJ9qvegI",
-   "backup": "zhMD7nt1LIg"
+   "backup": "zhMD7nt1LIg",
+   "levels": true
   },
   {
    "id": "07b5vArZtW08PuEqCw61Ei",
@@ -3075,7 +3216,8 @@
    "bpm": 108,
    "video": "IzaXlq1Pdmk",
    "backup": "-gsDBuHwqbM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4vO9dmzNRqDhFY3jD1a3P7",
@@ -3085,7 +3227,8 @@
    "bpm": 139.6,
    "video": "VbP4qf8PjfI",
    "backup": "khjaSIz5tQo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6q3URBXG6Tr9pMU0bOlvrc",
@@ -3095,7 +3238,8 @@
    "bpm": 73.8,
    "video": "ZkBA6nQUMcA",
    "backup": "Jk_OJhx3d2U",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2EC9IJj7g0mN1Q5VrZkiYY",
@@ -3105,7 +3249,8 @@
    "bpm": 126.1,
    "video": "8jxhpOYNcDY",
    "backup": "DJxCsVcZL2I",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4DMKwE2E2iYDKY01C335Uw",
@@ -3115,7 +3260,8 @@
    "bpm": 126.9,
    "video": "tz6u9suVNlY",
    "backup": "P5ZJui3aPoQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2Dsy7Ls7OuvG1fpjrKI5AE",
@@ -3124,7 +3270,8 @@
    "seconds": 176,
    "bpm": 133.4,
    "video": "KRB5Pg_oPp0",
-   "backup": "uZQxMvcZPwY"
+   "backup": "uZQxMvcZPwY",
+   "levels": true
   },
   {
    "id": "7Jh1bpe76CNTCgdgAdBw4Z",
@@ -3133,7 +3280,8 @@
    "seconds": 371,
    "bpm": 112.3,
    "video": "YLp2cW7ICCU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7pu8AhGUxHZSCWTkQ2eb5M",
@@ -3142,7 +3290,8 @@
    "seconds": 169,
    "bpm": 102.3,
    "video": "LfCm57XdpO0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1zSzJAosfqJugLx7mZl5xt",
@@ -3152,7 +3301,8 @@
    "bpm": 88.8,
    "video": "QQqCV7W3kBw",
    "backup": "ODRGLFQ-QcY",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2loweLvzkHJTe7sbbw1nO8",
@@ -3161,7 +3311,8 @@
    "seconds": 248,
    "bpm": 114.4,
    "video": "97Xfdx77NRI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "52vA3CYKZqZVdQnzRrdZt6",
@@ -3170,7 +3321,8 @@
    "seconds": 197,
    "bpm": 86.2,
    "video": "90WD_ats6eE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3UrDYCWfY6fTsiA63NNL27",
@@ -3179,7 +3331,8 @@
    "seconds": 298,
    "bpm": 136.2,
    "video": "INzgqhhAcCA",
-   "backup": "IKnnh8VDULs"
+   "backup": "IKnnh8VDULs",
+   "levels": true
   },
   {
    "id": "6HSXNV0b4M4cLJ7ljgVVeh",
@@ -3188,7 +3341,8 @@
    "seconds": 150,
    "bpm": 139.4,
    "video": "z4R5crZylQ0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2ccUQnjjNWT0rsNnsBpsCA",
@@ -3196,7 +3350,8 @@
    "artist": "Cheap Trick",
    "seconds": 256,
    "bpm": 134.1,
-   "video": "4gH9-YxLvyk"
+   "video": "4gH9-YxLvyk",
+   "levels": true
   },
   {
    "id": "51YZAJhOwIC5Gg3jMbAmhZ",
@@ -3204,7 +3359,8 @@
    "artist": "Metallica",
    "seconds": 310,
    "bpm": 113.8,
-   "video": "B_HSa1dEL9s"
+   "video": "B_HSa1dEL9s",
+   "levels": true
   },
   {
    "id": "69QHm3pustz01CJRwdo20z",
@@ -3213,7 +3369,8 @@
    "seconds": 313,
    "bpm": 104.6,
    "video": "GL56LY6fE0E",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0kcEK7YuNNfE7jiTnXS1cm",
@@ -3223,7 +3380,8 @@
    "bpm": 71.6,
    "video": "GjbWxRM9H2U",
    "backup": "SAMYGzwUTK4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6MOEQCtAWNSCmvg3SFKF5y",
@@ -3233,7 +3391,8 @@
    "bpm": 100.2,
    "video": "x-YI50fGMMg",
    "backup": "GU35oCHGhJ0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3G0EALIIp5DAeIERxXBHmo",
@@ -3242,7 +3401,8 @@
    "seconds": 195,
    "bpm": 107.7,
    "video": "Vk-cUfMslww",
-   "backup": "N_MqfF0WBsU"
+   "backup": "N_MqfF0WBsU",
+   "levels": true
   },
   {
    "id": "5ihS6UUlyQAfmp48eSkxuQ",
@@ -3252,7 +3412,8 @@
    "bpm": 139.5,
    "video": "k4M53xndqiU",
    "backup": "RAkOm7XLoQQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   }
  ],
  "study": [
@@ -3263,7 +3424,8 @@
    "seconds": 272,
    "bpm": 0,
    "video": "aqBFBQm7dcQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2xbIB8namqQMtWw6FZ26VB",
@@ -3272,7 +3434,8 @@
    "seconds": 233,
    "bpm": 0,
    "video": "_UToYshQtqM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2vIk75cdCouH41VerW8Pj6",
@@ -3281,7 +3444,8 @@
    "seconds": 175,
    "bpm": 0,
    "video": "bKLTrC5v6Hs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2MMUGOqJXwSWEY9yGYl8D2",
@@ -3291,7 +3455,8 @@
    "bpm": 0,
    "video": "OlLUtndzw7A",
    "backup": "3lWE1nt6Cbc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3tjwjBfPO1pyjhnrI0J5Nq",
@@ -3301,7 +3466,8 @@
    "bpm": 0,
    "video": "hFye8QW9piM",
    "backup": "j4Jyev7iTlE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0YBS6C6lgMzcQKB8IT3WXB",
@@ -3311,7 +3477,8 @@
    "bpm": 100.8,
    "video": "WTWMyhRzPpA",
    "backup": "K5jqz2X56A0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7fNG4dLjvfNFrRLXDtt3EO",
@@ -3319,7 +3486,8 @@
    "artist": "Dylan Sitts",
    "seconds": 128,
    "bpm": 0,
-   "video": "95i2SLJ0irY"
+   "video": "95i2SLJ0irY",
+   "levels": true
   },
   {
    "id": "1mAKnHmu4XuStwSXho1p9B",
@@ -3329,7 +3497,8 @@
    "bpm": 0,
    "video": "31CBwcTYm-w",
    "backup": "HkLNYieXIUc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5hSEdbmADd7DvnLvxyFbVk",
@@ -3339,7 +3508,8 @@
    "bpm": 70.7,
    "video": "ld8dTz7u5QQ",
    "backup": "Ko2IEpr0AXI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6cDy9WJaTKCiOfjkFOlHcS",
@@ -3348,7 +3518,8 @@
    "seconds": 206,
    "bpm": 0,
    "video": "wdPa2SCko8M",
-   "backup": "bIsJdTcAbxY"
+   "backup": "bIsJdTcAbxY",
+   "levels": true
   },
   {
    "id": "0yeqw8MY5CGN92HKLQU0Be",
@@ -3357,7 +3528,8 @@
    "seconds": 234,
    "bpm": 0,
    "video": "OP-TDzJEdQE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0jFu49JoTilj0ffjsOvLnX",
@@ -3367,7 +3539,8 @@
    "bpm": 0,
    "video": "2gQA29Uou9Y",
    "backup": "kUN3RHQaEy4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5hVucwpSuVoM1dwO3t4llE",
@@ -3377,7 +3550,8 @@
    "bpm": 0,
    "video": "RI2y_nk6F3Q",
    "backup": "3Ax6jTZlu_g",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "65r94rVdiMwqXyQFEr3tqT",
@@ -3386,7 +3560,8 @@
    "seconds": 213,
    "bpm": 85,
    "video": "_8Gyye3NQRs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6XeZna9NRNjUZDVHg3zB7v",
@@ -3395,7 +3570,8 @@
    "seconds": 323,
    "bpm": 95,
    "video": "RakcYpzOI8A",
-   "backup": "oxoqm05c7yA"
+   "backup": "oxoqm05c7yA",
+   "levels": true
   },
   {
    "id": "1uIJBynsT9MjiNNOQZO4tT",
@@ -3404,7 +3580,8 @@
    "seconds": 213,
    "bpm": 0,
    "video": "4ok58SJ1S9Q",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3AGID0j8i6txgFuAAGLUvx",
@@ -3413,7 +3590,8 @@
    "seconds": 240,
    "bpm": 0,
    "video": "OSx9Jouf0eA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6xw5MhprxsbnXINmOjEzuT",
@@ -3422,7 +3600,8 @@
    "seconds": 207,
    "bpm": 0,
    "video": "Nr7kXi9ipuA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "56sRjLQIRWnYAx5EO8QU9l",
@@ -3431,7 +3610,8 @@
    "seconds": 224,
    "bpm": 0,
    "video": "3Y6APQ20BA0",
-   "backup": "c1ddF1XKqro"
+   "backup": "c1ddF1XKqro",
+   "levels": true
   },
   {
    "id": "0CpaNwilKJGqn9WF6K6aRV",
@@ -3440,7 +3620,8 @@
    "seconds": 441,
    "bpm": 0,
    "video": "I-1S8PjY8wE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2XV5CUyw7gPVi18d718D4f",
@@ -3449,7 +3630,8 @@
    "seconds": 201,
    "bpm": 88.5,
    "video": "LkesIsPGlSU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "420ElyiJd7bA3Q1rHWOHVY",
@@ -3457,7 +3639,8 @@
    "artist": "Valve",
    "seconds": 120,
    "bpm": 0,
-   "video": "dfZ-InbGuFQ"
+   "video": "dfZ-InbGuFQ",
+   "levels": true
   },
   {
    "id": "68gzf3AleOyt4NlKwpV0MY",
@@ -3466,7 +3649,8 @@
    "seconds": 158,
    "bpm": 120.4,
    "video": "Ha2OcL_0gtM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5xbuJuQsTVheVZvX2AJVIv",
@@ -3475,7 +3659,8 @@
    "seconds": 152,
    "bpm": 0,
    "video": "XOx528b0FII",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5Hf2h59YLInKlic7ooWZVd",
@@ -3493,7 +3678,8 @@
    "seconds": 115,
    "bpm": 0,
    "video": "UywKZcH_Wk0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3WJOYgES7c9xWRsG4J7PU7",
@@ -3511,7 +3697,8 @@
    "seconds": 142,
    "bpm": 130,
    "video": "fduyBqxhXKs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "34Fk9qZrHGHYvpD1bX71TK",
@@ -3519,7 +3706,8 @@
    "artist": "Chris Doerksen",
    "seconds": 114,
    "bpm": 0,
-   "video": "hmaCtB8nmZc"
+   "video": "hmaCtB8nmZc",
+   "levels": true
   },
   {
    "id": "0eocDXBgONXTDkY5omtaK9",
@@ -3527,7 +3715,8 @@
    "artist": "Josselin Bordat, Le Fat Club",
    "seconds": 91,
    "bpm": 0,
-   "video": "xpEXgrr0eIc"
+   "video": "xpEXgrr0eIc",
+   "levels": true
   },
   {
    "id": "6ZPcH0qapLpoVaiV3qgsmv",
@@ -3535,7 +3724,8 @@
    "artist": "Uglyburger0",
    "seconds": 82,
    "bpm": 0,
-   "video": "1PkRWWuIG2E"
+   "video": "1PkRWWuIG2E",
+   "levels": true
   },
   {
    "id": "0wNXALcAB0idBJD6IVmytQ",
@@ -3544,7 +3734,8 @@
    "seconds": 217,
    "bpm": 0,
    "video": "fhX6MyNEErY",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1hSIqbC8ziL0CmqyIQU7c9",
@@ -3553,7 +3744,8 @@
    "seconds": 123,
    "bpm": 0,
    "video": "yfxyiF2zWLM",
-   "backup": "i8EOAAzAspk"
+   "backup": "i8EOAAzAspk",
+   "levels": true
   },
   {
    "id": "4canjtEMpiOJ9Fccb5FnI4",
@@ -3562,7 +3754,8 @@
    "seconds": 301,
    "bpm": 0,
    "video": "Eo7Dw0wbHgA",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0Ba3YgCizrNLrz0tZouATe",
@@ -3590,7 +3783,8 @@
    "bpm": 0,
    "video": "LeILSPhyExw",
    "backup": "_sTwNN8uAGc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "75Ml44CCprAbusMbPZuHEr",
@@ -3599,7 +3793,8 @@
    "seconds": 231,
    "bpm": 0,
    "video": "nsLVeV7nu14",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0Rr5Lw09CzqcchhsH0Pmhs",
@@ -3608,7 +3803,8 @@
    "seconds": 338,
    "bpm": 0,
    "video": "Tb6h7rjRAYs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "10ZgUdYwSX4MNhgDPTIIyN",
@@ -3616,7 +3812,8 @@
    "artist": "Halo, Martin O'Donnell, Michael Salvatori",
    "seconds": 113,
    "bpm": 0,
-   "video": "vDVDwgCQ6Qo"
+   "video": "vDVDwgCQ6Qo",
+   "levels": true
   },
   {
    "id": "0qTZh9jkGmFTiFTsADxbWr",
@@ -3626,7 +3823,8 @@
    "bpm": 0,
    "video": "Xat7IDu6UPI",
    "backup": "Alm8_P8OmRM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5FNRvk1Sdnsu9DtjogRfJv",
@@ -3636,7 +3834,8 @@
    "bpm": 0,
    "video": "QZWSV7Oj2RI",
    "backup": "4nHUywHrtUI",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6QFBegIoqh97oYMc82VsRb",
@@ -3645,7 +3844,8 @@
    "seconds": 345,
    "bpm": 0,
    "video": "ITU6fVtbhLg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3grYCR6mxXdCrhWv6WmFis",
@@ -3653,7 +3853,8 @@
    "artist": "Todd Baker, Lucie Treacher",
    "seconds": 189,
    "bpm": 0,
-   "video": "eGIPSn7M9-0"
+   "video": "eGIPSn7M9-0",
+   "levels": true
   },
   {
    "id": "5PregIYpmA8igV81pFgoEO",
@@ -3662,7 +3863,8 @@
    "seconds": 648,
    "bpm": 0,
    "video": "WAVu-YSXaOg",
-   "backup": "CBNWQtaRlmo"
+   "backup": "CBNWQtaRlmo",
+   "levels": true
   },
   {
    "id": "6gbmylJ7sB7NFfMfTQHosf",
@@ -3671,7 +3873,8 @@
    "seconds": 311,
    "bpm": 0,
    "video": "ulj5UJ5GHvE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "797AyTQcqoQgqWQ1Qz184Y",
@@ -3698,7 +3901,8 @@
    "seconds": 228,
    "bpm": 0,
    "video": "6mNryTchYPg",
-   "backup": "vQwXaONkafg"
+   "backup": "vQwXaONkafg",
+   "levels": true
   }
  ],
  "roadtrip": [
@@ -3718,7 +3922,8 @@
    "seconds": 256,
    "bpm": 76,
    "video": "A69BertdSt4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7DD7eSuYSC5xk2ArU62esN",
@@ -3776,7 +3981,8 @@
    "seconds": 517,
    "bpm": 0,
    "video": "iX_TFkut1PM",
-   "backup": "PRpiBpDy7MQ"
+   "backup": "PRpiBpDy7MQ",
+   "levels": true
   },
   {
    "id": "4P3VPAvME1i9qVk0MIubTa",
@@ -3804,7 +4010,8 @@
    "seconds": 175,
    "bpm": 0,
    "video": "8-hM3bTmV48",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "7CZiDzGVjUssMSOXrDNYHL",
@@ -3823,7 +4030,8 @@
    "seconds": 298,
    "bpm": 0,
    "video": "INzgqhhAcCA",
-   "backup": "IKnnh8VDULs"
+   "backup": "IKnnh8VDULs",
+   "levels": true
   },
   {
    "id": "6HSXNV0b4M4cLJ7ljgVVeh",
@@ -3832,7 +4040,8 @@
    "seconds": 150,
    "bpm": 0,
    "video": "z4R5crZylQ0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6kotXaSQaGYxE62hVpdHWu",
@@ -3870,7 +4079,8 @@
    "seconds": 209,
    "bpm": 0,
    "video": "1UjLFMg18cY",
-   "backup": "mGEISrJFJ54"
+   "backup": "mGEISrJFJ54",
+   "levels": true
   },
   {
    "id": "7HX9f8AMBl0vQxAoAzLqhS",
@@ -3879,7 +4089,8 @@
    "seconds": 188,
    "bpm": 83.4,
    "video": "E4CZuj7solw",
-   "backup": "kY27wmTZwyg"
+   "backup": "kY27wmTZwyg",
+   "levels": true
   },
   {
    "id": "4rDbp1vnvEhieiccprPMdI",
@@ -3897,7 +4108,8 @@
    "seconds": 258,
    "bpm": 0,
    "video": "5CLpG1uspBQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3N25RDKNufh7Sz8v7fwtUP",
@@ -3907,7 +4119,8 @@
    "bpm": 0,
    "video": "1kn11cnqqFw",
    "backup": "LpXWyp6JF-k",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "18AXbzPzBS8Y3AkgSxzJPb",
@@ -3935,7 +4148,8 @@
    "bpm": 92.8,
    "video": "QAo_Ycocl1E",
    "backup": "1yLNtddTIN8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4S1VYqwfkLit9mKVY3MXoo",
@@ -3975,7 +4189,8 @@
    "bpm": 0,
    "video": "AT_0zXw2rRo",
    "backup": "TMSlTQmDLx4",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0ikz6tENMONtK6qGkOrU3c",
@@ -3994,7 +4209,8 @@
    "seconds": 193,
    "bpm": 0,
    "video": "LTbl2WReE1A",
-   "backup": "N61LHFFfiik"
+   "backup": "N61LHFFfiik",
+   "levels": true
   },
   {
    "id": "1GeNWyZtCHbcp3ZWp8GTOO",
@@ -4003,7 +4219,8 @@
    "seconds": 256,
    "bpm": 0,
    "video": "9HMDUtirtJM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5zA8vzDGqPl2AzZkEYQGKh",
@@ -4013,7 +4230,8 @@
    "bpm": 0,
    "video": "H6M0EulApMM",
    "backup": "hCuMWrfXG4E",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1JSTJqkT5qHq8MDJnJbRE1",
@@ -4022,7 +4240,8 @@
    "seconds": 254,
    "bpm": 0,
    "video": "-SaUrDhp034",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3plZG4ZdlqxIIZUSfieVO7",
@@ -4041,7 +4260,8 @@
    "seconds": 250,
    "bpm": 0,
    "video": "DCkJ5lGPqFs",
-   "backup": "UPzxsMTV7lc"
+   "backup": "UPzxsMTV7lc",
+   "levels": true
   },
   {
    "id": "0dMd4rilfd6gPbXaLpNYhu",
@@ -4050,7 +4270,8 @@
    "seconds": 223,
    "bpm": 0,
    "video": "1esf0efHbjM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0lzNXoZINVBLHWNIxKxWOo",
@@ -4069,7 +4290,8 @@
    "bpm": 0,
    "video": "IJ8i49EqgYI",
    "backup": "JpscHOoGIqQ",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "56NkIxSZZiMpFP5ZNSxtnT",
@@ -4078,7 +4300,8 @@
    "seconds": 184,
    "bpm": 0,
    "video": "2u4ZlLpY7_Y",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1FvDJ9KGxcqwv1utyPL3JZ",
@@ -4124,7 +4347,8 @@
    "seconds": 219,
    "bpm": 0,
    "video": "DsY4Es5p6UM",
-   "backup": "apBWI6xrbLY"
+   "backup": "apBWI6xrbLY",
+   "levels": true
   },
   {
    "id": "7FwBtcecmlpc1sLySPXeGE",
@@ -4134,7 +4358,8 @@
    "bpm": 0,
    "video": "nCFTL4IO6t4",
    "backup": "129kuDCQtHs",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5ZBeML7Lf3FMEVviTyvi8l",
@@ -4144,7 +4369,8 @@
    "bpm": 0,
    "video": "2RicaUqd9Hg",
    "backup": "EDtBq6FnlCY",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "0GONea6G2XdnHWjNZd6zt3",
@@ -4153,7 +4379,8 @@
    "seconds": 216,
    "bpm": 0,
    "video": "9f06QZCVUHg",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1Eb90nmqTrxylKFhcUzW8P",
@@ -4190,7 +4417,8 @@
    "seconds": 142,
    "bpm": 0,
    "video": "SuRCxakQt-c",
-   "backup": "tKJwvQfraY8"
+   "backup": "tKJwvQfraY8",
+   "levels": true
   },
   {
    "id": "62AuGbAkt8Ox2IrFFb8GKV",
@@ -4200,7 +4428,8 @@
    "bpm": 0,
    "video": "GmK5_lnQUbE",
    "backup": "5JfU4PKgmJc",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "1gFNm7cXfG1vSMcxPpSxec",
@@ -4210,7 +4439,8 @@
    "bpm": 0,
    "video": "9x5WY_jmsko",
    "backup": "vYEY5Jmz3pU",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2LawezPeJhN4AWuSB0GtAU",
@@ -4218,7 +4448,8 @@
    "artist": "Creedence Clearwater Revival",
    "seconds": 160,
    "bpm": 0,
-   "video": "Xwy-3aI435o"
+   "video": "Xwy-3aI435o",
+   "levels": true
   },
   {
    "id": "4MLBqAEzNN89o2M9h92Z26",
@@ -4298,7 +4529,8 @@
    "bpm": 0,
    "video": "lvlPoBduEe4",
    "backup": "5eAQa4MOGkE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5DH7nDryMhpixm4G4B7RP9",
@@ -4306,7 +4538,8 @@
    "artist": "Billy Joel",
    "seconds": 223,
    "bpm": 0,
-   "video": "xvdQNuIojeI"
+   "video": "xvdQNuIojeI",
+   "levels": true
   },
   {
    "id": "4N0TP4Rmj6QQezWV88ARNJ",
@@ -4316,7 +4549,8 @@
    "bpm": 0,
    "video": "ftdZ363R9kQ",
    "backup": "aNAPi_KwDPE",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5PntSbMHC1ud6Vvl8x56qd",
@@ -4335,7 +4569,8 @@
    "seconds": 191,
    "bpm": 0,
    "video": "4ig41FsiuZI",
-   "backup": "wCQfkEkePx8"
+   "backup": "wCQfkEkePx8",
+   "levels": true
   },
   {
    "id": "30qVCFYKBtAENjTIBA8FPZ",
@@ -4345,7 +4580,8 @@
    "bpm": 0,
    "video": "U7KSibTZ3is",
    "backup": "hSq4B_zHqPM",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "5S9Os6xwdncvFEhj0RJRHv",
@@ -4355,7 +4591,8 @@
    "bpm": 0,
    "video": "weBEzyWvb_4",
    "backup": "MNgJBIx-hK8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4vziJcnB2Qyi9o4nIRUeN7",
@@ -4363,7 +4600,8 @@
    "artist": "The Beatles",
    "seconds": 248,
    "bpm": 0,
-   "video": "B9ZW_dDJZBI"
+   "video": "B9ZW_dDJZBI",
+   "levels": true
   },
   {
    "id": "7iN1s7xHE4ifF5povM6A48",
@@ -4383,7 +4621,8 @@
    "bpm": 0,
    "video": "Y8WbQqRS7W0",
    "backup": "LVlDSzbrH5M",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "4hupcimlg3UBbW1kAQ6vrT",
@@ -4403,7 +4642,8 @@
    "bpm": 0,
    "video": "iOEJHNZpeck",
    "backup": "R1MBI2tSHe0",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3Dy4REq8O09IlgiwuHQ3sk",
@@ -4412,7 +4652,8 @@
    "seconds": 169,
    "bpm": 0,
    "video": "9y-8ZiAJiQo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "35wVRTJlUu2kDkqXFegOKt",
@@ -4421,7 +4662,8 @@
    "seconds": 185,
    "bpm": 0,
    "video": "SCObya1t8p8",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "3mZqm07Ut1A5hMBupyH5W5",
@@ -4430,7 +4672,8 @@
    "seconds": 281,
    "bpm": 0,
    "video": "BdEe5SpdIuo",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "6JNJERZGJwDVgkmbohBw7u",
@@ -4438,7 +4681,8 @@
    "artist": "Laura Branigan",
    "seconds": 246,
    "bpm": 0,
-   "video": "Ucmo6hDZRSY"
+   "video": "Ucmo6hDZRSY",
+   "levels": true
   },
   {
    "id": "2olVm1lHicpveMAo4AUDRB",
@@ -4448,7 +4692,8 @@
    "bpm": 0,
    "video": "wIiVp3poe2c",
    "backup": "VBWGqXgZytw",
-   "beats": true
+   "beats": true,
+   "levels": true
   },
   {
    "id": "2vDcRA0BNOHHrvDQU3uH0A",
@@ -4524,7 +4769,8 @@
    "bpm": 0,
    "video": "lhg9bYNLvOg",
    "backup": "v2AC41dglnM",
-   "beats": true
+   "beats": true,
+   "levels": true
   }
  ]
 }
